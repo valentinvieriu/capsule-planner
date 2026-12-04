@@ -7,6 +7,8 @@ description: How the app works, in one page.
 
 The [Capsule Canvas](./index.md) has three sections, in the order you use them: **Wardrobe → Capsules → Outfits**. You make the decisions. The app keeps your pieces, shows what is missing, and never rates your capsule.
 
+This page says what each button does. The ideas behind them are in [Learn](../learn/index.md), and [Building a Capsule](../learn/building-a-capsule.md) follows the same three sections step by step.
+
 ## Wardrobe
 
 Every piece you own, want, or have retired. Each piece has a name, a category and subcategory, a colour, seasons, occasions, a status (owned, wishlist, retired), a description, notes, and an optional photo.
@@ -48,7 +50,7 @@ Open **Model settings** to choose a model: one on your computer (Ollama, LM Stud
 
 ## Start demo, export, import
 
-**Start demo** loads an illustrated wardrobe, the "Everyday capsule" for Spring 2027, and three outfits. Open **Outfits** to see how the pieces go together. You can replace or remove a demo image in the piece editor. **Clear** empties the board. Both actions can be undone.
+**Start demo** loads an illustrated wardrobe of sixteen pieces, the "Everyday capsule" for Spring 2027, and five outfits. Open **Outfits** to see how the pieces go together. The example is unfinished on purpose: it has a shirt in no outfit and a pair of shoes still to get, so the **Gaps** list has something to show. [The Everyday Capsule](../learn/the-everyday-capsule.md) walks through it. You can replace or remove a demo image in the piece editor. **Clear** empties the board. Both actions can be undone.
 
 [Where the demo images come from](../research/sources.md#everyday-capsule-images) is in Research.
 

@@ -14,9 +14,9 @@ export const DEFAULT_SCRIPT = "challenge-capsule";
 // The example capsule these scripts are written for.
 export const SCRIPTS: Readonly<Record<string, string>> = {
   "challenge-capsule": [
-    "1. The Burgundy shirt and the Grey T-shirt are in no outfit. Which bottom would you put each with?",
-    "2. The only layer is the Navy bomber jacket. What do you wear over the White shirt on a cold office day?",
-    "3. The Brown loafers are still to get. Until then, do White sneakers and Black loafers cover a day that starts in the office and ends outside?",
+    "1. The Burgundy shirt is in no outfit, and it is marked for Fall and Winter. Would you wear it this spring, and with which trousers?",
+    "2. The only jacket is the Navy bomber jacket. What do you wear over the White shirt on a cold Meeting day?",
+    "3. Three of the five outfits use the White sneakers. What do you wear on a wet day while the Brown loafers are still to get?",
   ].join("\n"),
 };
 

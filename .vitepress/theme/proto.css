@@ -69,7 +69,9 @@ body {
 .vp-doc > div > * {
   max-width: var(--ds-measure);
 }
-.vp-doc > div > :is(table, div[class*="language-"], .vp-code-group, hr, .timeline) {
+.vp-doc
+  > div
+  > :is(table, div[class*="language-"], .vp-code-group, hr, .timeline, figure, .learn-map) {
   max-width: none;
 }
 
@@ -418,6 +420,218 @@ body {
   transform: translateX(4px);
 }
 
+/* Idea: words on the left, one figure on the right (`::: home-idea` around a
+   heading, a paragraph or two, and a figure). Every second idea in a row of
+   them puts its figure on the left, so the page does not read as a table. */
+.VPHome .vp-doc h3 {
+  margin: 0 0 1rem;
+  font-family: var(--ds-font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.VPHome .vp-doc figure {
+  margin: 2.5rem 0;
+}
+.VPHome .vp-doc .home-idea > figure {
+  margin: 2rem 0 0;
+}
+.VPHome .vp-doc .home-idea + .home-idea {
+  margin-top: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+}
+@media (min-width: 960px) {
+  .vp-doc .home-idea {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    /* The last row takes the figure's extra height, so the words keep
+       their rhythm. */
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .vp-doc .home-idea > * {
+    grid-column: 1;
+  }
+  .VPHome .vp-doc .home-idea > p:not(.eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .VPHome .vp-doc .home-idea > figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+  .vp-doc .home-idea + .home-idea:nth-of-type(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .vp-doc .home-idea + .home-idea:nth-of-type(even) > * {
+    grid-column: 2;
+  }
+  .VPHome .vp-doc .home-idea + .home-idea:nth-of-type(even) > figure {
+    grid-column: 1;
+  }
+}
+
+/* Values: the principles in short (`::: home-values` around a numbered
+   list; each item is "**Left** _over right_ one sentence"). */
+.vp-doc .home-values > ol {
+  display: grid;
+  gap: 0 2rem;
+  margin: 2.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: value;
+}
+.vp-doc .home-values > ol > li {
+  counter-increment: value;
+  margin: 0;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--ds-rule-strong);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ds-ink-3);
+}
+.vp-doc .home-values > ol > li::before {
+  content: counter(value, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-brand-1);
+}
+/* The pieces that show the value, as small tiles on the paper they were
+   drawn on. */
+.vp-doc .home-values > ol > li > img {
+  display: inline-block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 0.25rem 0.875rem 0;
+  border-radius: var(--ds-radius-md);
+  background: #f0ece7;
+  vertical-align: top;
+}
+.vp-doc .home-values > ol > li > strong {
+  display: block;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  font-weight: 740;
+  letter-spacing: -0.014em;
+  color: var(--ds-ink-1);
+}
+.vp-doc .home-values > ol > li > em {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--ds-ink-3);
+}
+@media (min-width: 640px) {
+  .vp-doc .home-values > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .vp-doc .home-values > ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Questions: a short list of the first questions (`::: home-questions`
+   around a numbered list; each item opens with the question in bold). */
+.vp-doc .home-questions > ol {
+  display: grid;
+  gap: 0 3rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .home-questions > ol > li {
+  margin: 0;
+  padding: 1.25rem 0 1.375rem;
+  border-top: 1px solid var(--ds-rule);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ds-ink-2);
+}
+.vp-doc .home-questions > ol > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--ds-font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ds-ink-1);
+}
+@media (min-width: 960px) {
+  .vp-doc .home-questions > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Inside the tinted band a second block follows the first at section
+   distance, and the pillars may be four. */
+.VPHome .vp-doc .home-band > * + :is(.home-section, .home-split) {
+  margin-top: clamp(4rem, 2rem + 5vw, 6rem);
+}
+@media (min-width: 960px) {
+  .vp-doc .home-pillars > ol:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* A line that is only a link closes a home section. */
+.VPHome .vp-doc :is(.home-section, .home-band) > p:has(> a:only-child) {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+/* The guide's map on the Learn overview (`::: learn-map` around a numbered
+   list; each item opens with the part's name in bold). */
+.vp-doc .learn-map {
+  max-width: none;
+}
+.vp-doc .learn-map > ol {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: part;
+}
+.vp-doc .learn-map > ol > li {
+  counter-increment: part;
+  margin: 0;
+  padding: 1.125rem 1.25rem 1.25rem;
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-lg);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ds-ink-2);
+  background: var(--vp-c-bg-elv);
+}
+.vp-doc .learn-map > ol > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--ds-font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ds-ink-1);
+}
+.vp-doc .learn-map > ol > li > strong:first-child::before {
+  content: counter(part, decimal-leading-zero);
+  margin-right: 0.625rem;
+  font-family: var(--vp-font-family-base);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+@media (min-width: 640px) {
+  .vp-doc .learn-map > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* A link marked `{.home-button}` is a button on its own line; the rest of
    its paragraph is a quiet line under it. */
 .VPHome .vp-doc p:has(> a.home-button) {
@@ -723,6 +937,13 @@ body {
   text-transform: uppercase;
   color: var(--ds-ink-4);
 }
+/* A figure under a value shows it on the example. It sits in the text
+   column and is quieter than a figure in the guide. */
+.manifesto-value > figure {
+  grid-column: 2;
+  min-width: 0;
+  margin: 1.25rem 0 0.25rem;
+}
 /* Narrow screens: number above the headline (no indent column), then
    "Left value" on its own line and "over right value" below it */
 @media (max-width: 767px) {
@@ -732,7 +953,7 @@ body {
   .manifesto-value::before {
     margin-bottom: 0.5rem;
   }
-  .manifesto-value > p {
+  .manifesto-value > :is(p, figure) {
     grid-column: 1;
   }
   .manifesto-value > p:first-of-type {

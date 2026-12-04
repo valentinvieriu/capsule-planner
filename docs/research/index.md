@@ -5,7 +5,7 @@ description: The library behind the guide. Research, sources, and links gathered
 
 # Research
 
-Research is the library behind the guide: everything gathered about capsule wardrobes under one roof. It is a working space, so it is less polished than [Learn](../learn/strategy.md).
+Research is the library behind the guide: everything gathered about capsule wardrobes under one roof. It is a working space, so it is less polished than [Learn](../learn/index.md).
 
 ## How it feeds Learn
 

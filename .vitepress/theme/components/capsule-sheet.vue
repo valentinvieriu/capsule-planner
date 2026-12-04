@@ -1,9 +1,14 @@
 <script setup lang="ts">
-/* eslint-disable one-var, sort-vars -- House style for view helpers: one declaration list. */
+/* eslint-disable one-var, sort-vars, no-ternary, no-magic-numbers -- House style for view helpers: one declaration list, ternaries for choices. */
 // The capsule sheet: the Everyday capsule as a printed reference card. One row
 // For each category (a label and what it holds, then the pieces with their
 // Names), and a row of named outfits as flat-lay stacks. Everything comes from
-// The example board; nothing is typed here but the guide's five-part formula.
+// The example board; the categories carry the Capsule Canvas's own labels.
+//
+// The guide also shows parts of the example beside the idea they illustrate:
+// `variant="outfits" only="office-day,evening"` shows those outfits, and
+// `variant="strip" only="grey-trousers,white-shirt" label="Core"` shows one row
+// Of pieces, which may come from the wardrobe outside the capsule.
 //
 // Images carry an empty alt where the piece's name is printed beside them, and
 // The piece's name as alt where it is not (the outfit stacks).
@@ -20,22 +25,29 @@ import { examplePhotoUrl } from "../tools/capsule-canvas/ui/example-photo";
 
 const props = withDefaults(
     defineProps<{
-      variant?: "full" | "pieces" | "outfits";
+      variant?: "full" | "pieces" | "outfits" | "strip";
       compact?: boolean;
+      // Ids, separated by commas: the outfits to show, or the strip's pieces.
+      only?: string;
+      // The strip's label and the line under it.
+      label?: string;
+      note?: string;
+      // One sentence under the figure: what to notice.
+      caption?: string;
     }>(),
-    { variant: "full", compact: false },
+    { variant: "full", compact: false, only: "", label: "", note: "", caption: "" },
   ),
-  // The guide's formula (docs/learn/building-a-capsule.md), not the app's labels.
+  // The five groups of the example, under the Capsule Canvas's category labels.
   GROUPS = [
+    { id: "tops", label: "Tops", holds: "Shirts, T-shirts, knitwear", categories: ["tops"] },
     {
-      id: "tops",
-      label: "Tops",
-      holds: "The base layer: shirts and T-shirts",
-      categories: ["tops"],
+      id: "bottoms",
+      label: "Bottoms",
+      holds: "Trousers, chinos, jeans",
+      categories: ["bottoms", "skirts", "dresses"],
     },
-    { id: "bottoms", label: "Bottoms", holds: "Trousers, chinos, shorts", categories: ["bottoms"] },
-    { id: "layers", label: "Layers", holds: "Jackets, knitwear, coats", categories: ["outerwear"] },
-    { id: "footwear", label: "Footwear", holds: "Shoes and boots", categories: ["shoes"] },
+    { id: "outerwear", label: "Outerwear", holds: "Jackets and coats", categories: ["outerwear"] },
+    { id: "shoes", label: "Shoes", holds: "Sneakers, loafers, boots", categories: ["shoes"] },
     {
       id: "accessories",
       label: "Accessories",
@@ -47,7 +59,11 @@ const props = withDefaults(
   board: Board = createExampleBoard(),
   capsule = board.capsules.find((item) => item.id === EXAMPLE_CAPSULE_ID),
   pieces = (capsule && piecesOfCapsule(board, capsule)) || [],
-  rows = GROUPS.map((group) => ({
+  ids = props.only
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean),
+  categoryRows = GROUPS.map((group) => ({
     id: group.id,
     label: group.label,
     holds: group.holds,
@@ -55,9 +71,25 @@ const props = withDefaults(
       (group.categories as readonly string[]).includes(piece.category),
     ),
   })).filter((row) => row.pieces.length),
+  // A strip is one row of the pieces named, in the order given.
+  rows =
+    props.variant === "strip"
+      ? [
+          {
+            id: "strip",
+            label: props.label,
+            holds: props.note,
+            pieces: ids.flatMap((id) => pieceById(board, id) ?? []),
+          },
+        ]
+      : categoryRows,
   // One outfit: top, bottom and shoes stacked; every other role beside them.
   STACK_ROLES: readonly string[] = ["top", "bottom", "shoes"],
-  looks = board.outfits.map((outfit: Outfit) => {
+  outfits =
+    ids.length > 0
+      ? ids.flatMap((id) => board.outfits.find((outfit) => outfit.id === id) ?? [])
+      : board.outfits,
+  looks = outfits.map((outfit: Outfit) => {
     const slots = outfit.slots.flatMap((slot) => {
         const piece = pieceById(board, slot.pieceId);
         if (!piece) {
@@ -69,18 +101,26 @@ const props = withDefaults(
     return {
       id: outfit.id,
       name: outfit.name,
+      formula: outfit.stylingFormula,
       stack,
       beside: slots.filter((slot) => !STACK_ROLES.includes(slot.role)),
     };
   }),
   outfitsLabel = `${NUMBER_WORDS[looks.length] ?? looks.length} named outfits`,
   showPieces = computed(() => props.variant !== "outfits"),
-  showOutfits = computed(() => props.variant !== "pieces" && looks.some(Boolean)),
+  showOutfits = computed(
+    () => props.variant !== "pieces" && props.variant !== "strip" && looks.some(Boolean),
+  ),
+  showHead = computed(() => props.variant === "full" || props.variant === "pieces"),
   summary = computed(() => {
     const name = capsule?.name ?? "Capsule",
       season = (capsule?.season && ` for ${capsule.season}`) || "";
     if (props.variant === "outfits") {
-      return `${name}${season}: ${looks.length} named outfits, ${looks.map((look) => look.name).join(", ")}.`;
+      return `${name}${season}: ${looks.map((look) => look.name).join(", ")}.`;
+    }
+    if (props.variant === "strip") {
+      const names = rows.flatMap((row) => row.pieces.map((piece) => piece.name)).join(", ");
+      return `${name}${season}, ${props.label || "pieces"}: ${names}.`;
     }
     return `The ${name}${season}: ${pieces.length} pieces in ${rows.length} categories.`;
   }),
@@ -90,10 +130,14 @@ const props = withDefaults(
 <template>
   <figure
     class="capsule-sheet"
-    :class="{ 'is-compact': compact, 'is-outfits': variant === 'outfits' }"
+    :class="{
+      'is-compact': compact,
+      'is-outfits': variant === 'outfits',
+      'is-strip': variant === 'strip',
+    }"
     :aria-label="summary"
   >
-    <figcaption v-if="variant !== 'outfits'" class="sheet-head">
+    <figcaption v-if="showHead" class="sheet-head">
       <span class="sheet-title">{{ capsule?.name }}</span>
       <span class="sheet-season">{{ capsule?.season }}</span>
     </figcaption>
@@ -102,7 +146,7 @@ const props = withDefaults(
       <div v-for="row in rows" :key="row.id" class="sheet-row">
         <p class="sheet-label">
           <span class="sheet-label-name">{{ row.label }}</span>
-          <span v-if="!compact" class="sheet-label-holds">{{ row.holds }}</span>
+          <span v-if="!compact && row.holds" class="sheet-label-holds">{{ row.holds }}</span>
         </p>
         <ul class="sheet-pieces" :aria-label="row.label">
           <li v-for="piece in row.pieces" :key="piece.id" class="sheet-piece">
@@ -159,9 +203,14 @@ const props = withDefaults(
             </ul>
           </div>
           <span class="sheet-outfit-name">{{ look.name }}</span>
+          <span v-if="!compact && look.formula" class="sheet-outfit-formula">{{
+            look.formula
+          }}</span>
         </li>
       </ul>
     </div>
+
+    <p v-if="caption" class="sheet-caption">{{ caption }}</p>
   </figure>
 </template>
 
@@ -341,6 +390,42 @@ const props = withDefaults(
   font-size: var(--ds-text-lg);
   color: var(--ds-ink-1);
 }
+.sheet-outfit-formula {
+  max-width: 9.5rem;
+  margin-top: -0.25rem;
+  font-size: 0.75rem;
+  line-height: var(--ds-leading-snug);
+  color: var(--ds-ink-3);
+  text-align: center;
+}
+
+.capsule-sheet .sheet-caption {
+  margin: 0.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ds-rule);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-snug);
+  color: var(--ds-ink-3);
+}
+
+/* The label keeps its column wherever the sheet is placed (the principles
+   page sets a column on every paragraph), and in a narrow column it sits
+   above its pieces. */
+.capsule-sheet {
+  container-type: inline-size;
+}
+.capsule-sheet .sheet-label {
+  grid-column: 1;
+}
+@container (max-width: 34rem) {
+  .sheet-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+  .capsule-sheet .sheet-label {
+    padding-top: 0;
+  }
+}
 
 /* Narrow screens: the label sits above its pieces. */
 @media (max-width: 639px) {
@@ -365,6 +450,12 @@ const props = withDefaults(
 }
 .is-outfits .sheet-outfits {
   justify-content: space-around;
+}
+
+/* A strip (one row of chosen pieces beside the text that discusses them). */
+.is-strip {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 /* Compact (the home hero): small tiles with no names (the alt text carries

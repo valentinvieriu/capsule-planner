@@ -1,55 +1,116 @@
 ---
 title: Outfits
-description: How pieces combine into outfits, a week of seven outfits from one capsule, and the looks a capsule can cover.
+description: How to build, describe and test outfits from a capsule, count what each piece does, and check a week of wear.
 ---
 
-<script setup>
-import CapsuleSheet from '../../.vitepress/theme/components/capsule-sheet.vue'
-</script>
-
-_Learn 3 of 4_
+_Method · 2 of 4_
 
 # Outfits
 
-An outfit is a set of pieces you wear together: a top, a bottom, and shoes, with a layer and an accessory when you need them. A capsule is only useful if its pieces make outfits you want to wear.
+An outfit is the thing you wear, and a capsule is only as good as the outfits it makes. This page shows how to build one, how to describe it so you can repeat it, and how to count and test what the capsule can do.
 
-## Three outfits from the example
+## What an outfit is
 
-<CapsuleSheet variant="outfits" />
+An outfit is the set of pieces you wear together on one day. A wardrobe holds every piece, a capsule holds the ones you chose for a season, and an outfit holds the ones you put on. An outfit may belong to one capsule.
 
-The White sneakers appear twice. That is the idea: a good piece works in more than one outfit. On a cool day, add the Navy bomber jacket to any of the three. The Black leather watch is part of the Evening outfit, and it would go with the other two as well.
+Write each outfit down once it works. A saved outfit is a decision you do not have to make again on a rushed morning.
 
-To try combinations with these pieces, open the [Capsule Canvas](../canvas/index.md), choose **Start demo**, and go to **Outfits**. [Where the images come from](../research/sources.md#everyday-capsule-images) is in Research.
+## Roles
+
+Each piece in an outfit fills a role. The app has seven:
+
+| Role            | How many | What it is                   |
+| --------------- | -------- | ---------------------------- |
+| **Top**         | one      | Shirt, T-shirt, knit         |
+| **Bottom**      | one      | Trousers, chinos, jeans      |
+| **Outerwear**   | one      | Jacket or coat               |
+| **Shoes**       | one      | The pair you wear            |
+| **Bag**         | one      | What you carry               |
+| **Belt**        | one      | If the outfit needs one      |
+| **Accessories** | any      | Watch, scarf, hat, and so on |
+
+Every outfit needs three: a top, a bottom, and shoes. The rest are optional. In a wardrobe with dresses, a dress fills the top and the bottom at once. An outfit takes one top. For a shirt under a sweater, put one in the top role and name the other in the notes.
+
+<CapsuleFigure kind="anatomy" only="meeting-day" caption="The Meeting day: White shirt as the top, Grey trousers as the bottom, Black loafers as the shoes, and the Black leather watch as an accessory. Outerwear, bag and belt are empty." />
+
+## The styling formula
+
+The styling formula is the outfit with the names taken out. Replace each piece with what it is, and you have a recipe that works with other pieces.
+
+| Outfit      | Formula                                  |
+| ----------- | ---------------------------------------- |
+| Office day  | shirt + tailored trouser + clean sneaker |
+| Meeting day | white shirt + grey trouser + dark loafer |
+| Weekend     | camp collar + chino + sneaker            |
+| Cool day    | T-shirt + chino + sneaker + jacket       |
+| Evening     | all black, one texture apart             |
+
+The Office day formula has no colour in it. Any smart shirt, any tailored trousers and any clean sneaker fit it, so it still works after a piece wears out and you replace it. Write the formula in the app’s **Styling formula** field.
+
+## Why it works
+
+**Why it works** is one sentence you write for yourself. It names the reason the pieces belong together, so you can check the next outfit against it.
+
+The Office day: “A smart shirt and trouser, with a plain sneaker to bring them down a step.” The Weekend: “Two beiges, close but not matched, with white shoes to lift them.” If you cannot write the sentence, the outfit may be a habit, not a decision. That is worth knowing, but it does not mean the outfit is wrong.
+
+## Five outfits from the example
+
+<CapsuleSheet variant="outfits" caption="All five outfits of the Everyday capsule, each with its formula." />
+
+The Meeting day is the smartest, and the Weekend and the Cool day share their bottom half. The Evening is one colour from collar to shoe. Across the five, the White sneakers appear three times and the Grey trousers twice.
 
 ## Count the outfits
 
-For each piece, count the outfits it appears in. A piece that makes one outfit is a cost. A piece that makes five is a core piece.
+For each piece, count the outfits it is in. The count is a fact, not a score.
 
-1. List your outfits.
-2. Tally each piece.
-3. Look at the pieces with a count of one, and ask whether they earn their place.
+<CapsuleFigure kind="tally" caption="How many of the five outfits each piece is in, most used first." />
 
-In the example, the Burgundy shirt is in no named outfit yet. That is a question to ask: which trousers and shoes would you wear it with?
+- **0.** The Burgundy shirt is in none. A zero means the piece has no job yet. Either an outfit is missing or the piece does not belong. The app lists it as a gap. The [three-outfit test](#the-three-outfit-test) is how to find out which.
+- **1.** Most pieces are in one outfit. That is normal for the first outfits you save, and for tops it is the point: they are the variety. Look harder at a bottom or shoes with a count of 1, because those should do the most work.
+- **3.** The White sneakers are in three of five outfits: the Office day, the Weekend and the Cool day. That is a dependency. One wet day or one worn-out pair, and most of the casual capsule stops. The Black loafers are the only other owned shoes, and they are the smartest in the capsule. A high count says where the risk is. It does not say the piece is good.
+
+One more thing the counts miss. The app has a **Belt** role, and none of the five outfits uses one. The capsule has no belt, and code does not report that. Decide for yourself whether your clothes need one.
+
+## The three-outfit test
+
+Before a piece joins the capsule, name three outfits it makes with pieces already there. If you cannot, wait.
+
+The Burgundy shirt passes on paper:
+
+<CapsuleFigure kind="looks" looks="With grey: burgundy-shirt grey-trousers black-loafers; All dark: burgundy-shirt black-trousers black-loafers; Off duty: burgundy-shirt beige-chinos white-sneakers" caption="Three outfits made only from pieces the capsule already has." />
+
+Passing on paper is not the same as being worn. The Burgundy shirt is brushed cotton, tagged Fall and Winter, and this is a spring capsule. The test says it fits the capsule. It does not say you will put it on in April. That question belongs to the [seasonal review](./maintenance.md#the-seasonal-review).
 
 ## A week from one capsule
 
-Seven outfits from one capsule is a good test. Repeating a piece is fine, and repeating a whole outfit is rarely needed.
+Seven days from the Everyday capsule is a good test. Repeating a piece is fine. The week uses the five saved outfits and two others:
 
-1. Monday: Navy oxford shirt, Grey trousers, White sneakers (Office day)
-2. Tuesday: White shirt, Black trousers, Black loafers
-3. Wednesday: Grey T-shirt, Beige chinos, White sneakers
-4. Thursday: Burgundy shirt, Grey trousers, Black loafers
-5. Friday: Navy oxford shirt, Beige chinos, White sneakers
-6. Saturday: Beige camp-collar shirt, Beige chinos, White sneakers (Weekend)
-7. Sunday evening: Black shirt, Black trousers, Black loafers, Black leather watch (Evening)
+<CapsuleFigure kind="looks" looks="Monday (Office day): navy-oxford grey-trousers white-sneakers; Tuesday (Meeting day): white-shirt grey-trousers black-loafers black-watch; Wednesday (not saved yet): navy-oxford beige-chinos white-sneakers; Thursday (Burgundy shirt trial): burgundy-shirt grey-trousers black-loafers; Friday (Cool day): grey-tshirt beige-chinos white-sneakers navy-bomber; Saturday (Weekend): beige-camp-shirt beige-chinos white-sneakers; Saturday night (Evening): black-shirt black-trousers black-loafers black-watch" caption="The week, day by day." />
 
-## Looks
+What the week shows:
 
-Looks are the occasions a capsule covers. Decide which you need before you add pieces.
+- The Grey trousers are worn three times (Monday, Tuesday, Thursday). That is a laundry question: see [what sets your number](./how-many-pieces.md#what-sets-your-number).
+- The Beige chinos are worn three times too (Wednesday, Friday, Saturday).
+- The White sneakers are worn on four days. The tally said three of five; the week makes the dependency plainer.
+- Wednesday is not a saved outfit yet. If you like it, save it, and the capsule has six.
+- Thursday is the Burgundy shirt’s trial, with the first outfit from the test. Wear it once and note how it felt.
 
-- **Smart casual.** Oxford shirt, chinos, loafers.
-- **Business casual.** Shirt, trousers, loafers or clean sneakers.
-- **Weekend.** T-shirt or camp-collar shirt, chinos, sneakers.
-- **Evening.** Dark shirt, dark trousers, dark shoes.
+## Cover every occasion
 
-If a look you need has no outfit, you have found a gap. Name it and put it on the wishlist, as described in [Maintenance](./maintenance.md#the-wishlist).
+Each occasion in the brief needs at least one outfit. An occasion with none is a gap to name, even if code does not see it.
+
+| Occasion in the brief     | Outfits                 |
+| ------------------------- | ----------------------- |
+| Office days, smart casual | Office day, Meeting day |
+| The weekend               | Weekend, Cool day       |
+| One evening out           | Evening                 |
+
+Every occasion has an outfit. That does not mean the capsule is covered. The brief also says “changeable spring weather”, and the Demo’s own question about a wet day shows it: no outfit in the capsule answers it yet. Name it and take it to [buying](./buying.md#the-wishlist).
+
+## On the Canvas
+
+- **Outfits** is the gallery. Select an outfit to open it in the builder.
+- The builder has two steps: **1. Compose** (pick pieces, each goes to its role) and **2. Describe** (**Name**, **Capsule**, **Styling formula**, **Why it works**, **Occasions**, **Seasons**, **Source**, **Status**, **Notes**).
+- Nothing is saved until you press **Save outfit**. **Status** is **Draft** or **Ready to wear**.
+- **Suggest pieces** proposes pieces you own for a request such as “dinner out, no jacket”. It fills the builder only; you still save the outfit.
+- A capsule’s page shows its **Outfits** count and the gap for a piece in none of them.

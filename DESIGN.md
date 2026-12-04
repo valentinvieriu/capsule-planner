@@ -20,14 +20,14 @@ An editorial menswear catalogue.
 
 ## Pages
 
-| Section    | Route                                                                                  | Purpose                                      |
-| ---------- | -------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Home       | `/`                                                                                    | Why a capsule works, the approach, the guide |
-| Learn      | `/learn/strategy`, `/learn/building-a-capsule`, `/learn/outfits`, `/learn/maintenance` | The guide, read in order                     |
-| Research   | `/research/`, `/research/inspiration`, `/research/sources`                             | The library that feeds Learn                 |
-| Principles | `/principles`                                                                          | Five "X over Y" values, each linked to Learn |
-| Canvas     | `/canvas/`                                                                             | The app and how to use it                    |
-| Project    | `/project/`                                                                            | Run your own copy; not in the menu           |
+| Section    | Route                                                                          | Purpose                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Home       | `/`                                                                            | What a capsule is, why, the principles, four strategy ideas, the method, the app, first questions: each with a figure |
+| Learn      | `/learn/` and 17 pages in four groups: Start here, Strategy, Method, Reference | The guide; the first three groups are read in order                                                                   |
+| Research   | `/research/`, `/research/inspiration`, `/research/sources`                     | The library that feeds Learn                                                                                          |
+| Principles | `/principles`                                                                  | Eight "X over Y" values, each shown on the example and linked to Learn                                                |
+| Canvas     | `/canvas/`                                                                     | The app and how to use it                                                                                             |
+| Project    | `/project/`                                                                    | Run your own copy; not in the menu                                                                                    |
 
 ## The app
 
@@ -44,13 +44,26 @@ The Capsule Canvas has three sections: Wardrobe (every piece: owned, wishlist, r
 
 ## The running example
 
-Every page uses the **Everyday capsule**, season **Spring 2027** (invented).
+Every page uses the **Everyday capsule**, season **Spring 2027** (invented). It is defined in `core/example.ts` and shown in full on `/learn/the-everyday-capsule`.
 
+- The brief: a week of office days and a weekend, with one evening out; smart casual, no suit; mild spring weather; navy, grey, black, white and beige, with burgundy as the one accent.
 - Tops: Navy oxford shirt, Black shirt, Burgundy shirt, Beige camp-collar shirt, Grey T-shirt, White shirt
 - Bottoms: Grey trousers, Black trousers, Beige chinos
-- Layers: Navy bomber jacket
-- Footwear: White sneakers, Black loafers
+- Outerwear: Navy bomber jacket
+- Shoes: White sneakers, Black loafers, and Brown loafers (wishlist, still to get)
 - Accessories: Black leather watch
-- Outfits: "Office day" = Navy oxford shirt + Grey trousers + White sneakers; "Evening" = Black shirt + Black trousers + Black loafers + Black leather watch; "Weekend" = Beige camp-collar shirt + Beige chinos + White sneakers
+- In the wardrobe, outside the capsule: Light jeans, Grey wool coat
+- Outfits: "Office day" = Navy oxford shirt + Grey trousers + White sneakers; "Meeting day" = White shirt + Grey trousers + Black loafers + Black leather watch; "Weekend" = Beige camp-collar shirt + Beige chinos + White sneakers; "Cool day" = Grey T-shirt + Beige chinos + Navy bomber jacket + White sneakers; "Evening" = Black shirt + Black trousers + Black loafers + Black leather watch
+- Counts: 13 pieces, 1 to get, 5 outfits, 36 possible combinations.
+
+The example is unfinished on purpose. The Burgundy shirt is in no outfit and the Brown loafers are still to get, so the board has two gaps to show and the guide has open questions to work through (listed on `/learn/the-everyday-capsule`).
 
 Do not introduce another scenario.
+
+## Figures
+
+The guide explains with pictures drawn from the example's 16 images, so a figure always matches the text.
+
+- `components/capsule-sheet.vue` (`<CapsuleSheet>`): the capsule as a reference card. Variants: `full`, `pieces`, `outfits` (all, or `only="office-day,evening"`), `strip` (one row of chosen pieces).
+- `components/capsule-figure.vue` (`<CapsuleFigure kind="…">`): `levels` (wardrobe → capsule → outfits), `palette`, `matrix` (every top with every bottom), `ladder` (smart to casual), `tally` (outfits per piece), `sum` (tops × bottoms × shoes), `anatomy` (one outfit by role), `fit` (fit points), `looks` (outfits composed from piece ids).
+- Both are registered globally, take a `caption`, and keep a light "paper" in the dark theme because the images are drawn on it.

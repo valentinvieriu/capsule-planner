@@ -209,12 +209,13 @@ test("the session: demo, clear, import, undo", () => {
   session.startDemo();
   assert.equal(session.getState().board.capsules[0]?.id, EXAMPLE_CAPSULE_ID);
   assert.ok(entries[STORAGE_KEY]);
-  const json = serializeExport(session.getState().board);
+  const { board } = session.getState(),
+    json = serializeExport(board);
   session.clear();
   assert.equal(session.getState().board.pieceOrder.length, 0);
   assert.equal(session.importBoard("{"), false);
   assert.equal(session.importBoard(json), true);
-  assert.equal(session.getState().board.outfits.length, 3);
+  assert.deepEqual(session.getState().board.outfits, board.outfits);
   assert.equal(session.undo(), true);
   assert.equal(session.getState().board.pieceOrder.length, 0);
 });
@@ -255,19 +256,19 @@ test("checks on the example: the gaps, the counts, the palette", () => {
     texts = gaps.map((gap) => gapText(board, gap));
   assert.deepEqual(
     gaps.filter((gap) => gap.kind === "unusedPiece").map((gap) => board.pieces[gap.pieceId]?.name),
-    ["Burgundy shirt", "Grey T-shirt", "White shirt", "Navy bomber jacket"],
+    ["Burgundy shirt"],
   );
   assert.deepEqual(
     gaps.filter((gap) => gap.kind === "toGet").map((gap) => board.pieces[gap.pieceId]?.name),
     ["Brown loafers"],
   );
-  assert.equal(gaps.length, 5);
+  assert.equal(gaps.length, 2);
   assert.ok(texts.includes("Brown loafers is still to get."));
   // Owned only: 6 tops × 3 bottoms × 2 shoes. Brown loafers (to get) add nothing.
   assert.deepEqual(capsuleCounts(board, EXAMPLE_CAPSULE_ID), {
     pieces: 13,
     toGet: 1,
-    outfits: 3,
+    outfits: 5,
     combinations: 36,
   });
   assert.equal(capsulePalette(board, EXAMPLE_CAPSULE_ID)[0]?.colour, "Black");
@@ -310,7 +311,7 @@ test("the catalogue and the capsule text", () => {
       "- Office day (ready): top: Navy oxford shirt; bottom: Grey trousers; shoes: White sneakers",
     ),
   );
-  assert.ok(about.includes("13 pieces, 1 to get, 3 outfits, 36 combinations"));
+  assert.ok(about.includes("13 pieces, 1 to get, 5 outfits, 36 combinations"));
   assert.ok(about.includes("- Burgundy shirt is in Everyday capsule but in none of its outfits."));
   assert.equal(capsuleText(board, "nope"), "");
 });

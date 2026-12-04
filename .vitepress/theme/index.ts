@@ -1,6 +1,7 @@
 import DefaultTheme from "vitepress/theme-without-fonts";
 import type { Theme } from "vitepress";
 import { defineAsyncComponent, h } from "vue";
+import CapsuleFigure from "./components/capsule-figure.vue";
 import CapsuleSheet from "./components/capsule-sheet.vue";
 import QuoteBlock from "./components/quote-block.vue";
 import "./tokens.css";
@@ -20,6 +21,9 @@ const theme: Theme = {
   // eslint-disable-next-line oxlint/prefer-readonly-parameter-types
   enhanceApp({ app }) {
     app.component("QuoteBlock", QuoteBlock);
+    // The guide's figures, used in Markdown without an import.
+    app.component("CapsuleSheet", CapsuleSheet);
+    app.component("CapsuleFigure", CapsuleFigure);
     // The app loads only on its own page, so the guide's pages do not carry it.
     app.component(
       "CapsuleCanvas",

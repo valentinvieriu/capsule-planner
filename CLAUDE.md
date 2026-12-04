@@ -12,8 +12,8 @@ Capsule Planner is a VitePress 2 site about capsule wardrobes, in two parts: the
 
 ```text
 docs/                  content (srcDir); only files here are published
-  index.md             home: the pitch, sends the reader to Learn or the Canvas
-  learn/               the guide: strategy, building a capsule, outfits, maintenance
+  index.md             home: what a capsule is, why, principles, strategy, method, questions, each with a figure
+  learn/               the guide in four groups: Start here, Strategy, Method, Reference (index.md is the map)
   research/            the library: sources, inspiration links, notes (feeds learn/)
   canvas/              the app page (index.md) and its manual (using.md)
   project/             running your own copy (not in the menu)
@@ -32,8 +32,12 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 
 ## Content
 
-- One running example everywhere, the "Everyday capsule" (Spring 2027), defined in `core/example.ts`; pages that mention it use the same names.
-- The example's bundled images live in `docs/public/everyday/` and are shared by the Canvas and the capsule sheet (`components/capsule-sheet.vue`), which shows them on the home page and in Learn.
+- One running example everywhere, the "Everyday capsule" (Spring 2027), defined in `core/example.ts` and shown in full on `docs/learn/the-everyday-capsule.md`; pages that mention it use the same names. It is unfinished on purpose (the Burgundy shirt is in no outfit, the Brown loafers are still to get): the guide works through those open questions, so do not "fix" them.
+- The example's bundled images live in `docs/public/everyday/` and are shared by the Canvas and the guide's figures. Figures are drawn from the example, never typed by hand: `<CapsuleSheet>` (`components/capsule-sheet.vue`: the capsule, its outfits, or a strip of pieces) and `<CapsuleFigure kind="…">` (`components/capsule-figure.vue`: levels, palette, matrix, ladder, tally, sum, anatomy, fit, looks). Both are registered globally. `DESIGN.md` lists them.
+- Learn teaches the ideas in the Canvas's own words, and every Learn page ends with "On the Canvas". When an app label, count or gap text changes, change the pages that quote it.
+- Learn links to sources through `docs/research/sources.md` anchors, not straight to the web.
+- A heading that starts with a digit gets an anchor with a leading underscore: `## 1. Audit your wardrobe` is `#_1-audit-your-wardrobe`.
+- Quote a front-matter `description` that contains a colon, or the page fails to load.
 - Links between pages are relative links to the `.md` file. Absolute URLs in components use `withBase()`.
 - The Research section only links to sources that were checked; never invent URLs.
 - The AI colour is `--cp-ai`, used for nothing else.

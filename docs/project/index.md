@@ -42,6 +42,6 @@ The browser talks to the model directly. Nothing passes through the site, and th
 
 - Run `vp check` before you commit. It runs format, lint, and type checks.
 - Run `vp run build` to check that every link works.
-- Use relative links to the `.md` file between pages, for example `[the formula](../learn/building-a-capsule.md#the-formula)`.
+- Use relative links to the `.md` file between pages, for example `[the three-outfit test](../learn/outfits.md#the-three-outfit-test)`.
 - Keep one example. Every page uses the Everyday capsule for Spring 2027, and the app’s example is the same.
 - Add research first, then turn it into Learn pages: see [Research](../research/index.md).

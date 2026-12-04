@@ -2,14 +2,45 @@ import type { DefaultTheme } from "vitepress";
 
 type Sidebar = DefaultTheme.SidebarItem[];
 
+// Learn is read in order: the idea, the ideas that decide which pieces, the
+// Steps (in the order the Capsule Canvas follows), and pages to come back to.
 export const learn: Sidebar = [
   {
-    text: "Learn",
+    text: "Start here",
     items: [
-      { text: "Strategy", link: "/learn/strategy" },
+      { text: "Overview", link: "/learn/" },
+      { text: "What a Capsule Is", link: "/learn/what-is-a-capsule" },
+      { text: "Why Build One", link: "/learn/why" },
+      { text: "The Everyday Capsule", link: "/learn/the-everyday-capsule" },
+    ],
+  },
+  {
+    text: "Strategy",
+    items: [
+      { text: "Start from Your Life", link: "/learn/your-life" },
+      { text: "Colour and Palette", link: "/learn/palette" },
+      { text: "Fit, Fabric, and Quality", link: "/learn/fit-and-fabric" },
+      { text: "Versatility", link: "/learn/versatility" },
+      { text: "How Many Pieces", link: "/learn/how-many-pieces" },
+    ],
+  },
+  {
+    text: "Method",
+    items: [
       { text: "Building a Capsule", link: "/learn/building-a-capsule" },
       { text: "Outfits", link: "/learn/outfits" },
+      { text: "Buying Well", link: "/learn/buying" },
       { text: "Maintenance", link: "/learn/maintenance" },
+    ],
+  },
+  {
+    text: "Reference",
+    items: [
+      { text: "Rules of Thumb", link: "/learn/rules-of-thumb" },
+      { text: "Common Mistakes", link: "/learn/mistakes" },
+      { text: "Other Capsules", link: "/learn/other-capsules" },
+      { text: "Questions People Ask", link: "/learn/questions" },
+      { text: "Glossary", link: "/learn/glossary" },
     ],
   },
 ];
@@ -20,6 +51,7 @@ export const research: Sidebar = [
     items: [
       { text: "Research Library", link: "/research/" },
       { text: "Inspiration", link: "/research/inspiration" },
+      { text: "Wardrobe Software and Startups", link: "/research/wardrobe-software" },
       { text: "Sources", link: "/research/sources" },
     ],
   },
