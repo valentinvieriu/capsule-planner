@@ -1,0 +1,381 @@
+/*
+ * Capsule Planner — Theme
+ *
+ * Tokens are defined in tokens.css (primitives + semantic layer).
+ * This file maps them to VitePress variables and applies component overrides.
+ *
+ * Typography: system fonts only. Headings use a serif stack, body copy a
+ * sans stack; nothing is downloaded.
+ */
+
+/* ─── Font stacks ─── */
+:root {
+  --vp-font-family-base: var(--ds-font-sans);
+  --vp-font-family-heading: var(--ds-font-serif);
+  --vp-font-family-mono: var(--ds-font-mono);
+}
+
+/* ─── Light mode — map semantic tokens to VitePress variables ─── */
+:root {
+  /* Brand scale */
+  --vp-c-brand-1: var(--ds-accent);
+  --vp-c-brand-2: var(--ds-accent-soft);
+  --vp-c-brand-3: var(--ds-accent-bright);
+  --vp-c-brand-soft: var(--ds-accent-muted);
+
+  /* Surfaces: warm paper, raised panels a little lighter */
+  --vp-c-bg: var(--cp-paper);
+  --vp-c-bg-alt: var(--cp-paper-deep);
+  --vp-c-bg-elv: var(--cp-card);
+  --vp-c-bg-soft: var(--ds-surface-soft);
+  --vp-c-border: oklch(0.27 0.01 70 / 0.14);
+  --vp-c-gutter: var(--cp-paper-deep);
+
+  /* Hero: solid ink, no gradient */
+  --vp-home-hero-name-color: var(--ds-ink-1, var(--cp-ink));
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  /* Buttons — brand */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--cp-paper);
+  --vp-button-brand-bg: var(--cp-ink);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: var(--cp-paper);
+  --vp-button-brand-hover-bg: var(--cp-accent);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: var(--cp-paper);
+  --vp-button-brand-active-bg: var(--cp-accent-soft);
+
+  /* Custom blocks — Tip (Cyan) */
+  --vp-custom-block-tip-border: oklch(from var(--cp-sage) l c h / 0.4);
+  --vp-custom-block-tip-text: oklch(0.45 0.07 150);
+  --vp-custom-block-tip-bg: oklch(from var(--cp-sage) l c h / 0.06);
+  --vp-custom-block-tip-code-bg: oklch(from var(--cp-sage) l c h / 0.08);
+
+  /* Custom blocks — Note (Indigo) */
+  --vp-custom-block-note-border: oklch(from var(--cp-accent) l c h / 0.3);
+  --vp-custom-block-note-text: oklch(0.4 0.08 50);
+  --vp-custom-block-note-bg: oklch(from var(--cp-accent) l c h / 0.06);
+  --vp-custom-block-note-code-bg: oklch(from var(--cp-accent) l c h / 0.08);
+
+  /* Custom blocks — Info (Gray) */
+  --vp-custom-block-info-border: oklch(0.6 0.01 70 / 0.3);
+  --vp-custom-block-info-text: var(--vp-c-text-1);
+  --vp-custom-block-info-bg: oklch(0.6 0.01 70 / 0.06);
+  --vp-custom-block-info-code-bg: oklch(0.6 0.01 70 / 0.08);
+
+  /* Custom blocks — Important (Purple) */
+  --vp-custom-block-important-border: oklch(from var(--cp-plum) l c h / 0.3);
+  --vp-custom-block-important-text: oklch(0.4 0.09 10);
+  --vp-custom-block-important-bg: oklch(from var(--cp-plum) l c h / 0.06);
+  --vp-custom-block-important-code-bg: oklch(from var(--cp-plum) l c h / 0.08);
+
+  /* Custom blocks — Warning (Orange) */
+  --vp-custom-block-warning-border: oklch(from var(--cp-clay) l c h / 0.4);
+  --vp-custom-block-warning-text: oklch(0.48 0.12 45);
+  --vp-custom-block-warning-bg: oklch(from var(--cp-clay) l c h / 0.06);
+  --vp-custom-block-warning-code-bg: oklch(from var(--cp-clay) l c h / 0.08);
+
+  /* Custom blocks — Danger / Caution (Red) */
+  --vp-custom-block-danger-border: oklch(0.58 0.2 25 / 0.4);
+  --vp-custom-block-danger-text: oklch(0.48 0.18 25);
+  --vp-custom-block-danger-bg: oklch(0.58 0.2 25 / 0.06);
+  --vp-custom-block-danger-code-bg: oklch(0.58 0.2 25 / 0.08);
+  --vp-custom-block-caution-border: var(--vp-custom-block-danger-border);
+  --vp-custom-block-caution-text: var(--vp-custom-block-danger-text);
+  --vp-custom-block-caution-bg: var(--vp-custom-block-danger-bg);
+  --vp-custom-block-caution-code-bg: var(--vp-custom-block-danger-code-bg);
+
+  /* Custom blocks — Details */
+  --vp-custom-block-details-border: var(--vp-custom-block-info-border);
+  --vp-custom-block-details-text: var(--vp-custom-block-info-text);
+  --vp-custom-block-details-bg: var(--vp-custom-block-info-bg);
+  --vp-custom-block-details-code-bg: var(--vp-custom-block-info-code-bg);
+
+  /* Badges */
+  --vp-badge-info-border: transparent;
+  --vp-badge-info-text: var(--vp-c-text-2);
+  --vp-badge-info-bg: oklch(0.6 0.01 70 / 0.12);
+  --vp-badge-tip-border: transparent;
+  --vp-badge-tip-text: oklch(0.45 0.07 150);
+  --vp-badge-tip-bg: oklch(from var(--cp-sage) l c h / 0.12);
+  --vp-badge-warning-border: transparent;
+  --vp-badge-warning-text: oklch(0.48 0.12 45);
+  --vp-badge-warning-bg: oklch(from var(--cp-clay) l c h / 0.12);
+  --vp-badge-danger-border: transparent;
+  --vp-badge-danger-text: oklch(0.48 0.18 25);
+  --vp-badge-danger-bg: oklch(0.58 0.2 25 / 0.12);
+
+  /* Code */
+  --vp-code-color: var(--vp-c-brand-1);
+  --vp-code-bg: oklch(from var(--cp-accent) l c h / 0.06);
+  --vp-code-block-bg: var(--cp-paper-deep);
+  --vp-code-tab-active-bar-color: var(--vp-c-brand-1);
+}
+
+/* ─── Dark mode — warm charcoal ─── */
+.dark {
+  /* Brand scale — lifted for readability on charcoal */
+  --vp-c-brand-1: oklch(0.78 0.09 55);
+  --vp-c-brand-2: oklch(0.82 0.08 55);
+  --vp-c-brand-3: oklch(0.86 0.07 55);
+  --vp-c-brand-soft: oklch(0.78 0.09 55 / 0.12);
+
+  /* Charcoal surfaces */
+  --vp-c-bg: var(--cp-charcoal);
+  --vp-c-bg-alt: var(--cp-charcoal-deep);
+  --vp-c-bg-elv: oklch(0.285 0.01 70);
+  --vp-c-bg-soft: var(--cp-charcoal-soft);
+
+  /* Text tuned for charcoal */
+  --vp-c-text-1: oklch(0.96 0.008 80 / 0.94);
+  --vp-c-text-2: oklch(0.96 0.008 80 / 0.66);
+  --vp-c-text-3: oklch(0.96 0.008 80 / 0.42);
+
+  /* Borders */
+  --vp-c-border: oklch(0.96 0.008 80 / 0.1);
+  --vp-c-divider: oklch(0.96 0.008 80 / 0.07);
+  --vp-c-gutter: oklch(0.17 0.008 70);
+
+  /* Hero name: solid */
+  --vp-home-hero-name-background: none;
+
+  /* Buttons */
+  --vp-button-brand-bg: var(--cp-paper);
+  --vp-button-brand-text: var(--cp-charcoal);
+  --vp-button-brand-hover-bg: var(--cp-accent-light);
+  --vp-button-brand-hover-text: var(--cp-charcoal);
+  --vp-button-brand-active-bg: var(--cp-accent-bright);
+  --vp-button-brand-active-text: var(--cp-charcoal);
+  /* Buttons — alt (glass-like on charcoal) */
+  --vp-button-alt-border: transparent;
+  --vp-button-alt-text: oklch(1 0 0 / 0.85);
+  --vp-button-alt-bg: oklch(1 0 0 / 0.08);
+  --vp-button-alt-hover-border: transparent;
+  --vp-button-alt-hover-text: oklch(1 0 0 / 0.95);
+  --vp-button-alt-hover-bg: oklch(1 0 0 / 0.12);
+  --vp-button-alt-active-border: transparent;
+  --vp-button-alt-active-text: oklch(1 0 0 / 0.95);
+  --vp-button-alt-active-bg: oklch(1 0 0 / 0.06);
+
+  /* Custom blocks — Tip (Cyan) */
+  --vp-custom-block-tip-border: oklch(from var(--cp-sage) l c h / 0.3);
+  --vp-custom-block-tip-text: var(--cp-sage);
+  --vp-custom-block-tip-bg: oklch(from var(--cp-sage) l c h / 0.06);
+  --vp-custom-block-tip-code-bg: oklch(from var(--cp-sage) l c h / 0.1);
+
+  /* Custom blocks — Note (Indigo) */
+  --vp-custom-block-note-border: oklch(0.78 0.09 55 / 0.3);
+  --vp-custom-block-note-text: oklch(0.82 0.07 55);
+  --vp-custom-block-note-bg: oklch(0.78 0.09 55 / 0.06);
+  --vp-custom-block-note-code-bg: oklch(0.78 0.09 55 / 0.1);
+
+  /* Custom blocks — Info (Gray) */
+  --vp-custom-block-info-border: oklch(1 0 0 / 0.1);
+  --vp-custom-block-info-text: var(--vp-c-text-1);
+  --vp-custom-block-info-bg: oklch(1 0 0 / 0.04);
+  --vp-custom-block-info-code-bg: oklch(1 0 0 / 0.06);
+
+  /* Custom blocks — Important (Purple) */
+  --vp-custom-block-important-border: oklch(0.65 0.18 330 / 0.3);
+  --vp-custom-block-important-text: oklch(0.72 0.15 330);
+  --vp-custom-block-important-bg: oklch(0.65 0.18 330 / 0.06);
+  --vp-custom-block-important-code-bg: oklch(0.65 0.18 330 / 0.1);
+
+  /* Custom blocks — Warning (Orange) */
+  --vp-custom-block-warning-border: oklch(0.75 0.17 45 / 0.35);
+  --vp-custom-block-warning-text: oklch(0.8 0.14 45);
+  --vp-custom-block-warning-bg: oklch(0.75 0.17 45 / 0.06);
+  --vp-custom-block-warning-code-bg: oklch(0.75 0.17 45 / 0.1);
+
+  /* Custom blocks — Danger / Caution (Red) */
+  --vp-custom-block-danger-border: oklch(0.65 0.2 25 / 0.35);
+  --vp-custom-block-danger-text: oklch(0.72 0.17 25);
+  --vp-custom-block-danger-bg: oklch(0.65 0.2 25 / 0.06);
+  --vp-custom-block-danger-code-bg: oklch(0.65 0.2 25 / 0.1);
+  --vp-custom-block-caution-border: var(--vp-custom-block-danger-border);
+  --vp-custom-block-caution-text: var(--vp-custom-block-danger-text);
+  --vp-custom-block-caution-bg: var(--vp-custom-block-danger-bg);
+  --vp-custom-block-caution-code-bg: var(--vp-custom-block-danger-code-bg);
+
+  /* Custom blocks — Details */
+  --vp-custom-block-details-border: var(--vp-custom-block-info-border);
+  --vp-custom-block-details-text: var(--vp-custom-block-info-text);
+  --vp-custom-block-details-bg: var(--vp-custom-block-info-bg);
+  --vp-custom-block-details-code-bg: var(--vp-custom-block-info-code-bg);
+
+  /* Badges */
+  --vp-badge-info-border: transparent;
+  --vp-badge-info-text: oklch(1 0 0 / 0.62);
+  --vp-badge-info-bg: oklch(1 0 0 / 0.08);
+  --vp-badge-tip-border: transparent;
+  --vp-badge-tip-text: var(--cp-sage);
+  --vp-badge-tip-bg: oklch(from var(--cp-sage) l c h / 0.12);
+  --vp-badge-warning-border: transparent;
+  --vp-badge-warning-text: oklch(0.8 0.14 45);
+  --vp-badge-warning-bg: oklch(0.75 0.17 45 / 0.12);
+  --vp-badge-danger-border: transparent;
+  --vp-badge-danger-text: oklch(0.72 0.17 25);
+  --vp-badge-danger-bg: oklch(0.65 0.2 25 / 0.12);
+
+  /* Code */
+  --vp-code-block-bg: oklch(0 0 0 / 0.2);
+  --vp-code-bg: oklch(1 0 0 / 0.06);
+}
+
+/* ─── Component overrides ─── */
+
+/* Typography: serif headings, light weight, wide-tracked small caps elsewhere */
+.VPHero .text {
+  font-family: var(--ds-font-serif);
+  font-weight: var(--ds-weight-medium);
+  letter-spacing: var(--ds-tracking-tight);
+  line-height: 1.1;
+}
+
+.VPHero .tagline {
+  font-weight: var(--ds-weight-regular);
+  font-size: 1.25rem;
+  opacity: 0.8;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: var(--ds-font-serif);
+  font-weight: var(--ds-weight-medium);
+  letter-spacing: var(--ds-tracking-snug);
+}
+
+/* Comfortable reading width for long-form prose */
+.vp-doc {
+  max-width: 68ch;
+}
+
+/* Nav title: the serif, in ink */
+.VPNavBarTitle .title {
+  font-family: var(--ds-font-serif);
+  font-weight: var(--ds-weight-semibold);
+}
+
+/* Hero image */
+.VPHero .VPImage {
+  max-width: 240px;
+  max-height: 240px;
+}
+
+/* Feature cards — subtle brand glow on hover, only when the card is a link */
+.VPFeature {
+  transition:
+    border-color var(--ds-duration-base) var(--ds-ease),
+    box-shadow var(--ds-duration-base) var(--ds-ease);
+}
+
+.VPFeature.link:hover {
+  border-color: var(--vp-c-brand-soft) !important;
+  box-shadow: var(--ds-shadow-md);
+}
+
+/* Blockquote — accent rule */
+.vp-doc blockquote {
+  border-left-color: var(--cp-accent);
+}
+
+/* ─── Manifesto page ─── */
+
+.manifesto-preamble {
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-relaxed);
+  margin: var(--ds-space-6) 0;
+  color: var(--vp-c-text-2);
+}
+
+.manifesto-values {
+  margin: var(--ds-space-8) 0;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-soft);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: var(--ds-shadow-sm);
+  overflow: hidden;
+  counter-reset: value-counter;
+}
+
+/*
+ * Each .manifesto-value is a two-column grid:
+ *   col 1 (2.5rem) — the counter label
+ *   col 2 (1fr)    — headline + description, both left-aligned to the same edge
+ */
+.manifesto-value {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--ds-space-4);
+  padding: var(--ds-space-5) var(--ds-space-6);
+  counter-increment: value-counter;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.manifesto-value:first-child {
+  border-top: none;
+}
+
+.manifesto-value::before {
+  content: "0" counter(value-counter);
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-label);
+  color: var(--vp-c-brand-1);
+  opacity: 0.55;
+  line-height: var(--ds-leading-tight);
+  padding-top: 0.2rem;
+}
+
+.manifesto-value p {
+  grid-column: 2;
+  margin: 0;
+  line-height: var(--ds-leading-normal);
+}
+
+.value-headline {
+  grid-row: 1;
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-medium);
+  margin-bottom: var(--ds-space-2) !important;
+}
+
+.value-desc {
+  grid-row: 2;
+  font-size: var(--ds-text-base);
+  color: var(--vp-c-text-2);
+  line-height: var(--ds-leading-relaxed);
+}
+
+/* Third paragraph: the "In practice" line, secondary to the value itself */
+.manifesto-value > p + p + p {
+  margin-top: var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+  color: var(--vp-c-text-2);
+}
+
+.manifesto-values strong {
+  color: var(--vp-c-brand-1);
+  font-weight: var(--ds-weight-bold);
+}
+
+.manifesto-values em {
+  color: var(--vp-c-text-3);
+  font-style: italic;
+}
+
+.manifesto-closing {
+  font-size: var(--ds-text-md);
+  font-style: italic;
+  text-align: center;
+  margin: var(--ds-space-8) auto;
+  max-width: 40ch;
+  color: var(--vp-c-text-2);
+}

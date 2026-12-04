@@ -1,0 +1,575 @@
+/*
+ * The Capsule Canvas, styled like an editorial menswear catalogue: warm paper,
+ * charcoal ink, thin beige rules, a serif for headings, wide-letter-spaced
+ * small caps for labels, soft rounded panels.
+ *
+ *   .capsule-canvas.cc
+ *     header.cc-top        title, section tabs (.cc-tabs), the board's actions
+ *     main.cc-main         one section: Wardrobe, Capsules, or Outfits
+ *     dialog.cc-editor     the piece editor
+ *
+ * Shared classes for every view: .cc-label, .cc-heading, .cc-subheading,
+ * .cc-button (.cc-primary, .cc-danger), .cc-input, .cc-field, .cc-panel,
+ * .cc-chips/.cc-chip, .cc-grid/.cc-card, .cc-thumb, .cc-tag, .cc-hint, .cc-empty.
+ * Colours come from the site's theme variables, so the dark theme follows.
+ * The AI's colour token is --cp-ai.
+ */
+
+.capsule-canvas {
+  --cc-paper: #faf7f2;
+  --cc-ink: #2b2b2e;
+  --cc-ink-soft: #5d5a55;
+  --cc-rule: #e3dccf;
+  --cc-panel: #fffdf9;
+  --cc-serif:
+    var(--ds-font-serif, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px));
+  min-height: 26rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--cc-ink);
+  background: var(--cc-paper);
+}
+
+.dark .capsule-canvas {
+  --cc-paper: var(--vp-c-bg);
+  --cc-ink: var(--vp-c-text-1);
+  --cc-ink-soft: var(--vp-c-text-2);
+  --cc-rule: var(--vp-c-divider);
+  --cc-panel: var(--vp-c-bg-soft);
+}
+
+.capsule-canvas :is(h1, h2, h3, p, ul, li, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.capsule-canvas ul {
+  list-style: none;
+}
+
+.capsule-canvas .cc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Small caps label: wide letter-spacing, small uppercase */
+.capsule-canvas .cc-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cc-ink-soft);
+}
+.capsule-canvas .cc-heading {
+  font-family: var(--cc-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 0;
+}
+.capsule-canvas .cc-subheading {
+  font-family: var(--cc-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.cc-hint {
+  font-size: 0.75rem;
+  color: var(--cc-ink-soft);
+}
+.cc-empty {
+  padding: 1rem 0;
+  color: var(--cc-ink-soft);
+}
+
+/* The top */
+.cc-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--cc-rule);
+}
+.cc-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+}
+.capsule-canvas .cc-title {
+  font-family: var(--cc-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  border: 0;
+}
+.cc-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+.capsule-canvas .cc-tab {
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cc-ink-soft);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+.capsule-canvas .cc-tab:hover {
+  color: var(--cc-ink);
+}
+.capsule-canvas .cc-tab[aria-current="page"] {
+  color: var(--cc-ink);
+  border-bottom-color: var(--cc-ink);
+}
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+}
+.cc-export {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+.cc-problem {
+  flex-basis: 100%;
+  color: var(--vp-c-danger-1, #b3261e);
+}
+
+/* Fields and buttons */
+.cc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.cc-field-grow {
+  flex: 1 1 14rem;
+}
+.cc-field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.capsule-canvas .cc-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--cc-ink);
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.5rem;
+}
+.capsule-canvas textarea.cc-input {
+  resize: vertical;
+}
+.capsule-canvas .cc-button,
+.capsule-canvas .cc-icon-button {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  color: var(--cc-ink);
+  cursor: pointer;
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 999px;
+}
+.capsule-canvas .cc-icon-button {
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: transparent;
+  border-color: transparent;
+}
+.capsule-canvas .cc-button .cc-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.capsule-canvas :is(.cc-button, .cc-icon-button):hover:not(:disabled) {
+  border-color: var(--cc-ink-soft);
+}
+.capsule-canvas :is(.cc-button, .cc-icon-button):disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.capsule-canvas .cc-primary {
+  color: var(--cc-paper);
+  background: var(--cc-ink);
+  border-color: var(--cc-ink);
+}
+.capsule-canvas .cc-danger {
+  color: var(--vp-c-danger-1, #b3261e);
+}
+.capsule-canvas :is(button, input, textarea, select, summary):focus-visible,
+.capsule-canvas label.cc-file:has(input:focus-visible) {
+  outline: 2px solid var(--cc-ink);
+  outline-offset: 2px;
+}
+.cc-check {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.capsule-canvas .cc-link {
+  padding: 0;
+  font: inherit;
+  color: var(--cc-ink);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.cc-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.capsule-canvas .cc-fieldset {
+  gap: 0.35rem;
+}
+
+/* Chips */
+.cc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.capsule-canvas .cc-chip {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--cc-ink);
+  cursor: pointer;
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 999px;
+}
+.capsule-canvas .cc-chip[aria-pressed="true"] {
+  color: var(--cc-paper);
+  background: var(--cc-ink);
+  border-color: var(--cc-ink);
+}
+.cc-chip-count {
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+.cc-tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cc-ink-soft);
+  border: 1px solid var(--cc-rule);
+  border-radius: 999px;
+}
+.cc-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--cc-rule);
+  border-radius: 50%;
+}
+
+/* The section */
+.cc-main {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+.cc-wardrobe {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.cc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.cc-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.75rem;
+}
+.cc-quick {
+  flex-flow: row wrap;
+  align-items: end;
+}
+.cc-quick .cc-subheading {
+  flex-basis: 100%;
+}
+.cc-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 2.5rem 0;
+  color: var(--cc-ink-soft);
+}
+.cc-library-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.cc-filters {
+  border-top: 1px solid var(--cc-rule);
+  border-bottom: 1px solid var(--cc-rule);
+}
+.cc-filters summary {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+.cc-filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: start;
+  padding-bottom: 0.75rem;
+}
+.cc-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.cc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cc-group-title {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--cc-rule);
+}
+
+/* The grid of cards */
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+.capsule-canvas .cc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: start;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--cc-ink);
+  text-align: left;
+  cursor: pointer;
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.75rem;
+}
+.capsule-canvas .cc-card:hover {
+  border-color: var(--cc-ink-soft);
+}
+.cc-card[data-status="wishlist"] {
+  border-style: dashed;
+}
+.cc-card[data-status="retired"] {
+  opacity: 0.6;
+}
+.cc-card-name {
+  font-family: var(--cc-serif);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.cc-card-detail {
+  font-size: 0.75rem;
+  color: var(--cc-ink-soft);
+}
+
+/* A piece's picture */
+.cc-thumb {
+  --cc-thumb: 5rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.cc-thumb[data-size="s"] {
+  --cc-thumb: 2.5rem;
+}
+.cc-thumb[data-size="l"] {
+  --cc-thumb: 100%;
+  width: 100%;
+}
+.cc-thumb-image {
+  display: block;
+  width: var(--cc-thumb);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.5rem;
+}
+.cc-thumb-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cc-thumb-label {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Drafts from photos */
+.cc-drafts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.cc-draft {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cc-rule);
+}
+.cc-draft-image {
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.5rem;
+}
+.cc-draft-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+.cc-draft-fields .cc-form-actions {
+  grid-column: 1 / -1;
+}
+
+/* The piece editor: a panel on the right, over the board */
+.capsule-canvas dialog.cc-editor {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: var(--cc-ink);
+  background: var(--cc-paper);
+  border: 0;
+  border-left: 1px solid var(--cc-rule);
+  box-shadow: var(--ds-shadow-lg, 0 8px 32px rgb(0 0 0 / 0.18));
+}
+.capsule-canvas dialog.cc-editor::backdrop {
+  background: rgb(0 0 0 / 0.25);
+}
+.cc-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.cc-editor-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+.cc-editor-title {
+  font-family: var(--cc-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  border: 0;
+}
+.cc-editor-photo {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+}
+.cc-editor-photo .cc-thumb {
+  width: 7rem;
+}
+.cc-editor-foot {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--cc-rule);
+}
+.cc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.cc-swatch-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.capsule-canvas .cc-colour {
+  width: 3rem;
+  height: 2rem;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .capsule-canvas {
+    height: auto;
+  }
+  .cc-top,
+  .cc-main {
+    padding-inline: 0.75rem;
+  }
+  .cc-field-pair,
+  .cc-draft {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cc-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  }
+}

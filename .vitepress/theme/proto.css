@@ -1,0 +1,1029 @@
+/* =====================================================================
+ * Capsule Planner: the editorial layer over tokens.css + style.css.
+ * Paper, ink and thin warm rules; serif headings; small tracked labels.
+ * ===================================================================== */
+
+/* ---------- 1. Semantic tokens ---------- */
+:root {
+  /* Ink: warm charcoal, from headings down to meta text (>= 4.5:1 on paper) */
+  --ds-ink-1: oklch(0.2 0.01 70); /* headings */
+  --ds-ink-2: oklch(0.3 0.01 70); /* body */
+  --ds-ink-3: oklch(0.45 0.012 70); /* secondary text */
+  --ds-ink-4: oklch(0.52 0.012 70); /* meta text */
+  --ds-rule: oklch(0.55 0.04 75 / 0.22); /* thin warm-beige rule */
+  --ds-rule-strong: oklch(0.2 0.01 70 / 0.8);
+
+  /* Reading typography */
+  --ds-font-size-body: clamp(1rem, 0.94rem + 0.3vw, 1.125rem); /* 16 -> 18px */
+  --ds-leading-body: 1.65;
+  /* ~72 characters of body text; independent of each element's own font-size */
+  --ds-measure: calc(var(--ds-font-size-body) * 31.2);
+
+  /* Section-level spacing */
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+
+  /* Map VitePress text roles onto the ink scale */
+  --vp-c-text-1: var(--ds-ink-2);
+  --vp-c-text-2: var(--ds-ink-3);
+  --vp-c-text-3: var(--ds-ink-4);
+  --vp-c-divider: var(--ds-rule);
+
+  --vp-custom-block-tip-text: oklch(0.42 0.07 150);
+  --vp-badge-tip-text: oklch(0.42 0.07 150);
+}
+
+.dark {
+  --ds-ink-1: oklch(0.97 0.006 80);
+  --ds-ink-2: oklch(0.88 0.008 80);
+  --ds-ink-3: oklch(0.74 0.01 80);
+  --ds-ink-4: oklch(0.66 0.01 80);
+  --ds-rule: oklch(0.96 0.008 80 / 0.12);
+  --ds-rule-strong: oklch(0.96 0.008 80 / 0.5);
+
+  --vp-c-brand-1: oklch(0.78 0.09 55);
+  --vp-c-brand-2: oklch(0.82 0.08 55);
+}
+
+/* ---------- 2. Global rendering details ---------- */
+body {
+  font-kerning: normal;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: oklch(from var(--cp-accent) l c h / 0.18);
+}
+.dark ::selection {
+  background: oklch(from var(--cp-accent-light) l c h / 0.3);
+}
+
+/* ---------- 3. Reading column ---------- */
+/* Prose keeps the measure; figures and the closing divider use the full
+   content width, so code and tables get room and line up with the pager. */
+.vp-doc {
+  font-size: var(--ds-font-size-body);
+  max-width: none;
+}
+.vp-doc > div > * {
+  max-width: var(--ds-measure);
+}
+.vp-doc > div > :is(table, div[class*="language-"], .vp-code-group, hr, .timeline) {
+  max-width: none;
+}
+
+/* ---------- Navigation ----------
+   Learn, Research and Principles are for reading; the Capsule Canvas is the
+   site's one app. Its link is drawn as a button, like the hero's second
+   action. The selector matches the link with or without a trailing slash. */
+.VPNavBarMenuLink:is([href$="/canvas/"], [href$="/canvas"], [href$="/canvas/index.html"]) > span {
+  padding: 0.375rem 0.9375rem;
+  /* The link's own line is as tall as the nav bar */
+  line-height: 1.25rem;
+  border-radius: var(--ds-radius-full);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  transition: background var(--ds-duration-base) var(--ds-ease);
+}
+.VPNavBarMenuLink:is([href$="/canvas/"], [href$="/canvas"], [href$="/canvas/index.html"]):hover
+  > span {
+  background: oklch(from var(--vp-c-brand-1) l c h / 0.22);
+}
+/* On the app's own pages the button is filled: you are here */
+.VPNavBarMenuLink.active:is([href$="/canvas/"], [href$="/canvas"], [href$="/canvas/index.html"])
+  > span {
+  color: var(--vp-button-brand-text);
+  background: var(--vp-button-brand-bg);
+}
+
+/* ---------- Figures ----------
+   A few figures shared by the guide, the principles and the home page. Each
+   keeps its words in the Markdown: a container around a list. */
+
+/* Timeline (`::: timeline` around a numbered list): a thin line with a
+   point for each item. Each item opens with its moment in bold. On phones
+   the line runs down the left. */
+.vp-doc .timeline ol {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .timeline ol::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.375rem;
+  width: 2px;
+  background: var(--ds-rule-strong);
+}
+.vp-doc .timeline li {
+  --point: var(--ds-accent);
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ds-ink-2);
+}
+.vp-doc .timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--point);
+  border-radius: 50%;
+  background: var(--vp-c-bg);
+  box-sizing: border-box;
+}
+/* The last point is filled: the end of the line. */
+.vp-doc .timeline li:last-child::before {
+  background: var(--point);
+}
+.vp-doc .timeline li > strong:first-child {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--ds-ink-1);
+}
+@media (min-width: 640px) {
+  .vp-doc .timeline ol {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .vp-doc .timeline ol::before {
+    top: 0.375rem;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ds-rule-strong);
+  }
+  .vp-doc .timeline li {
+    padding: 1.625rem 0 0;
+  }
+  .vp-doc .timeline li::before {
+    top: 0;
+  }
+  /* The first point is the line's start and the last one its end; a point
+     between them stands in the middle of its column. */
+  .vp-doc .timeline li:not(:first-child, :last-child) {
+    text-align: center;
+  }
+  .vp-doc .timeline li:not(:first-child, :last-child)::before {
+    left: calc(50% - 0.4375rem);
+  }
+  .vp-doc .timeline li:last-child {
+    text-align: right;
+  }
+  .vp-doc .timeline li:last-child::before {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* ---------- Home ----------
+   Content shares the hero's 1152px container and left edge. Each section is
+   a container with its own layout, so the page has rhythm: the year as a
+   timeline, a full-bleed band for the approach (text beside three panels),
+   and the guide's index, which ends the page. The hero shows the example
+   capsule. Sections open with a small tracked label (`{.eyebrow}`) and a
+   claim heading in the serif. */
+.VPHome .vp-doc > div > div {
+  max-width: none;
+  --ds-font-size-body: 1.125rem;
+  --home-measure: 38rem;
+  --home-gap: clamp(5rem, 3rem + 6vw, 8rem);
+  font-size: var(--ds-font-size-body);
+}
+.VPHome .vp-doc > div > div > * {
+  max-width: none;
+  margin-block: 0;
+}
+.VPHome .vp-doc > div > div > * + * {
+  margin-top: var(--home-gap);
+}
+.VPHome .vp-doc > div > div > :first-child {
+  margin-top: var(--ds-space-8);
+}
+.VPHome .vp-doc p:not(.eyebrow) {
+  max-width: var(--home-measure);
+}
+.VPHome .vp-doc .eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+.VPHome .vp-doc h2 {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--ds-font-serif);
+  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.VPHome .vp-doc .header-anchor {
+  display: none;
+}
+
+/* Hero: one phrase of the headline in italic accent */
+.VPHero .text .hero-accent {
+  font-style: italic;
+  color: var(--ds-accent);
+}
+
+/* Bold on home marks a defined term or the sentence where the story turns */
+.VPHome .vp-doc p > strong {
+  color: var(--ds-ink-1);
+}
+
+/* Split: heading and text on the left, one visual on the right */
+@media (min-width: 960px) {
+  .vp-doc .home-split {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    /* Text rows on the left (label, heading, paragraphs). The last row
+       absorbs the visual's extra height so the text keeps its rhythm. */
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .vp-doc .home-split > * {
+    grid-column: 1;
+  }
+  /* Grid items do not collapse margins, so keep only the bottom one */
+  .VPHome .vp-doc .home-split > p:not(.eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .vp-doc .home-split > .home-guide {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+  .vp-doc .home-split:has(.home-guide) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* Band: full-bleed tint for the approach */
+.vp-doc .home-band {
+  --vp-c-bg: var(--vp-c-bg-soft);
+  margin-inline: var(--vp-offset, calc(50% - 50vw));
+  padding: clamp(4rem, 2rem + 5vw, 6rem) calc(var(--vp-offset, calc(50% - 50vw)) * -1);
+  background: var(--vp-c-bg);
+}
+
+/* Pillars: the approach in three panels (`::: home-pillars` around a
+   numbered list; each item opens with its label in bold). They sit in the
+   tinted band, so they are the page's own card colour, flat, with a thin rule
+   along the top. */
+.vp-doc .home-pillars > ol {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .home-pillars > ol > li {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.625rem;
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-lg);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ds-ink-2);
+  background: var(--vp-c-bg-elv);
+}
+.vp-doc .home-pillars > ol > li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ds-accent);
+}
+.vp-doc .home-pillars > ol > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--ds-ink-1);
+}
+@media (min-width: 960px) {
+  .vp-doc .home-pillars > ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+/* In the dark theme the band and the panels are almost the same colour. */
+.dark .vp-doc .home-pillars > ol > li {
+  background: oklch(from var(--vp-c-bg-elv) calc(l + 0.03) c h);
+}
+
+/* The guide's timeline at home size: the home body text is larger. */
+.VPHome .vp-doc .timeline li {
+  font-size: 1rem;
+}
+.VPHome .vp-doc .timeline li > strong:first-child {
+  font-size: 0.8125rem;
+}
+
+/* Section A closes on the turn: a bold sentence, larger than body text, so
+   the reason the timeline matters is not lost under it. */
+.VPHome .vp-doc .home-section > .timeline + p {
+  max-width: 44rem;
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.VPHome .vp-doc .home-section > .timeline + p > strong {
+  font-weight: 750;
+}
+
+/* Guide index: number, title, one sentence; the whole row is the link */
+.vp-doc .home-guide ol {
+  list-style: none;
+  counter-reset: chapter;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ds-rule);
+}
+.vp-doc .home-guide li {
+  counter-increment: chapter;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 1.5rem;
+  column-gap: 0.75rem;
+  margin: 0;
+  padding: 1.125rem 0.5rem 1.25rem 0;
+  border-bottom: 1px solid var(--ds-rule);
+  font-size: 0.9875rem;
+  line-height: 1.5;
+  color: var(--ds-ink-3);
+}
+.vp-doc .home-guide li::before {
+  content: counter(chapter, decimal-leading-zero);
+  grid-row: span 2;
+  padding-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-brand-1);
+}
+.vp-doc .home-guide li::after {
+  content: "→";
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--ds-ink-4);
+  transition:
+    transform var(--ds-duration-base) var(--ds-ease),
+    color var(--ds-duration-base) var(--ds-ease);
+}
+.vp-doc .home-guide li a {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-ink-1);
+  text-decoration: none;
+}
+.vp-doc .home-guide li a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.vp-doc .home-guide li:hover a {
+  color: var(--vp-c-brand-1);
+}
+.vp-doc .home-guide li:hover::after {
+  color: var(--vp-c-brand-1);
+  transform: translateX(4px);
+}
+
+/* A link marked `{.home-button}` is a button on its own line; the rest of
+   its paragraph is a quiet line under it. */
+.VPHome .vp-doc p:has(> a.home-button) {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--ds-ink-3);
+}
+.vp-doc a.home-button {
+  display: table;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--ds-radius-full);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--vp-button-brand-text);
+  background: var(--vp-button-brand-bg);
+  transition: background var(--ds-duration-base) var(--ds-ease);
+}
+.vp-doc a.home-button:hover {
+  color: var(--vp-button-brand-hover-text);
+  background: var(--vp-button-brand-hover-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .home-guide li:hover::after {
+    transform: none;
+  }
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: var(--ds-leading-body); /* p was 1.75, li 1.5 */
+  text-wrap: pretty;
+}
+.vp-doc p {
+  margin: 1.1em 0;
+}
+.vp-doc li + li {
+  margin-top: 0.45em;
+}
+.vp-doc li::marker {
+  color: var(--ds-ink-4);
+}
+.vp-doc ol > li::marker {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 4. Headings: whitespace instead of rules ---------- */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: var(--ds-font-serif);
+  color: var(--ds-ink-1);
+  text-wrap: balance;
+}
+.vp-doc h1 {
+  font-size: clamp(2rem, 1.55rem + 1.5vw, 2.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  margin-bottom: 0.55em;
+}
+.vp-doc h2 {
+  border-top: 0;
+  padding-top: 0;
+  margin: 2.4em 0 0.55em;
+  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* VitePress offsets the anchor by its own 24px h2 padding-top, removed above */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+.vp-doc h3 {
+  font-size: 1.2em;
+  font-weight: 500;
+  margin: 2em 0 0.4em;
+}
+
+/* Lead paragraph directly under the page title */
+.vp-doc h1 + p {
+  font-size: 1.16em;
+  line-height: 1.55;
+  color: var(--ds-ink-3);
+  letter-spacing: -0.005em;
+}
+
+/* "Concept 3 of 5" → eyebrow (recommend a frontmatter-driven component) */
+.vp-doc > div > p:first-child:has(> em:only-child) {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+.vp-doc > div > p:first-child > em:only-child {
+  font-style: normal;
+}
+
+.vp-doc hr {
+  margin: var(--ds-space-12) 0;
+}
+
+/* ---------- 5. Links ---------- */
+.vp-doc a {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: oklch(from var(--vp-c-brand-1) l c h / 0.4);
+  transition: text-decoration-color var(--ds-duration-base) var(--ds-ease);
+}
+.vp-doc a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- 6. Blockquotes: two distinct roles ---------- */
+
+/* 6a. Single-paragraph quote = thesis / pull quote */
+.vp-doc blockquote:not(:has(> p + p)) {
+  margin: var(--ds-space-8) 0;
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 3px solid;
+  border-color: var(--ds-accent);
+  color: var(--ds-ink-1);
+}
+.vp-doc blockquote:not(:has(> p + p)) > p {
+  font-size: 1.22em;
+  line-height: 1.45;
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* 6b. Multi-paragraph quote = structured record (e.g. the judgment diff) */
+.vp-doc blockquote:has(> p + p) {
+  margin: var(--ds-space-8) 0;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-lg);
+  background: var(--vp-c-bg-soft);
+  color: var(--ds-ink-2);
+}
+.vp-doc blockquote:has(> p + p) > p {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  column-gap: 1rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.75rem 0;
+  font-size: 1em;
+  border-top: 1px solid var(--ds-rule);
+}
+.vp-doc blockquote:has(> p + p) > p:first-child {
+  border-top: 0;
+}
+.vp-doc blockquote:has(> p + p) > p > strong:first-child {
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-3);
+}
+
+/* ---------- 7. Tables: hairlines, no zebra ---------- */
+@media (min-width: 640px) {
+  .vp-doc table {
+    display: table;
+    width: 100%;
+  }
+}
+.vp-doc table {
+  margin: var(--ds-space-8) 0;
+  border-collapse: collapse;
+}
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+  border-top: 0;
+}
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  border-bottom: 1px solid var(--ds-rule);
+  padding: 0.8rem 1.25rem 0.8rem 0;
+  vertical-align: top;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.vp-doc th {
+  background: transparent;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-3);
+  border-bottom-color: var(--ds-rule-strong);
+}
+.vp-doc td:first-child {
+  color: var(--ds-ink-1);
+}
+
+/* ---------- 8. Manifesto: a centered declaration ---------- */
+/* manifesto.md sets `aside: false` (no headings to outline) and
+   `pageClass: manifesto-page`. Text, divider and "last updated" share one
+   centered column. */
+.manifesto-page .VPDoc .content-container {
+  max-width: var(--ds-measure);
+  margin-inline: auto;
+}
+.manifesto-preamble {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--ds-ink-2);
+}
+.manifesto-values {
+  margin: var(--ds-space-12) 0 var(--ds-space-8);
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ds-rule-strong);
+  border-bottom: 1px solid var(--ds-rule-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+.manifesto-value {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline; /* number sits on the headline's baseline */
+  padding: 1.75rem 0;
+  border-top-color: var(--ds-rule);
+}
+.manifesto-value::before {
+  opacity: 1;
+  padding-top: 0;
+  color: var(--ds-ink-4);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Numbers hang in the margin and the block widens symmetrically, so each
+   side of "over" fits on one line while the text keeps the prose edge. */
+@media (min-width: 768px) {
+  .manifesto-page .manifesto-values {
+    max-width: none;
+    margin-inline: -3.25rem;
+  }
+  .manifesto-page .manifesto-value {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    column-gap: 0;
+  }
+}
+
+/* Headline row → [left value] over [right value] */
+.manifesto-value > p:first-of-type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.25rem minmax(0, 1fr);
+  justify-items: center;
+  align-items: baseline;
+  margin: 0 0 0.5rem;
+  font-size: 0.8em; /* sizes the bare word "over" */
+  font-style: italic;
+  color: var(--ds-ink-4);
+}
+.manifesto-value > p:first-of-type > strong,
+.manifesto-value > p:first-of-type > em {
+  justify-self: start;
+  font-size: 1.5em;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+.manifesto-values .manifesto-value strong {
+  color: var(--ds-ink-1);
+  font-style: normal;
+  font-weight: 740;
+}
+.manifesto-values .manifesto-value em {
+  color: var(--ds-ink-3);
+  font-weight: 450;
+}
+/* The value's meaning reads as body text, not as a caption */
+.manifesto-value > p + p {
+  margin: 0;
+  color: var(--ds-ink-2);
+  line-height: 1.6;
+}
+/* "In practice" line: quieter, with the label set as a small tag */
+.manifesto-value > p + p + p {
+  margin-top: 0.75rem;
+  font-size: 0.85em;
+  line-height: 1.55;
+  color: var(--ds-ink-3);
+}
+.manifesto-value > p + p + p > em:first-child {
+  margin-right: 0.3em;
+  font-size: 0.8em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-4);
+}
+/* Narrow screens: number above the headline (no indent column), then
+   "Left value" on its own line and "over right value" below it */
+@media (max-width: 767px) {
+  .manifesto-value {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manifesto-value::before {
+    margin-bottom: 0.5rem;
+  }
+  .manifesto-value > p {
+    grid-column: 1;
+  }
+  .manifesto-value > p:first-of-type {
+    display: block;
+  }
+  .manifesto-value > p:first-of-type > strong {
+    display: block;
+  }
+}
+.vp-doc .manifesto-closing {
+  max-width: 34ch;
+  margin: var(--ds-space-12) auto;
+  font-size: 1.1em;
+  line-height: 1.5;
+  color: var(--ds-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- 10. Home hero + features ---------- */
+.VPHero .text {
+  font-family: var(--ds-font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* The site's name is a small tracked label above the headline */
+.VPHero .name {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--ds-font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+.VPHero .strapline {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--ds-ink-4);
+}
+/* The strapline under the hero's tagline: small, wide-tracked capitals */
+.VPHero .tagline + .actions {
+  margin-top: 1.5rem;
+}
+.VPHero .text {
+  color: var(--ds-ink-1);
+  text-wrap: balance;
+}
+/* The hero’s image column holds a figure (components/capsule-preview.vue: the
+   example capsule), not a square image, so it sizes to the
+   figure and ends on the page's right edge, like the sections below. Under
+   960px the figure follows the buttons and the text stays left-aligned. */
+.hero-figure {
+  /* Above the hero's glow (.image-bg), which is placed absolutely. */
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+}
+.VPHero .image:has(.hero-figure) .image-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  height: auto;
+  margin: 0;
+  transform: none;
+}
+.VPHero .image:has(.hero-figure) .image-bg {
+  width: 70%;
+  height: 70%;
+}
+@media (max-width: 959px) {
+  :root .VPHome .VPHero.has-image .container {
+    text-align: left;
+  }
+  :root .VPHome .VPHero.has-image :is(.name, .text, .tagline) {
+    margin: 0;
+  }
+  :root .VPHome .VPHero.has-image .actions {
+    justify-content: flex-start;
+  }
+  .VPHero .image:has(.hero-figure) {
+    order: 3;
+    margin: 3rem 0 0;
+  }
+  .VPHero .image:has(.hero-figure) .image-container {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* On phones the hero is the headline, the tagline, and the buttons: the
+   figure would push "Why a capsule works" a screen down, and the approach
+   section says the same in words. */
+@media (max-width: 639px) {
+  .VPHero .image:has(.hero-figure) {
+    display: none;
+  }
+}
+/* Between 960 and 1200px VitePress gives the text a fixed width and leaves
+   the figure too little room. Here the text takes what is left, and the
+   figure a fixed width. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .VPHome .VPHero.has-image .container {
+    gap: 2rem;
+  }
+  .VPHome .VPHero.has-image .main {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  .VPHome .VPHero .image:has(.hero-figure) {
+    flex: 0 0 24rem;
+  }
+  .VPHome .VPHero.has-image .text {
+    font-size: 2.75rem;
+    line-height: 1.12;
+  }
+  .VPHome .VPHero.has-image .tagline {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+}
+/* On wide screens the text stands centred against the board, so it does
+   not leave an empty corner under the buttons. */
+@media (min-width: 960px) {
+  .VPHome .VPHero.has-image .container {
+    align-items: center;
+  }
+  .VPHero .image:has(.hero-figure) {
+    min-height: 0;
+  }
+}
+
+.VPHero .tagline {
+  opacity: 1;
+  color: var(--ds-ink-3);
+  font-weight: 450;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.VPFeatures .items {
+  counter-reset: feature;
+}
+.VPFeatures .item {
+  counter-increment: feature;
+}
+.VPFeature {
+  background: transparent !important;
+  border: 1px solid var(--ds-rule) !important;
+  border-radius: var(--ds-radius-lg);
+  transition:
+    border-color var(--ds-duration-base) var(--ds-ease),
+    transform var(--ds-duration-base) var(--ds-ease),
+    box-shadow var(--ds-duration-base) var(--ds-ease);
+}
+/* Only cards with a `link` look interactive */
+.VPFeature.link:is(:hover, :focus-visible) {
+  border-color: oklch(from var(--vp-c-brand-1) l c h / 0.5) !important;
+  box-shadow: var(--ds-shadow-md);
+  transform: translateY(-2px);
+}
+.VPFeature .box {
+  padding: 1.5rem 1.5rem 1.625rem;
+}
+.VPFeature .box::before {
+  content: "0" counter(feature);
+  display: block;
+  margin-bottom: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-brand-1);
+}
+.VPFeature .title {
+  font-size: 1.125rem;
+  font-weight: 720;
+  letter-spacing: -0.012em;
+  color: var(--ds-ink-1);
+}
+.VPFeature .details {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ds-ink-3);
+}
+/* `linkText` names the guide page the card opens; it sits on the bottom edge */
+.VPFeature .box .link-text {
+  padding-top: 1.25rem;
+}
+.VPFeature .box .link-text-value {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.VPFeature .link-text-icon {
+  transition: transform var(--ds-duration-base) var(--ds-ease);
+}
+.VPFeature.link:is(:hover, :focus-visible) .link-text-icon {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPFeature,
+  .VPFeature.link:is(:hover, :focus-visible),
+  .VPFeature.link:is(:hover, :focus-visible) .link-text-icon {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- 11. Chrome: nav, outline, meta ---------- */
+/* The site name: the serif, in ink */
+.VPNavBarTitle .title {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ds-ink-1);
+  font-family: var(--ds-font-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+/* Outline: wrap instead of truncating headings mid-word */
+.VPDocAsideOutline .outline-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.4;
+  padding: 4px 0;
+}
+.VPLastUpdated,
+.VPFooter .message {
+  color: var(--ds-ink-4);
+}
+
+/* ---------- 12. Code blocks ---------- */
+.vp-doc div[class*="language-"] {
+  margin-block: var(--ds-space-8); /* block only: keeps VitePress's mobile full-bleed */
+}
+.vp-doc div[class*="language-"] code {
+  font-size: 0.8125em;
+  line-height: 1.6;
+}
+/* Templates and diffs are prose: wrap them instead of scrolling sideways */
+.vp-doc :is(.language-md, .language-markdown, .language-diff, .language-txt, .language-text) pre,
+.vp-doc :is(.language-md, .language-markdown, .language-diff, .language-txt, .language-text) code {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.vp-doc :is(.language-md, .language-markdown, .language-diff, .language-txt, .language-text) code {
+  width: auto;
+}
+/* Wrapped diff lines hang past the +/− gutter */
+.vp-doc .language-diff .line {
+  display: inline-block;
+  width: 100%;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+/* ---------- 13. Sidebar: page-colored, numbered like "Guide N of 5" ---------- */
+:root {
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+}
+@media (min-width: 960px) {
+  .VPSidebar {
+    border-right: 1px solid var(--ds-rule);
+  }
+}
+.VPSidebar .level-0 > .items {
+  counter-reset: guide;
+}
+.VPSidebarItem.level-1 {
+  counter-increment: guide;
+}
+.VPSidebarItem.level-1 .text {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+.VPSidebarItem.level-1 .text::before {
+  content: counter(guide);
+  display: inline-block;
+  width: 1.5em;
+  text-indent: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink-4);
+}
+.VPSidebarItem.level-1.is-active .text::before {
+  color: inherit;
+}

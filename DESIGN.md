@@ -1,0 +1,56 @@
+# Capsule Planner: design brief
+
+## Purpose
+
+Capsule Planner helps one person build and keep a capsule wardrobe. It has two parts: documentation that teaches the method, and an app, the Capsule Canvas, for building a capsule. AI supports inspiration and maintenance, and the person decides.
+
+## Audience
+
+An adult who wants a smaller, more useful wardrobe and is willing to think about it. No fashion knowledge is assumed.
+
+## Look and feel
+
+An editorial menswear catalogue.
+
+- Warm off-white paper (about #f8f5f0), charcoal ink, thin warm-beige rules.
+- Serif headings (a system serif stack, no web fonts), a system sans for body text.
+- Small uppercase labels with wide letter spacing, such as "TIMELESS · VERSATILE · EFFORTLESS".
+- Soft rounded panels. The dark theme is warm charcoal.
+- Tokens: `tokens.css` (primitives `--cp-*`, semantic `--ds-*`), mapped to `--vp-*` in `style.css`. The AI colour is `--cp-ai`, a purple used for nothing else.
+
+## Pages
+
+| Section    | Route                                                                                  | Purpose                                      |
+| ---------- | -------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Home       | `/`                                                                                    | Why a capsule works, the approach, the guide |
+| Learn      | `/learn/strategy`, `/learn/building-a-capsule`, `/learn/outfits`, `/learn/maintenance` | The guide, read in order                     |
+| Research   | `/research/`, `/research/inspiration`, `/research/sources`                             | The library that feeds Learn                 |
+| Principles | `/principles`                                                                          | Five "X over Y" values, each linked to Learn |
+| Canvas     | `/canvas/`                                                                             | The app and how to use it                    |
+| Project    | `/project/`                                                                            | Run your own copy; not in the menu           |
+
+## The app
+
+The Capsule Canvas has three sections: Wardrobe (every piece: owned, wishlist, retired), Capsules (curated selections of wardrobe pieces), and Outfits (pieces filling roles: top, bottom, outerwear, shoes, bag, belt, accessories). The taxonomy (8 categories with subcategories, colours, seasons, occasions) is adapted from Sardrobe (MIT). Data stays in the browser; photos in IndexedDB.
+
+## AI rules
+
+1. The person decides. AI never fills the capsule and never shops for you.
+2. AI is a tool for thought. It asks questions and challenges: gaps, overlaps, colour balance, how many outfits a piece makes. Its output is shown next to what it questions, marked as AI, and never stored as part of the capsule.
+3. AI may suggest one thing at a time, only when asked, and the person accepts or dismisses it.
+4. Code reports what is missing; AI questions what is written.
+5. Bring your own model: a local model (Ollama, LM Studio) first, or a hosted provider with the user's own key. The browser calls it directly; nothing passes through the site; the site ships no key. The app works fully without AI.
+6. Credit for the idea: Advait Sarkar's TED talk "How to stop AI from killing your critical thinking" (AI should "challenge, not obey").
+
+## The running example
+
+Every page uses the **Everyday capsule**, season **Spring 2027** (invented).
+
+- Tops: Navy oxford shirt, Black shirt, Burgundy shirt, Beige camp-collar shirt, Grey T-shirt, White shirt
+- Bottoms: Grey trousers, Black trousers, Beige chinos
+- Layers: Navy bomber jacket
+- Footwear: White sneakers, Black loafers
+- Accessories: Black leather watch
+- Outfits: "Office day" = Navy oxford shirt + Grey trousers + White sneakers; "Evening" = Black shirt + Black trousers + Black loafers; "Weekend" = Beige camp-collar shirt + Beige chinos + White sneakers
+
+Do not introduce another scenario.

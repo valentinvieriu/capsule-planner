@@ -1,0 +1,25 @@
+{
+  "plansDirectory": ".claude/plans",
+  "permissions": {
+    "allow": ["Bash(rm * .claude-artifacts/*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | xargs -I{} vp fmt --write '{}'",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | xargs -I{} vp lint '{}'",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

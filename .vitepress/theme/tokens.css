@@ -1,0 +1,147 @@
+/**
+ * Capsule Planner — Design Tokens
+ * ----------------------------------------------------------------------------
+ * An editorial menswear catalogue: warm off-white paper, charcoal ink, thin
+ * warm-beige rules, a serif for headings. Two layers:
+ *
+ *   1. PRIMITIVES  (--cp-*)   Raw, mode-agnostic values. Components do not use
+ *                             these directly; the semantic layer draws from them.
+ *   2. SEMANTIC    (--ds-*)   Role-based tokens (surface, ink, accent…). These
+ *                             are what components and overrides use, and they
+ *                             re-map per color mode.
+ *
+ * VitePress core variables (--vp-*) are mapped from the semantic layer in
+ * style.css so the default theme inherits the system automatically.
+ * ----------------------------------------------------------------------------
+ */
+
+:root {
+  /* ===================================================== COLOR PRIMITIVES === */
+
+  /* Paper and ink */
+  --cp-paper: oklch(0.972 0.008 80); /* about #f8f5f0 */
+  --cp-paper-deep: oklch(0.945 0.012 78);
+  --cp-card: oklch(0.992 0.004 80);
+  --cp-ink: oklch(0.27 0.01 70);
+
+  /* Accent: a deep cognac. */
+  --cp-accent: oklch(0.46 0.09 50);
+  --cp-accent-soft: oklch(0.52 0.09 50);
+  --cp-accent-bright: oklch(0.58 0.09 50);
+  --cp-accent-light: oklch(0.78 0.09 55);
+  --cp-accent-tint: oklch(0.92 0.03 65);
+
+  /* Supporting hues for notes and badges */
+  --cp-sage: oklch(0.6 0.06 150);
+  --cp-clay: oklch(0.62 0.12 45);
+  --cp-plum: oklch(0.45 0.08 10);
+
+  /* Dark theme: warm charcoal */
+  --cp-charcoal: oklch(0.215 0.008 70);
+  --cp-charcoal-deep: oklch(0.185 0.008 70);
+  --cp-charcoal-soft: oklch(0.255 0.01 70);
+
+  /* AI has one colour, a purple, so it reads as "the model" and nothing else
+     uses it. The app's sparks, asks, questions, and AI marks use --cp-ai. */
+  --cp-ai: oklch(0.52 0.22 302);
+
+  /* ===================================================== TYPOGRAPHY ========= */
+
+  /* Families: system fonts only, so nothing is downloaded. */
+  --ds-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman",
+    serif;
+  --ds-font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  /* Weights */
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+  --ds-weight-extrabold: 800;
+  --ds-weight-black: 900;
+
+  /* Type scale */
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-base: 1rem;
+  --ds-text-md: 1.05rem;
+  --ds-text-lg: 1.15rem;
+  --ds-text-xl: 1.25rem;
+  --ds-text-2xl: 1.5rem;
+  --ds-text-3xl: 2rem;
+  --ds-text-4xl: 2.75rem;
+
+  /* Line heights */
+  --ds-leading-tight: 1.2;
+  --ds-leading-snug: 1.4;
+  --ds-leading-normal: 1.5;
+  --ds-leading-relaxed: 1.7;
+
+  /* Letter spacing */
+  --ds-tracking-tight: -0.015em;
+  --ds-tracking-snug: -0.01em;
+  --ds-tracking-normal: 0;
+  --ds-tracking-label: 0.18em; /* small uppercase labels */
+
+  /* ===================================================== SPACING ============ */
+
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-7: 1.75rem;
+  --ds-space-8: 2rem;
+
+  /* ===================================================== RADII ============== */
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 16px;
+  --ds-radius-full: 9999px;
+
+  /* ===================================================== ELEVATION ========== */
+
+  --ds-shadow-sm: 0 1px 2px oklch(0.27 0.01 70 / 0.06);
+  --ds-shadow-md: 0 4px 14px oklch(0.27 0.01 70 / 0.08);
+  --ds-shadow-lg: 0 14px 36px oklch(0.27 0.01 70 / 0.1);
+
+  /* ===================================================== MOTION ============= */
+
+  --ds-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-duration-fast: 120ms;
+  --ds-duration-base: 200ms;
+
+  /* ===================================================== SEMANTIC: LIGHT ==== */
+
+  --ds-accent: var(--cp-accent);
+  --ds-accent-soft: var(--cp-accent-soft);
+  --ds-accent-bright: var(--cp-accent-bright);
+  --ds-accent-muted: var(--cp-accent-tint);
+
+  --ds-info: var(--cp-sage);
+  --ds-highlight: var(--cp-plum);
+  --ds-warning: var(--cp-clay);
+
+  /* Surfaces */
+  --ds-surface: var(--cp-paper);
+  --ds-surface-soft: var(--cp-paper-deep);
+  --ds-surface-alt: var(--cp-paper-deep);
+}
+
+.dark {
+  /* ===================================================== SEMANTIC: DARK ===== */
+  --ds-accent: var(--cp-accent-light);
+  --ds-accent-soft: var(--cp-accent-bright);
+
+  --ds-surface: var(--cp-charcoal);
+  --ds-surface-soft: var(--cp-charcoal-soft);
+  --ds-surface-alt: var(--cp-charcoal-deep);
+
+  --cp-ai: oklch(0.76 0.14 302);
+}

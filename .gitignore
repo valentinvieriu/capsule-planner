@@ -1,0 +1,18 @@
+temp
+.DS_Store
+node_modules/
+.playwright-mcp
+**/.vitepress/dist
+**/.vitepress/cache
+.claude/plans/*
+!.claude/plans/.gitkeep
+.claude-artifacts/shared/*
+!.claude-artifacts/shared/.gitkeep
+.claude-artifacts/sessions/*
+!.claude-artifacts/sessions/.gitkeep
+
+# Local personal data
+/.capsule-planner/
+
+# Local Claude Code settings
+.claude/settings.local.json

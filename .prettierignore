@@ -1,0 +1,11 @@
+# Scratch / proposal material — not part of the site, excluded from formatting
+temp/
+
+# Build output
+.vitepress/dist/
+.vitepress/cache/
+
+# Local personal data: never reformat
+.capsule-planner/
+.claude/settings.local.json
+.vscode/

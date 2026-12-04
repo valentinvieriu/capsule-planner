@@ -1,0 +1,137 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch: ~
+
+permissions:
+  contents: write
+  pages: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v6
+        with:
+          path: source-folder
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+          package_json_file: source-folder/package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: source-folder/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: source-folder
+        run: pnpm install --frozen-lockfile
+
+      # Long warning output panics `vp check` on a non-blocking stdout (EAGAIN),
+      # so write it to a file first, then print it and keep the exit code.
+      - name: Check
+        working-directory: source-folder
+        run: |
+          status=0
+          pnpm run lint > "$RUNNER_TEMP/lint.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/lint.log"
+          exit "$status"
+
+      - name: Test
+        working-directory: source-folder
+        run: pnpm exec vp test
+
+      - name: Build
+        working-directory: source-folder
+        env:
+          BASE_PATH: ${{ github.event.number && format('/{0}/pull/{1}/', github.event.repository.name, github.event.number) || format('/{0}/', github.event.repository.name) }}
+        run: pnpm run build
+
+      - name: Checkout release branch
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: release-folder
+
+      - name: Copy build output (PR)
+        if: ${{ github.event.number }}
+        working-directory: source-folder
+        run: |
+          TARGET_FOLDER="${{ github.workspace }}/release-folder/pull/${{ github.event.number }}/"
+          rm -rf "$TARGET_FOLDER" && mkdir -p "$TARGET_FOLDER"
+          cp -rv .vitepress/dist/* "$TARGET_FOLDER"
+
+      - name: Copy build output (main)
+        if: ${{ !github.event.number }}
+        working-directory: source-folder
+        run: |
+          TARGET_FOLDER="${{ github.workspace }}/release-folder/"
+          find "$TARGET_FOLDER" -mindepth 1 -maxdepth 1 ! -name 'pull' ! -name '.git' | xargs rm -rf
+          cp -rv .vitepress/dist/* "$TARGET_FOLDER"
+
+      - name: Commit build artifacts with a verified signature
+        uses: actions/github-script@v8
+        env:
+          MESSAGE: ${{ github.event.number && format('PR-{0}', github.event.number) || join(github.event.commits.*.message, ', ') }}
+        with:
+          script: |
+            const { default: commitPages } = await import(`${process.env.GITHUB_WORKSPACE}/source-folder/scripts/commit-pages.mjs`)
+            await commitPages({
+              github,
+              core,
+              repository: context.repo,
+              directory: `${process.env.GITHUB_WORKSPACE}/release-folder`,
+              message: process.env.MESSAGE || `Deploy ${context.sha}`,
+            })
+            await github.rest.repos.requestPagesBuild(context.repo)
+
+      - name: Add deployment links to PR description
+        if: ${{ github.event.number }}
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const linkList = []
+
+            const prDeploymentBase = `https://${context.repo.owner}.github.io/${context.repo.repo}/pull/${{ github.event.number }}/`
+            linkList.push(`\n**Deployment**: ${prDeploymentBase}`)
+
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner, repo: context.repo.repo,
+              pull_number: ${{ github.event.number }},
+            })
+            for (const file of files) {
+              if (file.filename.startsWith("docs/") && file.filename.endsWith(".md")) {
+                const path = file.filename.replace(/^docs\//, "").replace(/(\/index)?\.md$/, "")
+                linkList.push(`- [${path}](${prDeploymentBase}${path})`)
+              }
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo,
+              pull_number: ${{ github.event.number }},
+            })
+            const body = `${pr.body ?? ""}\n${linkList.filter(link => !pr.body?.includes(link)).join("\n")}`
+            if (body !== pr.body) {
+              await github.rest.pulls.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                pull_number: ${{ github.event.number }},
+                body,
+              })
+            }

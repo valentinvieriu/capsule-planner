@@ -1,0 +1,146 @@
+/* The Outfits view: the gallery, and the two-step builder (Compose, Describe). */
+
+.cv-filter {
+  max-width: 16rem;
+}
+
+.cv-outfit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 11rem;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-rule);
+  border-radius: 0.6rem;
+}
+
+.cv-outfit-card:hover {
+  border-color: var(--cc-ink-soft);
+}
+
+.cv-outfit-card:focus-visible {
+  outline: 2px solid var(--cc-ink);
+  outline-offset: 2px;
+}
+
+.cv-outfit-pieces {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cc-rule);
+}
+
+.cv-outfit-piece {
+  display: block;
+}
+
+.cv-outfit-name {
+  font-family: var(--cc-serif);
+  font-size: 1.05rem;
+}
+
+.cv-outfit-formula {
+  font-size: 0.8rem;
+  color: var(--cc-ink-soft);
+}
+
+.cv-outfit-status {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cc-ink-soft);
+}
+
+.cv-outfit-status[data-status="ready"] {
+  color: var(--cc-ink);
+}
+
+.cv-unsaved {
+  margin-left: auto;
+}
+
+.cv-compose {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .cv-compose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cv-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cv-slot-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-slot {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--cc-rule);
+}
+
+.cv-slot-piece {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cv-slot-x {
+  margin-left: 0.4rem;
+  color: var(--cc-ink-soft);
+}
+
+.cv-slot-piece:hover .cv-slot-x {
+  color: var(--cc-ink);
+}
+
+.cv-gaps-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cv-check {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--cc-ink-soft);
+}
+
+.cv-describe {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.cv-builder-actions {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cc-rule);
+}
+
+.cv-primary {
+  font-weight: 600;
+}

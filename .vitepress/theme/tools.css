@@ -1,0 +1,15 @@
+/*
+ * Tool pages (docs/tools/*.md): `layout: page` with `pageClass: tool-page`.
+ * A tool fills the window under the navigation, so the page gives up its
+ * padding. The tool's own styles load with the tool
+ * (theme/tools/<name>/ui/*.css); this frame must be there before it.
+ */
+
+.tool-page .VPPage {
+  padding: 0;
+}
+
+/* Hold the place while the tool loads, so the page does not jump. */
+.tool-page .VPPage > div {
+  min-height: calc(100dvh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px));
+}
