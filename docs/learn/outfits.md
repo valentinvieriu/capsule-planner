@@ -3,6 +3,10 @@ title: Outfits
 description: How pieces combine into outfits, a week of seven outfits from one capsule, and the looks a capsule can cover.
 ---
 
+<script setup>
+import CapsuleSheet from '../../.vitepress/theme/components/capsule-sheet.vue'
+</script>
+
 _Learn 3 of 4_
 
 # Outfits
@@ -11,15 +15,11 @@ An outfit is a set of pieces you wear together: a top, a bottom, and shoes, with
 
 ## Three outfits from the example
 
-The Everyday capsule has three named outfits.
+<CapsuleSheet variant="outfits" />
 
-| Outfit     | Top                     | Bottom         | Footwear       |
-| ---------- | ----------------------- | -------------- | -------------- |
-| Office day | Navy oxford shirt       | Grey trousers  | White sneakers |
-| Evening    | Black shirt             | Black trousers | Black loafers  |
-| Weekend    | Beige camp-collar shirt | Beige chinos   | White sneakers |
+The White sneakers appear twice. That is the idea: a good piece works in more than one outfit. On a cool day, add the Navy bomber jacket to any of the three. The Black leather watch is part of the Evening outfit, and it would go with the other two as well.
 
-The White sneakers appear twice. That is the idea: a good piece works in more than one outfit. On a cool day, add the Navy bomber jacket to any of the three, and the Black leather watch goes with all of them.
+To try combinations with these pieces, open the [Capsule Canvas](../canvas/index.md), choose **Start demo**, and go to **Outfits**. [Where the images come from](../research/sources.md#everyday-capsule-images) is in Research.
 
 ## Count the outfits
 
@@ -41,7 +41,7 @@ Seven outfits from one capsule is a good test. Repeating a piece is fine, and re
 4. Thursday: Burgundy shirt, Grey trousers, Black loafers
 5. Friday: Navy oxford shirt, Beige chinos, White sneakers
 6. Saturday: Beige camp-collar shirt, Beige chinos, White sneakers (Weekend)
-7. Sunday evening: Black shirt, Black trousers, Black loafers (Evening)
+7. Sunday evening: Black shirt, Black trousers, Black loafers, Black leather watch (Evening)
 
 ## Looks
 

@@ -3,6 +3,10 @@ title: Building a Capsule
 description: Audit what you own, choose a palette, pick core pieces for each category, and fill the formula.
 ---
 
+<script setup>
+import CapsuleSheet from '../../.vitepress/theme/components/capsule-sheet.vue'
+</script>
+
 _Learn 2 of 4_
 
 # Building a Capsule
@@ -27,13 +31,7 @@ Pick neutrals and one or two accents, as in [Strategy](./strategy.md#a-palette-n
 
 A capsule has five categories. Each holds a few pieces, and one piece from each category makes an outfit.
 
-| Category    | What it holds                       | Everyday capsule                                                                                   |
-| ----------- | ----------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Tops        | The base layer: shirts and T-shirts | Navy oxford shirt, Black shirt, Burgundy shirt, Beige camp-collar shirt, Grey T-shirt, White shirt |
-| Bottoms     | Trousers, chinos, shorts            | Grey trousers, Black trousers, Beige chinos                                                        |
-| Layers      | Jackets, knitwear, coats            | Navy bomber jacket                                                                                 |
-| Footwear    | Shoes and boots                     | White sneakers, Black loafers                                                                      |
-| Accessories | Watch, belt, scarf, bag             | Black leather watch                                                                                |
+<CapsuleSheet variant="pieces" />
 
 The formula is: **a base layer, plus bottoms, plus footwear, plus a layer when it is cold, plus accessories.** The Capsule Canvas draws each category as a lane.
 

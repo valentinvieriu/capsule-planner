@@ -2,10 +2,11 @@
 /* eslint-disable func-style, no-ternary, one-var, sort-vars, no-magic-numbers, max-statements, id-length, init-declarations -- Handlers are hoisted function declarations; state is grouped by role. */
 // The top of the board: the title, the section tabs, and the board's actions.
 import { inject, ref } from "vue";
-import { parseExport, serializeExport } from "../core/codec";
+import { parseExport, remapPhotoIds, serializeExport } from "../core/codec";
 import type { Session, SessionState } from "../core/session";
 import CanvasIcon from "./canvas-icon.vue";
 import { COPY } from "./copy";
+import { examplePhotoUrl } from "./example-photo";
 import { BOARD_KEY } from "./keys";
 import { blobToDataUrl, dataUrlToBlob } from "./photo-utils";
 import type { Route } from "./use-route";
@@ -31,7 +32,12 @@ async function exportBoard(): Promise<void> {
   problem.value = "";
   if (withPhotos.value && context) {
     for (const piece of Object.values(board.pieces)) {
-      if (piece.photoId === undefined || piece.photoId === "") {
+      // Bundled images are served by the site, so the file does not carry them.
+      if (
+        piece.photoId === undefined ||
+        piece.photoId === "" ||
+        examplePhotoUrl(piece.photoId) !== undefined
+      ) {
         continue;
       }
       try {
@@ -74,14 +80,12 @@ async function importBoard(event: Event): Promise<void> {
       renamed[id] = await context.photos.put(blob);
     }
   }
-  const pieces = Object.fromEntries(
-      Object.entries(parsed.board.pieces).map(([key, piece]) => {
-        const { photoId, ...rest } = piece,
-          next = photoId === undefined ? undefined : renamed[photoId];
-        return [key, next === undefined ? rest : { ...rest, photoId: next }];
-      }),
+  const board = remapPhotoIds(
+      parsed.board,
+      renamed,
+      (photoId) => examplePhotoUrl(photoId) !== undefined,
     ),
-    loaded = props.session.importBoard(serializeExport({ ...parsed.board, pieces }));
+    loaded = props.session.importBoard(serializeExport(board));
   problem.value = loaded ? "" : COPY.toolbar.importFailed;
 }
 </script>

@@ -20,7 +20,7 @@ export const COPY = {
     import: "Import",
     importHint: "Load a board from a file",
     importFailed: "That file is not a board this tool can read.",
-    exportFailed: "The photos could not be read, so the file has none.",
+    exportFailed: "Some photos could not be read, so the file leaves them out.",
     undo: "Undo",
     redo: "Redo",
     models: "Model settings",

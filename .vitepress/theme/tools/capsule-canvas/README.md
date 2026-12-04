@@ -21,11 +21,15 @@ A small wardrobe app after Sardrobe (MIT): **Wardrobe → Capsules → Outfits**
 
 ## Storage and export
 
-`localStorage` key `capsule-planner:board`, the board as JSON with `version` 2. Version-1 data and anything unreadable is ignored (nothing is migrated). `parseBoard` repairs a file: an unknown category drops the piece, an unknown colour, season, occasion, or role is emptied, and capsules and outfits lose links to pieces or capsules that are not there. The export file (`codec.ts`) is `{ board, photos? }`, photos as data URLs by photo id.
+`localStorage` key `capsule-planner:board`, the board as JSON with `version` 2. Version-1 data and anything unreadable is ignored (nothing is migrated). `parseBoard` repairs a file: an unknown category drops the piece, an unknown colour, season, occasion, or role is emptied, and capsules and outfits lose links to pieces or capsules that are not there. The export file (`codec.ts`) is `{ board, photos? }`, photos as data URLs by photo id (uploaded photos only).
 
 ## Photos (`photos.ts`)
 
 `PhotoStore` (`put`, `get`, `remove`, `ids`) keeps images outside the board, by `Piece.photoId`: `indexedDbPhotoStore()` in the browser (plain IndexedDB), `memoryPhotoStore()` in tests. `prunePhotos(store, board)` removes photos no piece uses; run it once at app start, never on `piece.remove`, so undo works within a session.
+
+`createExampleBoard()` gives each demo piece a bundled `example:` photo ID. `ui/example-photo.ts` resolves known IDs to the WebP files in `docs/public/everyday/`, which the site serves; the photo store never holds them. An export leaves them out and an import keeps their IDs (`remapPhotoIds` in `codec.ts`). The same files illustrate the home page and Learn (`components/capsule-sheet.vue`). Reload Start demo to pick up the images on a board saved before they were added.
+
+The tiles are cut from one generated sheet of the 16 pieces (4 × 4 on a `#f0ece7` background): each cell trimmed (`magick cell -fuzz 5% -trim`), fitted to 88% of a 360 px square on `#f0ece7`, and written as WebP (quality 82). Keep that framing when a piece is added.
 
 ## The library (`filters.ts`)
 
@@ -42,10 +46,10 @@ Gaps only, never a tick or a score: no top, bottom, or shoes in a capsule, a pie
 ## The UI (`ui/`)
 
 - Shell: `capsule-canvas.vue` (root; provides `BoardContext` under `BOARD_KEY` in `keys.ts`), `capsule-toolbar.vue`, `use-route.ts` (hash routes: `#wardrobe`, `#capsules/<id>`, `#outfits/<id>`, `#outfits/new?capsule=<id>`), `use-session.ts`, `copy.ts`, `capsule-canvas.css` (shared `.cc-*` classes).
-- Shared: `piece-thumb.vue` (photo or swatch), `choice-chips.vue`, `use-photo-url.ts`, `photo-utils.ts` (resize before storing).
+- Shared: `piece-thumb.vue` (photo or swatch; its CSS is scoped, and the editor sizes it with `--cc-thumb-l`), `example-photo.ts`, `choice-chips.vue`, `use-photo-url.ts`, `photo-utils.ts` (resize before storing).
 - Wardrobe: `wardrobe-view.vue`, `add-piece.vue`, `photo-import.vue` (photos → drafts → save), `piece-editor.vue`.
 - Capsules: `capsules-view.vue`, `capsule-detail.vue`, `capsule-picker.vue`, `capsule-palette.vue`, `capsule-copy.ts`, `capsules.css`.
-- Outfits: `outfits-view.vue`, `outfit-builder.vue` (Compose, then Describe, on an unsaved form), `outfit-card.vue`, `outfit-copy.ts`, `outfits.css`.
+- Outfits: `outfits-view.vue`, `outfit-builder.vue` (Compose, then Describe, on an unsaved form), `outfit-card.vue`, `outfit-visual.vue`, `outfit-copy.ts`, `outfits.css`.
 - AI: `challenge-panel.vue` + `use-challenge.ts` (a capsule's rail), `outfit-draft-panel.vue` + `use-outfit-draft.ts` (the builder), the model settings files, `ai-copy.ts`. See `../ai/README.md`.
 
 ## Next steps

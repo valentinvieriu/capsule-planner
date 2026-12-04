@@ -10,7 +10,7 @@
  *
  * Shared classes for every view: .cc-label, .cc-heading, .cc-subheading,
  * .cc-button (.cc-primary, .cc-danger), .cc-input, .cc-field, .cc-panel,
- * .cc-chips/.cc-chip, .cc-grid/.cc-card, .cc-thumb, .cc-tag, .cc-hint, .cc-empty.
+ * .cc-chips/.cc-chip, .cc-grid/.cc-card, .cc-tag, .cc-hint, .cc-empty.
  * Colours come from the site's theme variables, so the dark theme follows.
  * The AI's colour token is --cp-ai.
  */
@@ -424,41 +424,6 @@
   color: var(--cc-ink-soft);
 }
 
-/* A piece's picture */
-.cc-thumb {
-  --cc-thumb: 5rem;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-.cc-thumb[data-size="s"] {
-  --cc-thumb: 2.5rem;
-}
-.cc-thumb[data-size="l"] {
-  --cc-thumb: 100%;
-  width: 100%;
-}
-.cc-thumb-image {
-  display: block;
-  width: var(--cc-thumb);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid var(--cc-rule);
-  border-radius: 0.5rem;
-}
-.cc-thumb-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cc-thumb-label {
-  font-size: 0.75rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
 /* Drafts from photos */
 .cc-drafts {
   display: flex;
@@ -529,9 +494,7 @@
   display: flex;
   gap: 1rem;
   align-items: end;
-}
-.cc-editor-photo .cc-thumb {
-  width: 7rem;
+  --cc-thumb-l: 7rem;
 }
 .cc-editor-foot {
   padding-top: 0.5rem;

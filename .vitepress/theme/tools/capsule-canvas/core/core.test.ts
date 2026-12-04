@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { catalogue, capsuleText } from "./catalogue";
 import { capsuleCounts, capsuleGaps, capsulePalette, gapText, outfitGaps } from "./checks";
-import { parseBoard, parseExport, serializeBoard, serializeExport } from "./codec";
+import { parseBoard, parseExport, remapPhotoIds, serializeBoard, serializeExport } from "./codec";
 import type { Command } from "./commands";
-import { createExampleBoard, EXAMPLE_CAPSULE_ID } from "./example";
+import { createExampleBoard, EXAMPLE_CAPSULE_ID, examplePhotoPieceId } from "./example";
 import { emptyFilters, facetOptions, groupPieces, matchesFilters, matchesSearch } from "./filters";
-import { type Board, createBoard } from "./model";
+import { type Board, createBoard, piecesOfOutfit } from "./model";
 import { memoryPhotoStore, prunePhotos } from "./photos";
 import { apply } from "./reducer";
 import { createSession } from "./session";
@@ -329,4 +329,55 @@ test("prunePhotos removes only photos no piece uses", async () => {
   assert.equal(await prunePhotos(store, board), 1);
   assert.deepEqual(await store.ids(), [kept]);
   assert.equal(await store.get(stale), undefined);
+});
+
+test("example photo ids map to piece ids; anything else maps to nothing", () => {
+  const board = createExampleBoard(),
+    [first] = Object.values(board.pieces);
+  assert.equal(examplePhotoPieceId(first?.photoId ?? ""), first?.id);
+  assert.notEqual(first?.photoId, undefined);
+  assert.equal(examplePhotoPieceId("0b9e6f1c-7a52-4a4e-9a56-3d2f6a1c8e11"), undefined);
+  assert.equal(examplePhotoPieceId("example:no-such-piece"), undefined);
+});
+
+test("piecesOfOutfit reads roles in order and skips missing pieces", () => {
+  const board = run(createBoard(), piece("shoes"), piece("top"), {
+      type: "outfit.add",
+      id: "o",
+      name: "O",
+      slots: [
+        { role: "shoes", pieceId: "shoes" },
+        { role: "top", pieceId: "top" },
+      ],
+    }),
+    [outfit] = board.outfits;
+  if (outfit === undefined) {
+    throw new Error("the outfit was not added");
+  }
+  assert.deepEqual(
+    piecesOfOutfit(board, outfit).map((each) => each.id),
+    ["top", "shoes"],
+  );
+  // A slot whose piece was removed from the board is skipped.
+  const stale = {
+    ...outfit,
+    slots: [...outfit.slots, { role: "bottom" as const, pieceId: "gone" }],
+  };
+  assert.equal(piecesOfOutfit(board, stale).length, 2);
+});
+
+test("remapPhotoIds follows renamed photos, keeps bundled ids, drops the rest", () => {
+  const board = run(createBoard(), piece("a"), piece("b"), piece("c"), piece("d")),
+    ids: Record<string, string | undefined> = { a: "old", b: "example:x", c: "lost" },
+    withPhotos: Board = {
+      ...board,
+      pieces: Object.fromEntries(
+        Object.entries(board.pieces).map(([key, each]) => [key, { ...each, photoId: ids[key] }]),
+      ),
+    },
+    out = remapPhotoIds(withPhotos, { old: "new" }, (id) => id.startsWith("example:"));
+  assert.equal(out.pieces.a?.photoId, "new");
+  assert.equal(out.pieces.b?.photoId, "example:x");
+  assert.equal(out.pieces.c?.photoId, undefined);
+  assert.equal(out.pieces.d?.photoId, undefined);
 });

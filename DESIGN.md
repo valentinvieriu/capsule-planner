@@ -51,6 +51,6 @@ Every page uses the **Everyday capsule**, season **Spring 2027** (invented).
 - Layers: Navy bomber jacket
 - Footwear: White sneakers, Black loafers
 - Accessories: Black leather watch
-- Outfits: "Office day" = Navy oxford shirt + Grey trousers + White sneakers; "Evening" = Black shirt + Black trousers + Black loafers; "Weekend" = Beige camp-collar shirt + Beige chinos + White sneakers
+- Outfits: "Office day" = Navy oxford shirt + Grey trousers + White sneakers; "Evening" = Black shirt + Black trousers + Black loafers + Black leather watch; "Weekend" = Beige camp-collar shirt + Beige chinos + White sneakers
 
 Do not introduce another scenario.

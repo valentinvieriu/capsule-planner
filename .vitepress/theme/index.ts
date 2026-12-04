@@ -1,7 +1,7 @@
 import DefaultTheme from "vitepress/theme-without-fonts";
 import type { Theme } from "vitepress";
 import { defineAsyncComponent, h } from "vue";
-import CapsulePreview from "./components/capsule-preview.vue";
+import CapsuleSheet from "./components/capsule-sheet.vue";
 import QuoteBlock from "./components/quote-block.vue";
 import "./tokens.css";
 import "./style.css";
@@ -14,7 +14,8 @@ const theme: Theme = {
   Layout: () =>
     // eslint-disable-next-line unicorn/no-null -- Vue's h() takes null props when only slots are passed.
     h(DefaultTheme.Layout, null, {
-      "home-hero-image": () => h(CapsulePreview),
+      "home-hero-image": () =>
+        h(CapsuleSheet, { class: "hero-figure", variant: "pieces", compact: true }),
     }),
   // eslint-disable-next-line oxlint/prefer-readonly-parameter-types
   enhanceApp({ app }) {

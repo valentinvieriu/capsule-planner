@@ -37,6 +37,8 @@ An outfit fills roles: top, bottom, outerwear, shoes, bag, belt, and any number 
 
 Nothing is saved until you press **Save outfit**.
 
+The **Outfits** gallery shows the pieces together. It uses each piece's photo when available and its colour swatch otherwise. Select an outfit to open it in the builder.
+
 ## AI, with your own model
 
 Open **Model settings** to choose a model: one on your computer (Ollama, LM Studio), a hosted provider with your own key, or the scripted **Demo**. Your browser talks to the provider directly.
@@ -46,12 +48,14 @@ Open **Model settings** to choose a model: one on your computer (Ollama, LM Stud
 
 ## Start demo, export, import
 
-**Start demo** loads an example wardrobe, the "Everyday capsule" for Spring 2027, and three outfits. **Clear** empties the board. Both can be undone.
+**Start demo** loads an illustrated wardrobe, the "Everyday capsule" for Spring 2027, and three outfits. Open **Outfits** to see how the pieces go together. You can replace or remove a demo image in the piece editor. **Clear** empties the board. Both actions can be undone.
 
-**Export** downloads everything as a JSON file; tick **Include photos** to put the photos in it too. **Import** loads such a file and replaces what is on screen.
+[Where the demo images come from](../research/sources.md#everyday-capsule-images) is in Research.
+
+**Export** downloads everything as a JSON file; tick **Include photos** to put your uploaded photos in it too (the demo images stay on the site, and an imported board still shows them). **Import** loads such a file and replaces what is on screen.
 
 ## Where the data lives
 
-The board is saved in this browser's `localStorage` (`capsule-planner:board`) and the photos in its IndexedDB. Nothing leaves your computer, and another browser starts empty. Export to keep a copy or to move it.
+The board is saved in this browser's `localStorage` (`capsule-planner:board`) and uploaded photos are saved in its IndexedDB. The demo images are served with the site. Your board stays on your computer, and another browser starts empty. Export to keep a copy or to move it.
 
 The app's categories, colours, seasons, occasions, and outfit roles are adapted from [Sardrobe](../research/sources.md#sardrobe).

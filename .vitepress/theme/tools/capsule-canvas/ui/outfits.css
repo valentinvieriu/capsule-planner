@@ -7,9 +7,10 @@
 .cv-outfit-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  width: 11rem;
-  padding: 0.75rem;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -28,22 +29,15 @@
   outline-offset: 2px;
 }
 
-.cv-outfit-pieces {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  align-items: center;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--cc-rule);
-}
-
-.cv-outfit-piece {
-  display: block;
-}
-
 .cv-outfit-name {
   font-family: var(--cc-serif);
   font-size: 1.05rem;
+}
+
+.cv-outfit-meta {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: auto;
 }
 
 .cv-outfit-formula {

@@ -786,7 +786,7 @@ body {
   color: var(--ds-ink-1);
   text-wrap: balance;
 }
-/* The hero’s image column holds a figure (components/capsule-preview.vue: the
+/* The hero’s image column holds a figure (components/capsule-sheet.vue: the
    example capsule), not a square image, so it sizes to the
    figure and ends on the page's right edge, like the sections below. Under
    960px the figure follows the buttons and the text stays left-aligned. */

@@ -65,7 +65,7 @@ const route = computed(() => {
       </select>
     </label>
 
-    <ul v-if="outfits.length > 0" class="cv-outfit-row cv-outfit-gallery">
+    <ul v-if="outfits.length > 0" class="cv-outfit-row">
       <li v-for="outfit in outfits" :key="outfit.id">
         <OutfitCard
           :board="context.board.value"

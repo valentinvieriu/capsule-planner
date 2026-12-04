@@ -9,10 +9,17 @@
 // - An outfit fills roles (top, bottom, shoes, …) with wardrobe pieces. It may
 //   Belong to one capsule, and then it should use only that capsule's pieces.
 //
-// Photos are not in the board: a piece names its photo by `photoId`, and the
-// Photo store (photos.ts) keeps the image in this browser.
+// A piece names its image by `photoId`. The photo store keeps uploaded images
+// In this browser. The example uses images shipped with the site.
 
-import type { CategoryId, Colour, Occasion, OutfitRole, Season } from "./taxonomy";
+import {
+  OUTFIT_ROLES,
+  type CategoryId,
+  type Colour,
+  type Occasion,
+  type OutfitRole,
+  type Season,
+} from "./taxonomy";
 
 export const SCHEMA_VERSION = 2;
 
@@ -36,7 +43,7 @@ export interface Piece {
   // What the piece is like, in the person's words.
   readonly description: string;
   readonly notes: string;
-  // The key of the piece's photo in the photo store, when it has one.
+  // The key of the piece's photo, when it has one.
   readonly photoId?: string;
 }
 
@@ -117,3 +124,12 @@ export const piecesOfCapsule = (board: Board, capsule: Capsule): readonly Piece[
 
 export const outfitsOfCapsule = (board: Board, capsuleId: string): readonly Outfit[] =>
   board.outfits.filter((outfit) => outfit.capsuleId === capsuleId);
+
+// Read the outfit from top to shoes and accessories, skipping missing pieces.
+export const piecesOfOutfit = (board: Board, outfit: Outfit): readonly Piece[] =>
+  OUTFIT_ROLES.flatMap((role) =>
+    outfit.slots.flatMap((slot) => {
+      const piece = slot.role === role ? pieceById(board, slot.pieceId) : undefined;
+      return piece ? [piece] : [];
+    }),
+  );

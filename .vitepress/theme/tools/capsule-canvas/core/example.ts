@@ -1,12 +1,14 @@
 /* eslint-disable no-ternary, one-var, sort-vars, max-statements, no-magic-numbers, max-params, unicorn/no-null, unicorn/no-array-callback-reference, unicorn/no-useless-undefined, unicorn/max-nested-calls, typescript/strict-boolean-expressions, typescript/switch-exhaustiveness-check, eslint/no-promise-executor-return -- The house style for small pure helpers: ternaries for choices, one declaration list for a module. */
 // The example behind Start demo: an invented "Everyday capsule" for Spring
-// 2027, 13 pieces owned and one to get, with three outfits. Three more
+// 2027, with 13 owned pieces, one to get, and three outfits. Two more
 // Pieces sit in the wardrobe outside the capsule.
 
 import { type Board, createBoard, type Piece } from "./model";
 import type { CategoryId, Colour, Occasion, Season } from "./taxonomy";
 
 export const EXAMPLE_CAPSULE_ID = "everyday";
+
+const PHOTO_PREFIX = "example:";
 
 interface Seed {
   readonly id: string;
@@ -171,7 +173,10 @@ const SPRING_FALL: readonly Season[] = ["Spring", "Fall"],
     },
   ],
   // Light jeans and the grey coat stay outside the capsule.
-  OUTSIDE = new Set(["light-jeans", "grey-coat"]);
+  OUTSIDE = new Set(["light-jeans", "grey-coat"]),
+  PHOTO_IDS = new Map(SEEDS.map(({ id }) => [`${PHOTO_PREFIX}${id}`, id]));
+
+export const examplePhotoPieceId = (photoId: string): string | undefined => PHOTO_IDS.get(photoId);
 
 export const createExampleBoard = (): Board => {
   const pieces: Record<string, Piece> = {};
@@ -188,6 +193,7 @@ export const createExampleBoard = (): Board => {
       status: seed.status ?? "owned",
       description: "",
       notes: "",
+      photoId: `${PHOTO_PREFIX}${seed.id}`,
     };
   }
   const outfit = (

@@ -33,6 +33,7 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 ## Content
 
 - One running example everywhere, the "Everyday capsule" (Spring 2027), defined in `core/example.ts`; pages that mention it use the same names.
+- The example's bundled images live in `docs/public/everyday/` and are shared by the Canvas and the capsule sheet (`components/capsule-sheet.vue`), which shows them on the home page and in Learn.
 - Links between pages are relative links to the `.md` file. Absolute URLs in components use `withBase()`.
 - The Research section only links to sources that were checked; never invent URLs.
 - The AI colour is `--cp-ai`, used for nothing else.
@@ -42,7 +43,7 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 - The flow is **Wardrobe → Capsules → Outfits** (iteration 1; a Plan section for a week or a trip comes next). The wardrobe is every piece (owned, wishlist, or retired); a capsule is a curated selection of wardrobe pieces; an outfit fills roles (top, bottom, outerwear, shoes, bag, belt, accessories) with pieces, and may belong to one capsule.
 - The taxonomy (`core/taxonomy.ts`: 8 categories with subcategories, colours, seasons, occasions, outfit roles) and the key-only outfit draft are adapted from Sardrobe (MIT, https://github.com/omarkawach/sardrobe); keep the credit in `NOTICE` and `docs/research/sources.md`.
 - Code reports gaps (a capsule with no top, bottom, or shoes; a piece in no outfit; an outfit using a piece outside its capsule; a piece still to get); never a tick or a score. Counts are plain facts (pieces, outfits, possible combinations).
-- Data lives in the browser: the board in `localStorage` (`capsule-planner:board`), photos in IndexedDB (resized, no background removal), both in exported JSON files (photos optional). `.capsule-planner/` is git-ignored for local personal data; never copy it into fixtures or docs.
+- Data lives in the browser: the board in `localStorage` (`capsule-planner:board`), uploaded photos in IndexedDB (resized, no background removal), both in exported JSON files (photos optional). `.capsule-planner/` is git-ignored for local personal data; never copy it into fixtures or docs.
 - The AI has two asks: **Challenge the capsule** (questions only) and **Suggest pieces** for an outfit: the model answers only with catalogue keys, code keeps only real keys and never adds a piece the model did not name, and the suggestion lands in the builder's unsaved form; the person saves.
 
 ## AI rules

@@ -182,3 +182,25 @@ export const parseExport = (json: string): ExportFile | undefined => {
     return undefined;
   }
 };
+
+// After an import: each piece follows its photo to the new id in `renamed`,
+// Keeps a bundled id (the site serves that image), and otherwise loses a
+// Photo id that the file did not bring along.
+export const remapPhotoIds = (
+  board: Board,
+  renamed: Readonly<Record<string, string>>,
+  isBundled: (photoId: string) => boolean,
+): Board => ({
+  ...board,
+  pieces: Object.fromEntries(
+    // eslint-disable-next-line typescript/prefer-readonly-parameter-types -- The entry is a plain pair.
+    Object.entries(board.pieces).map(([key, piece]) => {
+      const { photoId, ...rest } = piece,
+        next =
+          photoId === undefined
+            ? undefined
+            : (renamed[photoId] ?? (isBundled(photoId) ? photoId : undefined));
+      return [key, next === undefined ? rest : { ...rest, photoId: next }];
+    }),
+  ),
+});
