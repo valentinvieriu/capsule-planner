@@ -1,20 +1,128 @@
 ---
-title: Naming Shortlist
-description: Eighteen possible names for the wardrobe guide, research library and Canvas, with sample headlines, an order of preference and notes on existing uses.
+title: Naming Proposal
+description: "The proposal: rename Capsule Planner to Worn Together. What 21 other wardrobe apps are called, five tests drawn from their names, and the shortlist of eighteen behind the choice."
 pageClass: naming-page
 ---
 
-_Temporary working note · 5 December 2026_
+_Working note · 5 December 2026 · A proposal, not yet applied_
 
 # A name for the guide and the Canvas
 
-**Worn Together** is the current favourite. It describes what you see in the guide and what you try on the [Canvas](../canvas/index.md). **The Third Outfit** is the one with a story to tell. A [second review](#a-second-review) reached the same favourite by another route and puts **Working Set** next.
+**The proposal is to rename Capsule Planner to Worn Together.** The name is the oldest definition of a capsule wardrobe, a small collection of garments designed to be worn together. It says clothes in its first word and the set in its second, and that second word is the one [no other wardrobe app](#what-the-other-apps-are-called) has chosen. The board inside keeps a plain name, the Canvas. If Worn Together is turned down, the reserve is **Separates**.
 
-<CapsuleSheet variant="strip" only="navy-oxford,grey-trousers,white-sneakers" label="Office day" note="The White sneakers also appear in Weekend and Cool day." />
+<CapsuleSheet variant="strip" only="navy-oxford,grey-trousers,white-sneakers" label="Office day" note="The White sneakers also appear in Weekend and Cool day." caption="Three pieces worn together. One of them is worn with two more outfits." />
 
-## Four finalists
+## The proposal
 
-Read each name with the line underneath it, as it might appear on the home page.
+On the home page, only the first line changes.
+
+<div class="nameplate">
+  <p class="nameplate-name">Worn Together</p>
+  <p class="nameplate-line">Fewer pieces, <em>more outfits.</em></p>
+  <p class="nameplate-sub">What a capsule wardrobe is, why it works, and how to build yours: a guide in pictures, and a board to plan on.</p>
+  <p class="nameplate-strap">Timeless · Versatile · Effortless</p>
+</div>
+
+| Today                                         | Proposed                                    |
+| --------------------------------------------- | ------------------------------------------- |
+| Capsule Planner, the whole site               | **Worn Together**                           |
+| The Capsule Canvas, the board                 | **the Canvas**                              |
+| A section for a week or a trip, still to come | **the Plan**                                |
+| Fewer pieces, more outfits.                   | Unchanged                                   |
+| The address and the repository                | `worn-together`                             |
+| A line for when the name needs explaining     | A guide and a board for a capsule wardrobe. |
+
+One name covers the guide, the research and the tools. The parts inside keep plain names, so “capsule” and “wardrobe” go back to meaning two levels on the board and nothing else.
+
+## What the other apps are called
+
+The [app comparison](./apps/index.md) covers 21 wardrobe apps. Their names fall into four families.
+
+| Family                        | In the comparison                                                             | What the name says                      | What it costs                                                                                                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Where clothes are kept**    | Acloset, Smart Closet, Libre Closet, OpenWardrobe, Sardrobe, Wardrowbe, Drobe | This is a cupboard on your phone.       | Seven names share two words, so a prefix or a respelling has to tell them apart. A cupboard is also about owning, and the [principles](../principles.md) put wearing first.                     |
+| **What the app does**         | Stylebook, InteliDress, CapsuleMath, Outfit Makerz, PackFormulas              | A label for the function.               | A label is clear and easy to repeat. Capsule Planner belongs here, and [Outfit Makerz](https://outfitmakerz.com/capsule-planner/) has a “Capsule Planner” page with a “My Capsule Canvas” step. |
+| **A coined or borrowed word** | Indyx, Pureple, Alta, ORBIT, Twelve70                                         | Nothing yet. The meaning comes later.   | Nothing collides with it, and nothing in it says clothes. Indyx is listed in the store as “Indyx: Wardrobe & Outfit App”.                                                                       |
+| **Wearing**                   | Cladwell, Whering, Fits, Wornly                                               | Clothes on a person, not in a cupboard. | The family closest to the guide, and it is filling up. See [the catch](#the-catch).                                                                                                             |
+
+The smaller projects in [Indie apps for capsule looks](./indie-capsule-apps.md) and [Wardrobe software and startups](./wardrobe-software.md) repeat the pattern: ChromaCloset, Vibed Closet, Closet Lint and ClosetLog in the first family, CapsuleTravel and Travel Packing Optimizer in the second.
+
+**None of the 21 names the set.** Each name is about one cupboard, one function or one person getting dressed. None says that the pieces go with each other, which is the whole idea of a capsule and the second of the [principles](../principles.md): the set over the piece. Outside the comparison, two names come near it. Ensemble and Put Together both describe one outfit being assembled.
+
+## Five tests
+
+The four families suggest what to ask of a name.
+
+1. **Clothes.** Heard cold, is it about clothes? The coined names need a second line to say so. Put Together’s own site now carries the title “AI Outfit Planner: PutTogether”.
+2. **The idea.** Does it say the set over the piece, and wearing over owning? Not storage, and not “small”.
+3. **Apart.** Does it stand away from closet and wardrobe, and from labels that a competitor can repeat? It should also leave “capsule” and “wardrobe” to the Canvas.
+4. **In a sentence.** Does it work said out loud, by a reader whose first language is not English? “I laid out my spring capsule in Worn Together.”
+5. **Free.** Was any wardrobe app found under the name, and who are the near neighbours?
+
+Six names from the [shortlist](#the-shortlist) against the five tests:
+
+<div class="name-table" style="--last-label: 'Fails'">
+
+| Name                 | Passes                                                                                                                            | Fails                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Worn Together**    | Clothes, the idea, in a sentence, free. Clothes in the first word, the set in the second, and no product of that name was found.  | Apart, in part. “Worn” is the wearing family’s word, and Put Together is an outfit planner.                  |
+| **Separates**        | Clothes, apart, free. A shop’s word for clothes sold singly to be mixed. The only single word, and no app of that name was found. | The idea. It names the pieces before the set, and it reads as a verb until the headline arrives.             |
+| **Working Set**      | The idea, apart, in a sentence. It maps onto the board: the wardrobe is everything held, the capsule is the part in use.          | Clothes. Nothing in it says what it is about. Free, in part: Working Sets tracks workouts.                   |
+| **Of a Piece**       | The idea, apart, free. The farthest from every family, and it reads like a title.                                                 | Clothes, in a sentence. An idiom that not every reader knows, and “in Of a Piece” stumbles.                  |
+| **Goes With**        | The idea. The guide’s own verb for its main test.                                                                                 | In a sentence, free. Clumsy when spoken, and GoesWith pairs food and drink.                                  |
+| **The Third Outfit** | Clothes, apart, free. The one with a story to tell.                                                                               | The idea. It is one test from one page, so it stays a [headline](../learn/outfits.md#the-three-outfit-test). |
+
+</div>
+
+## Why Worn Together
+
+- **It is the old definition.** Wikipedia’s [Capsule wardrobe](https://en.wikipedia.org/wiki/Capsule_wardrobe) article traces the term to American publications of the 1940s, where it meant “a small collection of garments designed to be worn together”. The name says capsule wardrobe without the word “capsule”.
+- **It joins the right family and adds the missing word.** “Worn” puts it with the apps that name wearing, not with the seven that name a cupboard. “Together” is the word none of the 21 uses.
+- **It carries two principles.** The set over the piece, and wearing over owning, are both in the [principles](../principles.md).
+- **It holds the guide’s own test.** The Burgundy shirt hangs together with the rest of the [Everyday capsule](../learn/the-everyday-capsule.md) and is worn together with none of it. A name about the cupboard would miss that. This one asks the question.
+- **It reads as a title.** Half of the site is a guide. A name that sounds like a book works for the guide and the board alike, where a name that sounds like an app works only for the board.
+- **It works in a sentence,** and a reader with plain English understands both words.
+
+## The catch
+
+**The neighbours.** No product called Worn Together was found. Several wardrobe products use one of its two words.
+
+- **Wornly** is in the comparison: a capsule counter for iPhone.
+- [WORN](https://worn.viralinc.live/) is a planned wear diary with a waiting list.
+- [Unworn](https://www.unworn.app/) is a wear tracker for iPhone and the web.
+- **Worn.** was a wardrobe app with a waiting list. Its address now forwards to the same product under another name, D’atour.
+- [Put Together](https://www.puttogether.world/) is an outfit planner for iPhone.
+
+Four of the five track what was worn. Someone who hears “Worn Together” may expect a wear log, and the Canvas keeps none. The headline underneath has to carry that: fewer pieces, more outfits.
+
+**The words.** “Worn” can read as worn out, and “together” as a couple. The headline settles both.
+
+**Search and addresses.** A common phrase is hard to find in search results. On 5 December 2026, `worntogether.com` was registered and showed no site, and no record existed for `worntogether.app` or `worn-together.com`. A missing record does not prove that an address can be bought. No trademark search has been done.
+
+**What would change the choice.** A listing in an app store, where the “worn” names sit on one shelf. In that case take the reserve.
+
+### The reserve: Separates
+
+_Six tops. Three bottoms. Eighteen ways to start._
+
+Separates are clothes sold singly to be mixed, which is what a capsule is made of. It is the only other candidate that says clothes when heard cold, it is one word, and no wardrobe app was found under it. It comes second because it names the pieces, where the principle puts the set first, and because it needs its headline before it stops reading as a verb.
+
+## If the name is adopted
+
+This page changes nothing by itself. Adopting the name would mean:
+
+1. **The site.** The title and the first line of the home page become Worn Together. “Capsule Planner” appears in 15 files today.
+2. **The board.** The Capsule Canvas becomes the Canvas wherever the guide and the manual name it. That name appears in 29 files.
+3. **The address.** The repository becomes `worn-together`, and the published address follows it.
+4. **Saved boards.** The browser keeps each board under a key that starts with `capsule-planner`. The key stays as it is, so no saved board is lost.
+
+## The shortlist
+
+Eighteen names came out of two earlier reviews. Read each with the line underneath it, as it might appear on the home page.
+
+### Four finalists
+
+<div class="name-table">
 
 | Name and headline                                                   | Why it fits                                                                                                                    | The catch                                              |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
@@ -23,7 +131,11 @@ Read each name with the line underneath it, as it might appear on the home page.
 | **Separates**<br>_Six tops. Three bottoms. Eighteen ways to start._ | A catalogue term for clothes sold individually to mix and match.                                                               | It can read as a verb or a shop category.              |
 | **Working Set**<br>_Which pieces will carry you through the week?_  | The wardrobe holds everything. The capsule is the selection you put to use this season.                                        | It can suggest office clothes or a gym routine.        |
 
-## Eight more ideas
+</div>
+
+### Eight more ideas
+
+<div class="name-table">
 
 | Name and headline                                             | Why it fits                                                                                                       | The catch                                       |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
@@ -36,37 +148,11 @@ Read each name with the line underneath it, as it might appear on the home page.
 | **This Again**<br>_Yes, the navy shirt again._                | A dry little joke about reaching for a favourite outfit every week.                                               | It can sound like you’re tired of your clothes. |
 | **Goes With**<br>_What goes with what you own?_               | The words you use when you hold a shirt against a pair of trousers.                                               | A food app already uses the same phrase.        |
 
-## A second review
+</div>
 
-_Scope._ A second review asked the question again from the start. Nine separate passes each took one angle: trade words, idioms, other languages, publication titles, objects, catalogue captions and the guide’s own wording. Together they produced more than a hundred candidates. Each shortlisted name had one to three web searches, so the caveat at the end of this page applies here too.
+### Six more names
 
-### Why Worn Together holds up
-
-- **It is the old definition.** Wikipedia’s [Capsule wardrobe](https://en.wikipedia.org/wiki/Capsule_wardrobe) article traces the term to American publications of the 1940s, where it meant “a small collection of garments designed to be worn together”. The name says capsule wardrobe without the word “capsule”.
-- **It carries two principles.** The set over the piece, and wearing over owning, are both in the [principles](../principles.md).
-- **It works in a sentence.** “I laid out my spring capsule in Worn Together.”
-- **Its catches are small.** “Worn” can read as worn out, and “together” as a couple. The headline underneath settles both.
-
-### Four kinds of name
-
-Most of the candidates on this page fall into four groups. It helps to choose the group before the name.
-
-- **The relation between pieces:** Worn Together, Goes With, Worn With, With What?
-- **The set:** Working Set, Separates, Set Piece, Of a Piece, Complement.
-- **The test, which is wearing:** The Third Outfit, Everything Gets Worn, As Worn.
-- **Cloth and pattern:** Plain Weave, Sett, Repeat Pattern.
-
-### An order of preference
-
-1. **Worn Together.** For the reasons above.
-2. **Working Set.** It maps onto the board exactly. The wardrobe is everything held, and the capsule is the part in use. It is the most technical of the five.
-3. **Goes With.** The guide’s own verb for its main test. It ends on an open question, which suits an AI that only asks. It is clumsy in a sentence.
-4. **Of a Piece.** The most elegant above the tagline, and more literary than the guide’s plain voice.
-5. **Separates.** The only single word. It names the pieces, where the principle puts the set first.
-
-**The Third Outfit** and **With What?** read better as headlines than as names. Each belongs to one page: the [three-outfit test](../learn/outfits.md#the-three-outfit-test), and the Burgundy shirt in the [Everyday capsule](../learn/the-everyday-capsule.md).
-
-## Six more names
+<div class="name-table">
 
 | Name and headline                                                | Why it fits                                                                                                                                                               | The catch                                                            |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -77,6 +163,25 @@ Most of the candidates on this page fall into four groups. It helps to choose th
 | **Sett**<br>_Five neutrals and one accent._                      | A weaver’s word for the thread count of a cloth. In tartan, the sett is the pattern written as a count of threads per colour, much like a [palette](../learn/palette.md). | It looks like a misspelling of “set”, and it is also a badger’s den. |
 | **Complement**<br>_What completes the set, and what is missing?_ | Pieces that complete each other, “a full complement”, and in mathematics the part that is missing, which is how the board reports a [gap](../canvas/using.md).            | People will write “compliment”.                                      |
 
+</div>
+
+### Four kinds of name
+
+Most of the eighteen fall into four groups.
+
+- **The relation between pieces:** Worn Together, Goes With, Worn With, With What?
+- **The set:** Working Set, Separates, Set Piece, Of a Piece, Complement.
+- **The test, which is wearing:** The Third Outfit, Everything Gets Worn, As Worn.
+- **Cloth and pattern:** Plain Weave, Sett, Repeat Pattern.
+
+### How the three reviews compare
+
+- **The first review** picked four finalists and favoured Worn Together.
+- **The second review** started again from nothing. Nine separate passes each took one angle: trade words, idioms, other languages, publication titles, objects, catalogue captions and the guide’s own wording. Together they produced more than a hundred candidates. It reached the same favourite and put Working Set second, then Goes With, Of a Piece and Separates.
+- **This review** read the candidates against the names of the other apps. It keeps the favourite and changes the second place. Working Set says nothing about clothes when heard cold, which is the weakness of the whole coined family. Separates does.
+
+**The Third Outfit** and **With What?** read better as headlines than as names. Each belongs to one page: the [three-outfit test](../learn/outfits.md#the-three-outfit-test), and the Burgundy shirt in the [Everyday capsule](../learn/the-everyday-capsule.md).
+
 ## Set aside
 
 - **Names in another language.** German, Italian and French words were tried, among them Garnitur, Corredo and Toile. Each needs a gloss before an English reader understands it.
@@ -84,7 +189,12 @@ Most of the candidates on this page fall into four groups. It helps to choose th
 - **Names built on “wardrobe” or “capsule”.** Both words are levels on the Canvas. A name like The Wardrobe Department repeats the clash that Capsule Planner has with the Capsules section today.
 - **The Burgundy Shirt.** The best story in the guide, and better kept as one. It names a single piece, and the guide goes on to work out what to do with it.
 
-One thing holds whichever name wins: one name for the whole site, and plain names inside it, the Canvas today and the Plan later.
+This review tried four more and set each aside.
+
+- **Rotation.** The clothes in rotation are the ones in use, which is close to the meaning of kimawashi. The name is taken several times over: see [below](#names-already-in-use).
+- **Easy Pieces.** Donna Karan’s first collection in 1985 offered [seven easy pieces](https://en.wikipedia.org/wiki/Donna_Karan) to mix and match, and it made the capsule idea popular. The phrase is hers, and “easy” promises more than the guide does.
+- **Repertoire.** A performer’s stock of pieces, ready to be played. It needs a gloss, and it is hard to spell.
+- **Hangs Together.** True of the Burgundy shirt, which is the trouble with it. The test is wearing.
 
 ## Names already in use
 
@@ -92,43 +202,87 @@ One thing holds whichever name wins: one name for the whole site, and plain name
 
 The working names are in use as well. [Outfit Makerz](https://outfitmakerz.com/capsule-planner/) has a “Capsule Planner” page with a step called “My Capsule Canvas”.
 
-The second review ruled out three more names and found one near neighbour.
+The second review ruled out three more names.
 
 - **Kimawashi**, a Japanese word for wearing a few pieces in many combinations, is the name of [a capsule wardrobe app on GitHub](https://github.com/lifsvefr/kimawashi) that also keeps its data in the browser.
 - **Put Together** is an [outfit planner for iPhone](https://www.puttogether.world/).
 - **As You See Fit** is too close to [As Seen Fit](https://www.asseenfit.com/), a digital wardrobe and try-on app.
-- [WORN](https://worn.viralinc.live/) is a planned wear diary with a waiting list. It sits near Worn Together and As Worn without sharing either name.
 
-These were preliminary web searches. Trademark and domain availability are still open questions.
+This review ruled out one.
+
+- **Rotation** is a [closet and outfit log](https://rotation.fit/) with cost per wear, and also [a closet and outfit planner on GitHub](https://github.com/dango-design/rotation). A search returned several more projects of the same name.
+
+The neighbours of Worn Together are listed under [the catch](#the-catch).
+
+These were preliminary web searches, one to three for each name. Trademark availability is still an open question.
 
 <style>
-.naming-page .vp-doc td:first-child {
+.naming-page .nameplate {
+  margin: 1.5rem 0;
+  padding: 2rem 1.5rem 1.75rem;
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-soft);
+  text-align: center;
+}
+.naming-page .nameplate p {
+  margin: 0;
+}
+.naming-page .nameplate-name {
+  font-family: var(--ds-font-serif);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: var(--ds-leading-tight);
+  color: var(--vp-c-text-1);
+}
+.naming-page .nameplate-line {
+  margin-top: 0.5rem;
+  font-family: var(--ds-font-serif);
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  line-height: var(--ds-leading-snug);
+}
+.naming-page .nameplate-line em {
+  color: var(--ds-accent);
+}
+.naming-page .nameplate .nameplate-sub {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--vp-c-text-2);
+}
+.naming-page .nameplate .nameplate-strap {
+  margin-top: 1.25rem;
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+}
+.naming-page .name-table td:first-child {
   width: 34%;
   font-family: var(--ds-font-serif);
   font-size: 1.05rem;
 }
-.naming-page .vp-doc td:first-child em {
+.naming-page .name-table td:first-child em {
   color: var(--ds-accent);
 }
 @media (max-width: 639px) {
-  .naming-page .vp-doc thead {
+  .naming-page .name-table thead {
     position: absolute;
     clip-path: inset(50%);
   }
-  .naming-page .vp-doc tr {
+  .naming-page .name-table tr {
     display: grid;
     gap: 0.5rem;
     padding: 1rem 0;
     border-bottom: 1px solid var(--ds-rule);
   }
-  .naming-page .vp-doc td,
-  .naming-page .vp-doc td:first-child {
+  .naming-page .name-table td,
+  .naming-page .name-table td:first-child {
     width: auto;
     padding: 0;
     border: 0;
   }
-  .naming-page .vp-doc td:last-child::before {
-    content: "The catch · ";
+  .naming-page .name-table td:last-child::before {
+    content: var(--last-label, "The catch") " · ";
     font-weight: 600;
   }
 }
