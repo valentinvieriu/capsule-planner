@@ -1,0 +1,58 @@
+/* Let the evidence use the available width while prose keeps the theme's reading measure. */
+.research-study-page .VPDoc .content-container {
+  max-width: 56rem;
+  margin-inline: 0 auto;
+}
+
+.research-study-page .vp-doc > div > :is(.research-index, .research-plates) {
+  max-width: none;
+}
+
+.research-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.research-index a {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-height: 80px;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.research-index a:hover,
+.research-index a:focus-visible {
+  border-color: var(--vp-c-brand-1);
+}
+
+.research-index small {
+  color: var(--vp-c-text-2);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.research-plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin: 20px 0 24px;
+}
+
+.research-plates > :only-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 679px) {
+  .research-plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
