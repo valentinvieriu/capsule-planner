@@ -1,4 +1,9 @@
-# The Third Outfit
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/the-third-outfit-lockup-dark.svg">
+    <img src="docs/public/the-third-outfit-lockup.svg" alt="The Third Outfit" width="386">
+  </picture>
+</h1>
 
 A guide to capsule wardrobes, and a board to plan one. Fewer pieces, more outfits.
 

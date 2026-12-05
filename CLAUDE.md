@@ -42,6 +42,7 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 - Links between pages are relative links to the `.md` file. Absolute URLs in components use `withBase()`.
 - The Research section only links to sources that were checked; never invent URLs.
 - The app comparison (`docs/research/apps/`) is drawn from `research/apps-data.ts`; add a screen there and its image to `docs/public/research/apps/<app>/`, and the matrix, galleries and sheets follow. Each screen says where it came from (App Store, maker, or our own live capture with demo data only). An app whose pages became unsafe gets a `caution` and is no longer linked.
+- The mark (a hanger whose hook is a 3) lives in `docs/public/the-third-outfit-*.svg`: `mark` and `mark-dark` for the menu, `icon` for the browser tab, `lockup` and `lockup-dark` for the README. `DESIGN.md` describes it.
 - The AI colour is `--cp-ai`, used for nothing else.
 
 ## The Canvas

@@ -110,7 +110,13 @@ export default defineConfig({
   ],
   themeConfig: {
     search: { provider: "local" },
-    logo: "/the-third-outfit-icon.svg",
+    // The mark, in burgundy on paper and in paper on charcoal. The tab icon above
+    // Is a heavier cut of it.
+    logo: {
+      light: "/the-third-outfit-mark.svg",
+      dark: "/the-third-outfit-mark-dark.svg",
+      alt: "",
+    },
     nav: [
       { text: "Learn", link: "/learn/", activeMatch: "^/learn/" },
       { text: "Research", link: "/research/", activeMatch: "^/research/" },

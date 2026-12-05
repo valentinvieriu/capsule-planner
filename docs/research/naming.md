@@ -29,6 +29,7 @@ _Decision record · 5 December 2026_
 | Fewer pieces, more outfits.                   | Unchanged. It stays the headline.                                                       |
 | The first section of the home page            | The name: “You can picture two. What’s the third?”                                      |
 | The address and the repository                | `the-third-outfit`                                                                      |
+| The mark, a rail of five pieces               | A hanger whose hook is a 3, with one shoulder left open.                                |
 | Saved boards                                  | Unchanged. The browser keeps them under the old `capsule-planner` key, so none is lost. |
 
 ## Why this name
