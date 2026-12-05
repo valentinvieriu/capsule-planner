@@ -22,6 +22,6 @@ Research is the library behind [Learn](../learn/index.md) and the [Capsule Canva
 - [Wardrobe software and startups](./wardrobe-software.md) compares 15 tools for choosing pieces, making outfits and planning what to wear.
 - [Indie apps for capsule looks](./indie-capsule-apps.md) follows small projects on GitHub, Reddit and Hacker News and examines how three outfit generators work.
 - [Sources](./sources.md) explains what each reference adds and what to check.
-- [Naming proposal](./naming.md) is a working note that proposes Worn Together as the name for the whole site, after reading eighteen candidates against the names of the other apps.
+- [Naming proposals](./naming.md) is a working note with two candidates for the name of the whole site, Worn Together and The Third Outfit, read against eighteen others and the names of the other apps.
 
 One source is already in the guide: the [Capsule wardrobe](https://en.wikipedia.org/wiki/Capsule_wardrobe) article on Wikipedia, a plain definition of the idea.

@@ -53,7 +53,7 @@ export const research: Sidebar = [
       { text: "Research Library", link: "/research/" },
       { text: "Inspiration", link: "/research/inspiration" },
       { text: "Sources", link: "/research/sources" },
-      { text: "Naming Proposal", link: "/research/naming" },
+      { text: "Naming Proposals", link: "/research/naming" },
     ],
   },
   {
