@@ -19,5 +19,6 @@ Research is the library behind [Learn](../learn/index.md) and the [Capsule Canva
 - [Wardrobe software and startups](./wardrobe-software.md) compares 15 tools for choosing pieces, making outfits and planning what to wear.
 - [Indie apps for capsule looks](./indie-capsule-apps.md) follows small projects on GitHub, Reddit and Hacker News and examines how three outfit generators work.
 - [Sources](./sources.md) explains what each reference adds and what to check.
+- [Naming shortlist](./naming.md) is a temporary working note comparing eighteen names for the guide and the Canvas.
 
 One source is already in the guide: the [Capsule wardrobe](https://en.wikipedia.org/wiki/Capsule_wardrobe) article on Wikipedia, a plain definition of the idea.
