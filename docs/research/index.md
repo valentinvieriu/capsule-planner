@@ -5,7 +5,7 @@ description: The library behind the guide. Research, sources, and links gathered
 
 # Research
 
-Research is the library behind the guide: everything gathered about capsule wardrobes under one roof. It is a working space, so it is less polished than [Learn](../learn/index.md).
+Research is the library behind [Learn](../learn/index.md) and the [Capsule Canvas](../canvas/index.md). It brings together sources, examples and working notes on capsule wardrobes.
 
 ## How it feeds Learn
 
@@ -15,11 +15,9 @@ Research is the library behind the guide: everything gathered about capsule ward
 
 ## What is here
 
-- [Inspiration](./inspiration.md): guides, lookbooks, and brands to look at.
-- [Sources](./sources.md): notes on each source, with what it adds and what to check.
+- [Inspiration](./inspiration.md) collects guides, lookbooks and brands to look at.
+- [Wardrobe software and startups](./wardrobe-software.md) compares 15 tools for choosing pieces, making outfits and planning what to wear.
+- [Indie apps for capsule looks](./indie-capsule-apps.md) follows small projects on GitHub, Reddit and Hacker News and examines how three outfit generators work.
+- [Sources](./sources.md) explains what each reference adds and what to check.
 
 One source is already in the guide: the [Capsule wardrobe](https://en.wikipedia.org/wiki/Capsule_wardrobe) article on Wikipedia, a plain definition of the idea.
-
-::: tip TODO
-Add the first research notes here, then move what is settled into a Learn page.
-:::
