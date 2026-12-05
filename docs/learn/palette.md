@@ -3,7 +3,7 @@ title: Colour and Palette
 description: How to choose a few colours that all go together, test them with a top-by-bottom grid, and adapt the method if navy and black are not your colours.
 ---
 
-_Strategy · 2 of 5_
+_Strategy · 2 of 6_
 
 # Colour and Palette
 
@@ -89,7 +89,7 @@ You may never wear navy or black. The method does not need them.
 4. **Run the grid.** If most cells are a yes, the palette holds.
 5. **Check the leathers.** Pick shoes and a belt that sit close together.
 
-Someone who wears brown and cream gets a different grid, and the same method.
+Someone who wears brown and cream gets a different grid, and the same method. To find which colours suit your face, see [Colours That Suit You](./your-colours.md).
 
 ## On the Canvas
 

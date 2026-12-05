@@ -3,7 +3,7 @@ title: Versatility
 description: What makes a piece go with many others, how the formality scale decides what can be worn together, and how layers cover the weather.
 ---
 
-_Strategy · 4 of 5_
+_Strategy · 5 of 6_
 
 # Versatility
 

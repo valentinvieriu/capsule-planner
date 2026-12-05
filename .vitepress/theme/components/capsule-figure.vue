@@ -7,6 +7,8 @@
 //
 //   <CapsuleFigure kind="levels" />    wardrobe -> capsule -> outfits
 //   <CapsuleFigure kind="palette" />   the colours in three groups
+//   <CapsuleFigure kind="values" />    each colour's lightness and chroma
+//   <CapsuleFigure kind="contrast" />  each outfit's top against its bottom
 //   <CapsuleFigure kind="matrix" />    every top with every bottom
 //   <CapsuleFigure kind="ladder" />    smart to casual, by category
 //   <CapsuleFigure kind="tally" />     outfits per piece
@@ -30,10 +32,13 @@ import {
 import { OUTFIT_ROLES, ROLE_LABELS, swatchOf } from "../tools/capsule-canvas/core/taxonomy";
 import { capsuleCounts } from "../tools/capsule-canvas/core/checks";
 import { examplePhotoUrl } from "../tools/capsule-canvas/ui/example-photo";
+import { chromaOf, contrastOf, contrastWord, lightnessOf } from "./colour";
 
 type Kind =
   | "levels"
   | "palette"
+  | "values"
+  | "contrast"
   | "matrix"
   | "ladder"
   | "tally"
@@ -111,6 +116,29 @@ const props = withDefaults(
       };
     }),
   })),
+  // Values: every colour of the capsule, dark to light, from the app's swatches.
+  CHROMA_SCALE = 50,
+  values = palette
+    .flatMap((group) => group.colours)
+    .map((colour) => ({
+      ...colour,
+      lightness: lightnessOf(colour.swatch),
+      chroma: chromaOf(colour.swatch),
+    }))
+    .toSorted((first, second) => first.lightness - second.lightness),
+  // Contrast: the lightness gap between an outfit's top and its bottom.
+  swatchOfPiece = (item: Piece): string => item.swatch ?? swatchOf(item.colour) ?? "#b0a090",
+  roleOf = (outfit: Outfit, role: string): Piece | undefined =>
+    outfit.slots.filter((slot) => slot.role === role).flatMap((slot) => piece(slot.pieceId))[0],
+  contrasts = outfits.flatMap((outfit) => {
+    const top = roleOf(outfit, "top"),
+      bottom = roleOf(outfit, "bottom");
+    if (!top || !bottom) {
+      return [];
+    }
+    const gap = contrastOf(swatchOfPiece(top), swatchOfPiece(bottom));
+    return [{ id: outfit.id, name: outfit.name, top, bottom, gap, word: contrastWord(gap) }];
+  }),
   // Matrix: a named outfit marks the pair of its top and its bottom.
   pairName = (top: Piece, bottom: Piece): string =>
     outfits.find(
@@ -226,6 +254,8 @@ const props = withDefaults(
   TITLES: Readonly<Record<Kind, string>> = {
     levels: "Wardrobe, capsule, outfits",
     palette: "The palette",
+    values: "Lightness and chroma",
+    contrast: "Contrast in each outfit",
     matrix: "Every top with every bottom",
     ladder: "From smart to casual",
     tally: "Outfits per piece",
@@ -342,6 +372,67 @@ const props = withDefaults(
         </ul>
       </section>
     </div>
+
+    <!-- Lightness and chroma -->
+    <div v-else-if="kind === 'values'" class="cfig-values">
+      <p class="cfig-values-head">
+        <span />
+        <span class="cfig-label">Colour</span>
+        <span class="cfig-label">Lightness, 0 black to 100 white</span>
+        <span class="cfig-label">Chroma, grey to strong</span>
+      </p>
+      <p v-for="colour in values" :key="colour.id" class="cfig-value">
+        <span class="cfig-swatch" :style="{ background: colour.swatch }" aria-hidden="true" />
+        <span class="cfig-colour-name">{{ colour.name }}</span>
+        <span class="cfig-bar">
+          <span class="cfig-bar-fill" :style="{ width: `${colour.lightness}%` }" />
+          <span class="cfig-bar-number">{{ colour.lightness }}</span>
+        </span>
+        <span class="cfig-bar">
+          <span
+            class="cfig-bar-fill is-chroma"
+            :style="{
+              width: `${Math.min(100, (colour.chroma / CHROMA_SCALE) * 100)}%`,
+              background: colour.swatch,
+            }"
+          />
+          <span class="cfig-bar-number">{{ colour.chroma }}</span>
+        </span>
+      </p>
+    </div>
+
+    <!-- Contrast in each outfit -->
+    <ul v-else-if="kind === 'contrast'" class="cfig-contrast">
+      <li v-for="row in contrasts" :key="row.id" class="cfig-contrast-row">
+        <span class="cfig-colour-name">{{ row.name }}</span>
+        <span class="cfig-contrast-pair">
+          <img
+            class="cfig-tile"
+            :src="url(row.top)"
+            :alt="row.top.name"
+            width="256"
+            height="256"
+            loading="lazy"
+          />
+          <img
+            class="cfig-tile"
+            :src="url(row.bottom)"
+            :alt="row.bottom.name"
+            width="256"
+            height="256"
+            loading="lazy"
+          />
+        </span>
+        <span class="cfig-contrast-swatches" aria-hidden="true">
+          <span class="cfig-swatch" :style="{ background: swatchOfPiece(row.top) }" />
+          <span class="cfig-swatch" :style="{ background: swatchOfPiece(row.bottom) }" />
+        </span>
+        <span class="cfig-contrast-gap">
+          <span class="cfig-number">{{ row.gap }}</span>
+          <span class="cfig-label">{{ row.word }}</span>
+        </span>
+      </li>
+    </ul>
 
     <!-- Every top with every bottom -->
     <div v-else-if="kind === 'matrix'" class="cfig-scroll">
@@ -865,6 +956,80 @@ const props = withDefaults(
   align-items: center;
   margin-top: 0.375rem;
   --tile: 3.5rem;
+}
+
+/* ---------- Values ---------- */
+.cfig-values {
+  display: grid;
+  gap: 0.5rem;
+}
+.cfig-values-head,
+.cfig-value {
+  display: grid;
+  grid-template-columns: 2.5rem 6rem minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+.cfig-value .cfig-swatch {
+  height: 2rem;
+}
+.cfig-value .cfig-colour-name {
+  margin-top: 0;
+}
+.cfig-bar {
+  position: relative;
+  height: 1.25rem;
+  border-radius: var(--ds-radius-sm);
+  background: oklch(0.3 0.01 70 / 0.08);
+}
+.cfig-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--ds-radius-sm);
+  background: oklch(0.3 0.01 70 / 0.35);
+}
+.cfig-bar-number {
+  position: absolute;
+  inset: 0 0.5rem 0 auto;
+  display: flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-ink-2);
+}
+
+/* ---------- Contrast ---------- */
+.cfig-contrast {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --tile: 3.25rem;
+}
+.cfig-contrast-row {
+  display: grid;
+  grid-template-columns: 6.5rem 7rem 3rem 9rem;
+  justify-content: start;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cfig-contrast-pair {
+  display: flex;
+  gap: 0.25rem;
+}
+.cfig-contrast-swatches {
+  display: grid;
+  gap: 0.125rem;
+}
+.cfig-contrast-swatches .cfig-swatch {
+  height: 1.25rem;
+}
+.cfig-contrast-gap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 /* ---------- Matrix ---------- */

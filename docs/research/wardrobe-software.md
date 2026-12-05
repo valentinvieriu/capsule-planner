@@ -7,7 +7,7 @@ description: How 15 wardrobe apps, startups and open-source projects help people
 
 _Checked 4 December 2026_
 
-See the [app comparison](./apps/index.md) for screens of 22 apps side by side, and the [hands-on screen study](./apps/screen-study.md) for closer notes on Outfit Makerz, CapsuleMath, Drobe and others.
+See the [app comparison](./apps/index.md) for screens of 23 apps side by side, and the [hands-on screen study](./apps/screen-study.md) for closer notes on Outfit Makerz, CapsuleMath, Drobe and others.
 
 See also [Indie apps for capsule looks](./indie-capsule-apps.md) for projects built with AI coding tools and a closer look at their outfit selection rules.
 

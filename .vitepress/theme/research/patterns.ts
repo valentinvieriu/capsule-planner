@@ -4,6 +4,7 @@
  */
 export const patternIds = [
   "start",
+  "profile",
   "capture",
   "closet",
   "capsule",
@@ -34,6 +35,13 @@ export const patterns: readonly Pattern[] = [
     title: "First run",
     question: "What do I see before I own anything in the app?",
     canvas: "The Everyday capsule example",
+  },
+  {
+    id: "profile",
+    short: "You",
+    title: "Your colours and shape",
+    question: "Which colours and cuts suit me, and how does the app find out?",
+    canvas: "Learn: Colours That Suit You, Fit and Fabric",
   },
   {
     id: "capture",

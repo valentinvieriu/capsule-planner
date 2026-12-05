@@ -3,7 +3,7 @@ title: How Many Pieces
 description: There is no right number of pieces. Four things set yours, and simple arithmetic shows what each new piece adds.
 ---
 
-_Strategy · 5 of 5_
+_Strategy · 6 of 6_
 
 # How Many Pieces
 

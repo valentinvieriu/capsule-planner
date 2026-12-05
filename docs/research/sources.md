@@ -125,6 +125,62 @@ Every link below was opened and read while the guide was written. Where the orig
 3. **What to check.** General advice. The label on the piece comes first.
 4. **Where it goes.** [Maintenance](../learn/maintenance.md#care), [Buying Well](../learn/buying.md#second-hand-alterations-and-repairs).
 
+### Colour dimensions
+
+1. **What it is.** The [Munsell color system](https://en.wikipedia.org/wiki/Munsell_color_system) article on Wikipedia, which describes Albert H. Munsell’s _A Color Notation_ (1905).
+2. **What it says.** Any colour can be described by three separate properties: hue (the colour family, such as red or blue), value (lightness, from black to white) and chroma (how far it is from a grey of the same lightness). Munsell, an art teacher, began the system in 1898; later revisions rest on measurements of human vision.
+3. **What to check.** An encyclopaedia summary; Munsell’s own site and Britannica would not load. In clothing, “saturation” is used loosely for chroma; they are not quite the same in colour science. The guide’s figures compute lightness and chroma with CIE L\*a\*b\*, a later system built on the same three ideas, from the app’s swatches, not from cloth.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#three-things-every-colour-has).
+
+### Colour wheel and schemes
+
+1. **What it is.** The [Color wheel](https://en.wikipedia.org/wiki/Color_wheel) article on Wikipedia.
+2. **What it says.** The wheel goes back to Newton’s _Opticks_ and Goethe’s _Theory of Colours_ (1810). A monochromatic scheme uses shades of one hue, an analogous scheme uses neighbours on the wheel, a complementary scheme uses opposites.
+3. **What to check.** The article is tagged for missing citations, and the scheme definitions rest on a blog post. These are design conventions, not laws, and nothing here shows that one scheme looks better than another.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#tonal-related-opposite).
+
+### Simultaneous contrast
+
+1. **What it is.** The Wikipedia articles on [Michel Eugène Chevreul](https://en.wikipedia.org/wiki/Michel_Eug%C3%A8ne_Chevreul) and on [simultaneous contrast](https://en.wikipedia.org/wiki/Simultaneous_contrast). The original is Chevreul’s _De la loi du contraste simultané des couleurs_ (1839).
+2. **What it says.** A colour looks different depending on what is beside it: it shifts towards the opposite of its neighbour, in hue and in lightness. Chevreul found this as director of dyes at the Gobelins tapestry works, where dyes seemed to change next to other colours.
+3. **What to check.** Encyclopaedia pages; the 1839 book was not read. The effect is described in general, not tested on faces or clothes.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#colours-change-their-neighbours).
+
+### Seasonal colour analysis
+
+1. **What it is.** The Wikipedia articles [Color analysis (art)](<https://en.wikipedia.org/wiki/Color_analysis_(art)>) and [Johannes Itten](https://en.wikipedia.org/wiki/Johannes_Itten), which cite Itten’s _The Art of Color_ (1961), Bernice Kentner’s _Color Me a Season_ (1978), Carole Jackson’s _Color Me Beautiful_ (1980) and Suzanne Caygill’s _Color: The Essence of You_ (1980). The books were not read.
+2. **What it says.** Itten, a Bauhaus teacher, matched palettes to four types of people named after the seasons. Kentner put the system into practice and held that skin colour sets the season. Jackson’s book made the four seasons popular, and she called the season names a label. Caygill split each season into sub-types. People can sit between two seasons.
+3. **What to check.** There is no standard training for analysts, and systems that claim to use hue, lightness and chroma often use only two (a 2007 report by Tracy Cassidy, cited by the article and not read). No source we could load describes the twelve-season scheme or the drape test, so the guide calls them common practice.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#seasonal-colour-analysis).
+
+### Which colours suit a face
+
+1. **What it is.** David I. Perrett and Reiner Sprengelmeyer, “Clothing Aesthetics: Consistent Colour Choices to Match Fair and Tanned Skin Tones”, _i-Perception_, 2021, [doi.org/10.1177/20416695211053361](https://doi.org/10.1177/20416695211053361), open at [PMC8597069](https://pmc.ncbi.nlm.nih.gov/articles/PMC8597069/). David I. Perrett, “Eye color is more important than skin color for clothing color aesthetics”, _Psychology of Aesthetics, Creativity, and the Arts_, 2023, [doi.org/10.1037/aca0000626](https://doi.org/10.1037/aca0000626), abstract at the [St Andrews repository](https://research-repository.st-andrews.ac.uk/handle/10023/28583).
+2. **What it says.** The 2021 paper notes that stylists’ categories are not defined scientifically and their advice is inconsistent. Observers (96 and 75 people) chose the clothing colour that suited each of 12 faces on screen: cooler blues for fair skin, warmer orange-reds for tanned skin. The 2023 paper changed skin and eyes separately and found that eye colour guided the choices and skin colour had little influence; darker eyes drew warmer, darker colours. Its author concludes that the emphasis on skin in colour advice “may be misplaced”.
+3. **What to check.** One lab, faces of White women on screens, mostly abstracts read. It shows what observers prefer, not whether a wearer is judged better in life, and it does not test seasons or analysts.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#how-far-to-trust-it).
+
+### Facial contrast
+
+1. **What it is.** Richard Russell, “A sex difference in facial contrast and its exaggeration by cosmetics”, _Perception_, 2009, [doi.org/10.1068/p6331](https://doi.org/10.1068/p6331) ([author copy page](https://cupola.gettysburg.edu/psyfac/4/)); Russell and others, “Facial contrast is a cue for perceiving health from the face”, 2016, [doi.org/10.1037/xhp0000219](https://doi.org/10.1037/xhp0000219); Jones, Russell and Ward, “Cosmetics alter biologically-based factors of beauty”, 2015, [doi.org/10.1177/147470491501300113](https://doi.org/10.1177/147470491501300113). Abstracts read.
+2. **What it says.** Facial contrast is the difference in lightness between the eyes, lips and brows and the skin around them. It is higher in women’s faces, make-up raises it, and higher contrast was rated healthier.
+3. **What to check.** These papers are about faces and make-up, mostly photographs of white women. None tests the styling rule that a person with strong contrast should wear strong contrast, so the guide treats that rule as something to try.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#contrast-in-an-outfit).
+
+### The red effect
+
+1. **What it is.** Andrew J. Elliot and Daniela Niesta, “Romantic red”, 2008, [doi.org/10.1037/0022-3514.95.5.1150](https://doi.org/10.1037/0022-3514.95.5.1150); Peperkoorn, Roberts and Pollet, “Revisiting the Red Effect”, 2016, [doi.org/10.1177/1474704916673841](https://doi.org/10.1177/1474704916673841); Lehmann, Elliot and Calin-Jageman, “Meta-Analysis of the Effect of Red on Perceived Attractiveness”, 2018, [doi.org/10.1177/1474704918802412](https://doi.org/10.1177/1474704918802412); overview in [Red dress effect](https://en.wikipedia.org/wiki/Red_dress_effect) on Wikipedia.
+2. **What it says.** The 2008 paper reported that red made men rate women as more attractive. Larger replications did not find it. The 2018 meta-analysis, which includes the original author, found a small effect for men rating women (d = 0.26) and a very small one for women rating men (d = 0.13), with wide variation and signs of bias.
+3. **What to check.** Mostly photographs shown to students. The authors and the replicators read the results differently. Nothing here is about which colours suit a particular person.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#how-far-to-trust-it).
+
+### Undertone tests
+
+1. **What it is.** No source. We looked for published tests of the vein, gold-or-silver and white-or-cream checks and found only beauty and clinic pages, which are not linked.
+2. **What it says.** Nothing that can be relied on.
+3. **What to check.** Treat these checks as habits of practice. The only tested link between skin and clothing colour is the Perrett work above, and it found eyes mattered more.
+4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#how-far-to-trust-it).
+
 ## Sources for the Capsule Canvas
 
 ### Sardrobe

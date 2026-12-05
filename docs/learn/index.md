@@ -16,7 +16,7 @@ It has four parts. Read the first three in order; the fourth is for looking thin
 ::: learn-map
 
 1. **Start here** The idea. [What a Capsule Is](./what-is-a-capsule.md), [Why Build One](./why.md), and the example every page uses, [The Everyday Capsule](./the-everyday-capsule.md).
-2. **Strategy** The five ideas that decide which pieces belong. [Start from Your Life](./your-life.md), [Colour and Palette](./palette.md), [Fit, Fabric, and Quality](./fit-and-fabric.md), [Versatility](./versatility.md), and [How Many Pieces](./how-many-pieces.md).
+2. **Strategy** The six ideas that decide which pieces belong. [Start from Your Life](./your-life.md), [Colour and Palette](./palette.md), [Colours That Suit You](./your-colours.md), [Fit, Fabric, and Quality](./fit-and-fabric.md), [Versatility](./versatility.md), and [How Many Pieces](./how-many-pieces.md).
 3. **Method** The steps, in the order the Canvas follows. [Building a Capsule](./building-a-capsule.md), [Outfits](./outfits.md), [Buying Well](./buying.md), and [Maintenance](./maintenance.md).
 4. **Reference** Pages to come back to. [Rules of Thumb](./rules-of-thumb.md), [Common Mistakes](./mistakes.md), [Other Capsules](./other-capsules.md), [Questions People Ask](./questions.md), and the [Glossary](./glossary.md).
 

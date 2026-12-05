@@ -1,6 +1,6 @@
 ---
 title: Screen Patterns
-description: The nine kinds of screen wardrobe apps share, each shown across every app that has one, with what is common, what differs and what it means for the Canvas.
+description: The ten kinds of screen wardrobe apps share, each shown across every app that has one, with what is common, what differs and what it means for the Canvas.
 aside: false
 pageClass: research-study-page
 ---
@@ -13,6 +13,7 @@ Each section puts one kind of screen from every app next to each other, in the o
 
 <nav class="research-index" aria-label="Patterns">
   <a href="#start"><strong>First run</strong><small>Before you own anything</small></a>
+  <a href="#profile"><strong>Your colours and shape</strong><small>What suits you</small></a>
   <a href="#capture"><strong>Adding a piece</strong><small>Photo, import, or words</small></a>
   <a href="#closet"><strong>The wardrobe view</strong><small>Finding a piece</small></a>
   <a href="#capsule"><strong>Building a capsule</strong><small>A subset, and its count</small></a>
@@ -34,6 +35,20 @@ _What do I see before I own anything in the app?_
 **Different:** Drobe needs no account. It asks what you are wearing today in plain words and offers a demo wardrobe that is kept apart from yours, with a banner and a clear way out. Sardrobe explains itself in five steps, but the only way in is Google sign-in.
 
 **For the Canvas:** the Everyday capsule plays the role of Drobe's demo. Keep "explore the example" and "start my own" as two separate doors, and make it obvious which one you are in.
+
+## Your colours and shape {#profile}
+
+_Which colours and cuts suit me, and how does the app find out?_
+
+<PatternGallery pattern="profile" />
+
+**Common:** seasonal colour analysis. The app asks for eye, hair and skin colour from swatches, or a selfie, and returns a season and its palette (Fashionfy, Cladwell's Style Map, Outfit Makerz). A virtual drape, a ring or block of colour next to a face, is the visual shorthand for it.
+
+**Different:** Outfit Makerz has no photo step: you pick an illustrated skin model and a fabric, and a line of text judges the pair. Its shape calculator turns four measurements into a named silhouette with do's and don'ts. Fashionfy shows a result (a model labelled Pastel Summer) before asking a single question.
+
+**What to watch:** the answers are confident, and the reasoning is thin. Outfit Makerz calls Warm Autumn both muted and highly saturated, and its men's setting still recommends A-line skirts. A selfie's colours depend on the light and the camera. See [Supporting tools](./supporting-tools.md).
+
+**For the Canvas:** teach the ideas in [Colours That Suit You](../../learn/your-colours.md) before building any tool, and if one is built, let it ask and explain rather than assign a type.
 
 ## Adding a piece {#capture}
 

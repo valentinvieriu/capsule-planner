@@ -1,6 +1,6 @@
 ---
 title: App Sheets
-description: Every screen collected from each of the 22 wardrobe apps, with platforms, pricing and links as checked.
+description: Every screen collected from each of the 23 wardrobe apps, with platforms, pricing and links as checked.
 aside: false
 pageClass: research-study-page
 ---
@@ -86,6 +86,10 @@ One row per app, in pattern order: scroll sideways to see every screen we collec
 ### CapsuleMath {#capsulemath}
 
 <AppSheet app="capsulemath" />
+
+### Fashionfy {#fashionfy}
+
+<AppSheet app="fashionfy" />
 
 ### Outfit Makerz {#outfit-makerz}
 

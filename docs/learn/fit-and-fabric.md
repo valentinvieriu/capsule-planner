@@ -3,7 +3,7 @@ title: Fit, Fabric, and Quality
 description: How a piece should fit, what a tailor can and cannot change, what cloth feels like and when to wear it, and how to judge quality in two minutes.
 ---
 
-_Strategy · 3 of 5_
+_Strategy · 4 of 6_
 
 # Fit, Fabric, and Quality
 

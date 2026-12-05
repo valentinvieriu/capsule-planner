@@ -19,6 +19,7 @@ export const learn: Sidebar = [
     items: [
       { text: "Start from Your Life", link: "/learn/your-life" },
       { text: "Colour and Palette", link: "/learn/palette" },
+      { text: "Colours That Suit You", link: "/learn/your-colours" },
       { text: "Fit, Fabric, and Quality", link: "/learn/fit-and-fabric" },
       { text: "Versatility", link: "/learn/versatility" },
       { text: "How Many Pieces", link: "/learn/how-many-pieces" },
@@ -61,6 +62,7 @@ export const research: Sidebar = [
       { text: "Wardrobe Apps Compared", link: "/research/apps/" },
       { text: "Screen Patterns", link: "/research/apps/patterns" },
       { text: "App Sheets", link: "/research/apps/catalogue" },
+      { text: "Supporting Tools", link: "/research/apps/supporting-tools" },
       { text: "Hands-on Screen Study", link: "/research/apps/screen-study" },
       { text: "Wardrobe Software and Startups", link: "/research/wardrobe-software" },
       { text: "Indie Apps for Capsule Looks", link: "/research/indie-capsule-apps" },

@@ -18,7 +18,7 @@ Research is the library behind [Learn](../learn/index.md) and the [Capsule Canva
 ## What is here
 
 - [Inspiration](./inspiration.md) collects guides, lookbooks and brands to look at.
-- [Wardrobe apps compared](./apps/index.md) puts 91 screens from 22 apps into a matrix; [Screen patterns](./apps/patterns.md) shows one kind of screen across every app, [App sheets](./apps/catalogue.md) every screen of one app, and the [hands-on study](./apps/screen-study.md) reads a few closely.
+- [Wardrobe apps compared](./apps/index.md) puts 91 screens from 22 apps into a matrix; [Screen patterns](./apps/patterns.md) shows one kind of screen across every app, [App sheets](./apps/catalogue.md) every screen of one app, [Supporting tools](./apps/supporting-tools.md) looks at colour analysis and shape calculators, and the [hands-on study](./apps/screen-study.md) reads a few closely.
 - [Wardrobe software and startups](./wardrobe-software.md) compares 15 tools for choosing pieces, making outfits and planning what to wear.
 - [Indie apps for capsule looks](./indie-capsule-apps.md) follows small projects on GitHub, Reddit and Hacker News and examines how three outfit generators work.
 - [Sources](./sources.md) explains what each reference adds and what to check.

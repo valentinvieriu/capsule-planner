@@ -3,7 +3,7 @@ title: Start from Your Life
 description: How to count the week you actually live by occasion, turn the count into a short brief, and decide what stays outside a capsule.
 ---
 
-_Strategy · 1 of 5_
+_Strategy · 1 of 6_
 
 # Start from Your Life
 

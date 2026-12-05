@@ -13,7 +13,7 @@ export const appData: readonly App[] = [
     pricing: "Free for up to 100 items; subscription plans for more",
     positioning:
       "An AI-first digital wardrobe: chat with a stylist, get weather-aware outfit ideas, calendar and trip planning, and community looks. Aimed at people who want daily outfit decisions made lighter.",
-    listed: ["insights"],
+    listed: ["profile", "insights"],
     screens: [
       {
         file: "acloset/start-1",
@@ -201,7 +201,7 @@ export const appData: readonly App[] = [
     screens: [
       {
         file: "cladwell/style-map",
-        pattern: "start",
+        pattern: "profile",
         kind: "maker",
         label: "Style Map",
         source: "https://cladwell.com/app",
@@ -1193,6 +1193,105 @@ export const appData: readonly App[] = [
     ],
   },
   {
+    id: "fashionfy",
+    name: "Fashionfy",
+    group: "browser",
+    site: "https://www.fashionfy.app/p1",
+    platforms: "Web onboarding (the app behind it was not checked)",
+    positioning:
+      "An AI stylist for women that starts with colour analysis: a seven-step quiz on eyes, hair, skin and style, then a selfie.",
+    listed: ["capsule", "suggest"],
+    screens: [
+      {
+        file: "fashionfy/start-1",
+        pattern: "start",
+        kind: "live",
+        label: "step 1 of 7",
+        source: "https://www.fashionfy.app/p1",
+        width: 400,
+        height: 867,
+        alt: "Fashionfy landing: Dress with confidence in styles made for YOU, a model photo with a Pastel Summer label and five pastel swatches",
+        caption:
+          "The first screen promises a result before any question: a model labelled Pastel Summer with her palette as dots.",
+      },
+      {
+        file: "fashionfy/profile-1",
+        pattern: "profile",
+        kind: "live",
+        label: "step 3 of 7",
+        source: "https://www.fashionfy.app/user-eye-color/p1",
+        width: 400,
+        height: 867,
+        alt: "Fashionfy question: Which of these best matches your eye color? with twelve eye swatches from Bright Blue to Black",
+        caption:
+          "Eye colour from twelve photographed irises; hair colour and skin tone follow in the same form.",
+      },
+      {
+        file: "fashionfy/profile-2",
+        pattern: "profile",
+        kind: "live",
+        label: "step 5 of 7",
+        source: "https://www.fashionfy.app/user-skin-tone/p1",
+        width: 400,
+        height: 867,
+        alt: "Fashionfy question: Which shade is closest to your natural skin tone? with six round skin swatches",
+        caption:
+          "Skin tone from six swatches, Fair / Ivory to Deep / Mocha; picking one moves on without a Continue button.",
+      },
+      {
+        file: "fashionfy/profile-3",
+        pattern: "profile",
+        kind: "live",
+        label: "selfie step",
+        source: "https://www.fashionfy.app/color-guide-selfie/p1",
+        width: 400,
+        height: 867,
+        alt: "Fashionfy step: Take a photo of yourself for a color analysis, with tips on light and glasses and buttons to snap or upload",
+        caption:
+          "The quiz ends at a selfie for colour analysis, with tips on light and a note that photos are deleted quickly. We stopped here.",
+      },
+      {
+        file: "fashionfy/drape-1",
+        pattern: "profile",
+        kind: "maker",
+        label: "video, via Pinterest",
+        source:
+          "https://v1.pinimg.com/videos/iht/hls/b8/8b/b4/b88bb4955504545e6170c6e941566bfc.m3u8",
+        width: 400,
+        height: 712,
+        alt: "A woman's selfie inside a ring of cool jewel-tone swatches, marked No",
+        caption:
+          "Promotional video: a virtual drape. The face sits in a ring of one season's swatches, here cool jewel tones, judged No.",
+      },
+      {
+        file: "fashionfy/drape-2",
+        pattern: "profile",
+        kind: "maker",
+        label: "video, via Pinterest",
+        source:
+          "https://v1.pinimg.com/videos/iht/hls/b8/8b/b4/b88bb4955504545e6170c6e941566bfc.m3u8",
+        width: 400,
+        height: 712,
+        alt: "The same selfie inside a ring of warm earthy swatches, marked Yes",
+        caption:
+          "Four rings later, warm earthy browns, olives and rust get the Yes, and the face in the video smiles.",
+      },
+      {
+        file: "fashionfy/drape-3",
+        pattern: "profile",
+        kind: "maker",
+        label: "video, via Pinterest",
+        source:
+          "https://v1.pinimg.com/videos/iht/hls/b8/8b/b4/b88bb4955504545e6170c6e941566bfc.m3u8",
+        width: 400,
+        height: 712,
+        alt: "Summary screen titled Scan your color type, with four ringed selfies, three marked No and one YES, above a Take selfie button",
+        caption:
+          "The video ends on the four rings side by side, three No and one YES, and a Take selfie button.",
+      },
+    ],
+  },
+  {
     id: "outfit-makerz",
     name: "Outfit Makerz",
     group: "browser",
@@ -1203,6 +1302,54 @@ export const appData: readonly App[] = [
       "A free browser planner: pick an aesthetic, add up to ten stock garments and get a suggested combination.",
     listed: ["start", "insights"],
     screens: [
+      {
+        file: "outfit-makerz/profile-1",
+        pattern: "profile",
+        kind: "live",
+        label: "shape calculator",
+        source: "https://outfitmakerz.com/calculator/",
+        width: 960,
+        height: 675,
+        alt: "Outfit Makerz Body Shape and Fit Calculator with four measurement sliders, a sketched silhouette and a Pear / Triangle result with do's and don'ts",
+        caption:
+          "Shape calculator: four sliders (shoulders, bust, waist, hips) redraw a sketch and name a silhouette, with stylist do's and don'ts.",
+      },
+      {
+        file: "outfit-makerz/profile-2",
+        pattern: "profile",
+        kind: "live",
+        label: "men's ratios",
+        source: "https://outfitmakerz.com/calculator/",
+        width: 960,
+        height: 675,
+        alt: "The same calculator set to Men's Ratios, naming an Inverted Triangle and still recommending A-line skirts",
+        caption:
+          "Switched to Men's Ratios, the defaults change but the advice does not: it still suggests A-line skirts and fit-and-flare dresses.",
+      },
+      {
+        file: "outfit-makerz/profile-3",
+        pattern: "profile",
+        kind: "live",
+        label: "colour studio",
+        source: "https://outfitmakerz.com/color-studio/",
+        width: 960,
+        height: 675,
+        alt: "Outfit Makerz Seasonal Color Analysis studio with a terracotta drape on an illustrated fair, cool model and a Low Harmony message",
+        caption:
+          "Colour studio: pick an illustrated undertone model and a fabric drape; a Harmony line judges the pair, here Low for warm terracotta on cool skin.",
+      },
+      {
+        file: "outfit-makerz/profile-4",
+        pattern: "profile",
+        kind: "live",
+        label: "warm autumn",
+        source: "https://outfitmakerz.com/color-studio/",
+        width: 960,
+        height: 615,
+        alt: "The colour studio with a tan, warm model, a terracotta drape, High Harmony and the Warm Autumn palette of eight swatches",
+        caption:
+          "Warm model with the same drape: High Harmony, the Warm Autumn palette, metals and celebrity examples. It calls Autumn both muted and highly saturated.",
+      },
       {
         file: "outfit-makerz/start",
         pattern: "capsule",
