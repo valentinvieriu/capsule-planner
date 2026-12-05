@@ -18,7 +18,7 @@ An editorial menswear catalogue.
 - Serif headings (a system serif stack, no web fonts), a system sans for body text.
 - Small uppercase labels with wide letter spacing, such as "TIMELESS · VERSATILE · EFFORTLESS".
 - Soft rounded panels. The dark theme is warm charcoal.
-- The mark is a hanger whose hook is a 3, drawn as one stroke with the right shoulder left open: burgundy (#883946) on paper, paper on charcoal. Files in `docs/public/`: `the-third-outfit-mark.svg` and `-mark-dark.svg` (the menu), `the-third-outfit-icon.svg` (the tab icon, a heavier cut), `the-third-outfit-lockup.svg` and `-lockup-dark.svg` (the mark beside the name, for the README; the name is Iowan Old Style converted to outlines).
+- The mark is a hanger whose hook is a 3, drawn as one stroke with the right shoulder left open: burgundy (#883946) on paper, paper on charcoal. Files in `docs/public/`: `the-third-outfit-mark.svg` and `-mark-dark.svg` (the menu), `the-third-outfit-icon.svg` (the tab icon, a heavier cut), `the-third-outfit-banner.svg` (the mark beside the name on a plate of paper, for the README, so it reads on a light and on a dark page; the name is Iowan Old Style converted to outlines).
 - Tokens: `tokens.css` (primitives `--cp-*`, semantic `--ds-*`), mapped to `--vp-*` in `style.css`. The AI colour is `--cp-ai`, a purple used for nothing else.
 
 ## Pages
