@@ -7,6 +7,8 @@ description: The library behind the guide. Research, sources, and links gathered
 
 Research is the library behind [Learn](../learn/index.md) and the [Capsule Canvas](../canvas/index.md). It brings together sources, examples and working notes on capsule wardrobes.
 
+**[Start with the screen study](./screen-study.md)** to see how other apps get from a wardrobe to a capsule, an outfit or a plan. The captures and maker screens are labelled separately.
+
 ## How it feeds Learn
 
 1. **Gather.** Links, notes, and quotes go into the research pages as they are found.

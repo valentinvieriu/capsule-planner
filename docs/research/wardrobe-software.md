@@ -7,6 +7,8 @@ description: How 15 wardrobe apps, startups and open-source projects help people
 
 _Checked 4 December 2026_
 
+See the [screen study](./screen-study.md) for a hands-on look at Outfit Makerz, CapsuleMath, PackFormulas and other interfaces, with screenshots and notes on what to try.
+
 See also [Indie apps for capsule looks](./indie-capsule-apps.md) for projects built with AI coding tools and a closer look at their outfit selection rules.
 
 How can you tell whether a small selection of clothes will get you through your week? **Cladwell** is the closest comparison for teaching the method alongside an app. **ORBIT** tackles the same question about gaps. **PackFormulas** comes closest to the practical experience of opening a browser, trying an example and taking your data away.

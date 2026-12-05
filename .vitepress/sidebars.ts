@@ -50,8 +50,10 @@ export const research: Sidebar = [
     text: "Research",
     items: [
       { text: "Research Library", link: "/research/" },
+      { text: "Wardrobe App Screen Study", link: "/research/screen-study" },
       { text: "Inspiration", link: "/research/inspiration" },
       { text: "Wardrobe Software and Startups", link: "/research/wardrobe-software" },
+      { text: "Indie Apps for Capsule Looks", link: "/research/indie-capsule-apps" },
       { text: "Sources", link: "/research/sources" },
     ],
   },
