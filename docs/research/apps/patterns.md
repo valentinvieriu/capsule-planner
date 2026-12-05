@@ -43,9 +43,9 @@ _How does a garment get in, and what must I fill in?_
 
 **Common:** a photo, cleaned up by automatic background removal and shown as a before-and-after (Indyx, Cladwell). Cladwell lets you keep the original.
 
-**Different:** Acloset signs in to a shop and imports your purchase history. Smart Closet clips a product photo from a shop page inside the app, then gives you manual erase and crop tools. Alta takes one photo of a whole outfit and adds each piece. Drobe and CapsuleMath start from a typed name.
+**Different:** Acloset signs in to a shop and imports your purchase history. Smart Closet clips a product photo from a shop page inside the app, then gives you manual erase and crop tools. Alta takes one photo of a whole outfit and adds each piece. Drobe and CapsuleMath start from a typed name. Wardrobe App needs no photo at all: you pick the type, the colours of body, collar and sleeves, the pattern and the sleeve length, and it draws the piece.
 
-**For the Canvas:** a name and a category are enough, and the photo is optional and resized, with no background removal. That keeps the first piece seconds away, but cutouts are what make every other app's closet and outfit screens look alike. Worth deciding on purpose, not by default.
+**For the Canvas:** a name and a category are enough, and the photo is optional and resized, with no background removal. Wardrobe App shows the other way out of the photo chore: a piece described well enough can be drawn. That keeps the first piece seconds away, but cutouts are what make every other app's closet and outfit screens look alike. Worth deciding on purpose, not by default.
 
 ## The wardrobe view {#closet}
 
@@ -79,7 +79,7 @@ _How do pieces become a look, and how is it shown?_
 
 **Common:** a free collage. Drag cutouts from a tray onto a blank board, then scale, rotate and layer them (Acloset, Stylebook, Whering, Pureple, Fits, Smart Closet). InteliDress makes arranging a separate step from choosing.
 
-**Different:** Libre Closet has one row per role, with arrows to swap that piece. Drobe has role slots above a flat-lay board. Twelve70 dresses an illustrated mannequin; Alta renders an avatar; Cladwell puts the outfit on a photo of you. OpenWardrobe shows a plain stacked flat-lay with times worn, planned date and last worn underneath.
+**Different:** Libre Closet has one row per role, with arrows to swap that piece. Drobe has role slots above a flat-lay board. Twelve70 dresses an illustrated mannequin, and Wardrobe App draws a figure beside the list of pieces from top to shoes; Alta renders an avatar; Cladwell puts the outfit on a photo of you. OpenWardrobe shows a plain stacked flat-lay with times worn, planned date and last worn underneath.
 
 **For the Canvas:** the Canvas sits with the minority: roles decide what belongs, as in Libre Closet and Drobe. A collage is a picture of an outfit, not its definition. If a richer preview arrives, it should never be required to save.
 
@@ -91,7 +91,7 @@ _Who proposes the look, and can I see why?_
 
 **Common:** the app hands over a finished outfit, usually under the day's weather, with Save, Wear or Shuffle (Cladwell, Whering, Alta, Pureple). A chat stylist with prompt chips is the newer form (Cladwell, Fits, Acloset, Alta, OpenWardrobe).
 
-**Different:** Acloset and Wardrowbe write the reason on screen. Wardrowbe starts from one piece you keep and asks how many alternatives you want. Drobe ranks your own saved outfits for the forecast instead of generating new ones. OpenWardrobe's assistant ends with **Save all** and **Discard all**, so a model's look can enter the wardrobe in one tap.
+**Different:** Acloset and Wardrowbe write the reason on screen. Wardrowbe starts from one piece you keep and asks how many alternatives you want; Wardrobe App puts suggested matches on every piece's own page, above the outfits that already use it. Drobe ranks your own saved outfits for the forecast instead of generating new ones. OpenWardrobe's assistant ends with **Save all** and **Discard all**, so a model's look can enter the wardrobe in one tap.
 
 **For the Canvas:** no app on this page asks the wearer a question. "Challenge the capsule" is the gap in the market, and "Suggest pieces" is closest to Wardrowbe's pairings: one outfit, real pieces only, landing in an unsaved form.
 

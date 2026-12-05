@@ -1,6 +1,6 @@
 ---
 title: App Sheets
-description: Every screen collected from each of the 21 wardrobe apps, with platforms, pricing and links as checked.
+description: Every screen collected from each of the 22 wardrobe apps, with platforms, pricing and links as checked.
 aside: false
 pageClass: research-study-page
 ---
@@ -40,6 +40,10 @@ One row per app, in pattern order: scroll sideways to see every screen we collec
 ### Pureple {#pureple}
 
 <AppSheet app="pureple" />
+
+### Wardrobe App {#wardrobe-app}
+
+<AppSheet app="wardrobe-app" />
 
 ### Alta {#alta}
 

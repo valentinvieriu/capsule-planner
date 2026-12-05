@@ -603,6 +603,86 @@ export const appData: readonly App[] = [
     ],
   },
   {
+    id: "wardrobe-app",
+    name: "Wardrobe App",
+    group: "mobile",
+    site: "https://thewardrobeapp.com/",
+    store: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+    platforms: "iOS",
+    pricing: "Free; Pro unlocks unlimited items and weather-based suggestions",
+    positioning:
+      "A men's wardrobe app with no photos: you describe each piece by type, colour and pattern and the app draws it, then suggests and draws outfits.",
+    listed: ["pack", "insights"],
+    screens: [
+      {
+        file: "wardrobe-app/capture-1",
+        pattern: "capture",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App's Edit Rugby Shirt form with a drawn striped shirt above colour, collar, sleeve, brand and size fields",
+        caption:
+          "Adding a piece without a photo: choose the body, collar and sleeve colours and the sleeve length, and the app redraws the shirt.",
+      },
+      {
+        file: "wardrobe-app/closet-1",
+        pattern: "closet",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App Tops grid of drawn T-shirts and shirts labelled with type and brand",
+        caption:
+          "Closet of drawn pieces, not photos: a category bar, then a grid labelled by type and brand, with hearts for favourites.",
+      },
+      {
+        file: "wardrobe-app/outfit-1",
+        pattern: "outfit",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App outfit screen listing T-shirt, sweatshirt, jacket, trousers and boots beside a drawn figure wearing them",
+        caption:
+          "Outfit as a list of pieces from top to shoes, each with its brand, beside a drawn figure wearing them.",
+      },
+      {
+        file: "wardrobe-app/suggest-1",
+        pattern: "suggest",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App Today screen with the local weather and a suggested outfit listed beside a drawn figure",
+        caption:
+          "Today: the local weather, then a suggested outfit as the same list-and-figure layout, with buttons to shuffle, edit or dismiss.",
+      },
+      {
+        file: "wardrobe-app/suggest-2",
+        pattern: "suggest",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App piece page for Moc Toe Work Boots with suggested matching trousers and the outfits that use the boots",
+        caption:
+          "Start from one piece: the boots' page lists suggested matches by colour, pattern and formality, then the outfits that already use them.",
+      },
+      {
+        file: "wardrobe-app/plan-1",
+        pattern: "plan",
+        kind: "store",
+        source: "https://apps.apple.com/gb/app/wardrobe-outfit-ideas-for-men/id1418636829",
+        width: 392,
+        height: 696,
+        alt: "Wardrobe App April calendar with a drawn outfit on each worn day",
+        caption:
+          "Calendar of drawn outfits: past days record what was worn, future days hold planned looks.",
+      },
+    ],
+  },
+  {
     id: "alta",
     name: "Alta",
     group: "mobile",
