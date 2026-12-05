@@ -4,7 +4,10 @@
   margin-inline: 0 auto;
 }
 
-.research-study-page .vp-doc > div > :is(.research-index, .research-plates) {
+.research-study-page
+  .vp-doc
+  > div
+  > :is(.research-index, .research-plates, .app-matrix-wrap, .pattern-gallery, .app-sheet) {
   max-width: none;
 }
 

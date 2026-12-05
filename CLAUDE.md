@@ -21,6 +21,7 @@ docs/                  content (srcDir); only files here are published
 .vitepress/config.ts   site config; base from BASE_PATH (default "/")
 .vitepress/sidebars.ts one sidebar per section
 .vitepress/theme/      theme CSS (tokens.css, style.css, proto.css), components/
+.vitepress/theme/research/ the app comparison's data: patterns.ts, apps-data.ts (apps and screens), apps.ts
 .vitepress/theme/tools/capsule-canvas/
   core/                plain TypeScript: model, commands -> pure reducer -> events, store, hooks, storage, checks, example
   ui/                  Vue board and the model settings UI
@@ -40,6 +41,7 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 - Quote a front-matter `description` that contains a colon, or the page fails to load.
 - Links between pages are relative links to the `.md` file. Absolute URLs in components use `withBase()`.
 - The Research section only links to sources that were checked; never invent URLs.
+- The app comparison (`docs/research/apps/`) is drawn from `research/apps-data.ts`; add a screen there and its image to `docs/public/research/apps/<app>/`, and the matrix, galleries and sheets follow. Each screen says where it came from (App Store, maker, or our own live capture with demo data only). An app whose pages became unsafe gets a `caution` and is no longer linked.
 - The AI colour is `--cp-ai`, used for nothing else.
 
 ## The Capsule Canvas

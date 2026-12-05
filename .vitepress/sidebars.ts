@@ -50,12 +50,20 @@ export const research: Sidebar = [
     text: "Research",
     items: [
       { text: "Research Library", link: "/research/" },
-      { text: "Wardrobe App Screen Study", link: "/research/screen-study" },
       { text: "Inspiration", link: "/research/inspiration" },
-      { text: "Wardrobe Software and Startups", link: "/research/wardrobe-software" },
-      { text: "Indie Apps for Capsule Looks", link: "/research/indie-capsule-apps" },
       { text: "Sources", link: "/research/sources" },
       { text: "Naming Shortlist", link: "/research/naming" },
+    ],
+  },
+  {
+    text: "Other Apps",
+    items: [
+      { text: "Wardrobe Apps Compared", link: "/research/apps/" },
+      { text: "Screen Patterns", link: "/research/apps/patterns" },
+      { text: "App Sheets", link: "/research/apps/catalogue" },
+      { text: "Hands-on Screen Study", link: "/research/apps/screen-study" },
+      { text: "Wardrobe Software and Startups", link: "/research/wardrobe-software" },
+      { text: "Indie Apps for Capsule Looks", link: "/research/indie-capsule-apps" },
     ],
   },
 ];

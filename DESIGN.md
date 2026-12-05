@@ -24,7 +24,7 @@ An editorial menswear catalogue.
 | ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Home       | `/`                                                                            | What a capsule is, why, the principles, four strategy ideas, the method, the app, first questions: each with a figure |
 | Learn      | `/learn/` and 17 pages in four groups: Start here, Strategy, Method, Reference | The guide; the first three groups are read in order                                                                   |
-| Research   | `/research/`, `/research/inspiration`, `/research/sources`                     | The library that feeds Learn                                                                                          |
+| Research   | `/research/`, `/research/inspiration`, `/research/sources`, `/research/apps/`  | The library that feeds Learn; `apps/` compares other wardrobe apps screen by screen                                   |
 | Principles | `/principles`                                                                  | Eight "X over Y" values, each shown on the example and linked to Learn                                                |
 | Canvas     | `/canvas/`                                                                     | The app and how to use it                                                                                             |
 | Project    | `/project/`                                                                    | Run your own copy; not in the menu                                                                                    |
@@ -67,3 +67,7 @@ The guide explains with pictures drawn from the example's 16 images, so a figure
 - `components/capsule-sheet.vue` (`<CapsuleSheet>`): the capsule as a reference card. Variants: `full`, `pieces`, `outfits` (all, or `only="office-day,evening"`), `strip` (one row of chosen pieces).
 - `components/capsule-figure.vue` (`<CapsuleFigure kind="…">`): `levels` (wardrobe → capsule → outfits), `palette`, `matrix` (every top with every bottom), `ladder` (smart to casual), `tally` (outfits per piece), `sum` (tops × bottoms × shoes), `anatomy` (one outfit by role), `fit` (fit points), `looks` (outfits composed from piece ids).
 - Both are registered globally, take a `caption`, and keep a light "paper" in the dark theme because the images are drawn on it.
+
+## Research screens
+
+The app comparison under `/research/apps/` is drawn from one data file, `.vitepress/theme/research/apps-data.ts` (21 apps, each screen classified into one of nine patterns in `research/patterns.ts`), with the images in `docs/public/research/apps/<app>/`. Four components read it, all registered globally: `<AppMatrix>` (apps × patterns, a thumbnail per cell), `<PatternGallery pattern="…">` (one pattern across every app), `<AppSheet app="…">` (one app's screens in a sideways strip) and `<ResearchScreen screen="app/name">` (one screen with its credit; a slot replaces the caption).

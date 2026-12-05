@@ -11,7 +11,7 @@ _Checked 4 December 2026 · Companion to [Wardrobe software and startups](./ward
 
 The closest examples are **ChromaCloset** for building around one piece, **CapsuleTravel** for turning a wardrobe into a daily lookbook, and **LugaFata** for recording what happened after the plan. One of the clearest accounts of how to choose the combinations came from [someone using a spreadsheet](#what-wearers-actually-tried).
 
-See the [screen study](./screen-study.md#indie-builders) for maker screenshots and notes on which tools expose a public demo.
+See the [screen study](./apps/screen-study.md#indie-builders) for maker screenshots and notes on which tools expose a public demo.
 
 ## Which projects were vibe coded?
 

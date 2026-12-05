@@ -1,18 +1,15 @@
 ---
-title: Wardrobe App Screen Study
-description: A visual comparison of capsule builders, outfit editors and weekly planners, with interaction notes and original sources.
+title: Hands-on Screen Study
+description: Hands-on notes on capsule builders, outfit editors and weekly planners, with what each screen suggests for the Canvas.
 aside: false
 pageClass: research-study-page
 ---
 
-<script setup>
-import ResearchScreen from "../../.vitepress/theme/components/research-screen.vue";
-import "../../.vitepress/theme/research.css";
-</script>
-
-# Wardrobe app screen study
+# Hands-on screen study
 
 A capsule app can start with a rack of clothes, a finished look or a week you need to dress for. That first screen tells you what the app treats as the job. These examples show where each approach gives the wearer control, what feedback arrives before saving, and what Capsule Planner can borrow.
+
+This page reads a few screens closely. To compare every app side by side, see the [app comparison](./index.md) and the [screen patterns](./patterns.md).
 
 <nav class="research-index" aria-label="Screen study sections">
   <a href="#build-a-capsule"><strong>Build a capsule</strong><small>Count, check or curate pieces</small></a>
@@ -30,10 +27,10 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Open the live planner](https://outfitmakerz.com/capsule-planner/). Product cards do the talking: choose an aesthetic, tap **+** on a garment, and see it join the canvas. The pale canvas and red accents lead from catalogue to selection to preview. The catalogue needs no photos from you. In the public test, five pieces filled the canvas and **Generate Combo** named a top, bottom and shoes. The size updated to 5/10, but the **Active Combinations** panel still showed its empty message. The page promises a live total; this test did not confirm it.
 
 <div class="research-plates">
-  <ResearchScreen image="outfit-makerz-start" :width="1280" :height="1026" alt="Outfit Makerz planner with a garment catalogue, an empty ten-piece canvas and a mannequin preview" label="Live capture · starting state" source="https://outfitmakerz.com/capsule-planner/">
+  <ResearchScreen screen="outfit-makerz/start">
     Notice how the count, slots and next step are visible before you add a piece.
   </ResearchScreen>
-  <ResearchScreen image="outfit-makerz-result" :width="1280" :height="1098" alt="Outfit Makerz with a populated capsule and a suggested fit listed beside the preview" label="Live capture · stock garments" source="https://outfitmakerz.com/capsule-planner/">
+  <ResearchScreen screen="outfit-makerz/result">
     The suggested fit appears even though the count panel still looks empty. Name the states separately: possible, suggested and saved.
   </ResearchScreen>
 </div>
@@ -45,7 +42,7 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Open CapsuleMath](https://capsulemath.app/). The interface looks more like a calculator than a closet. Names and swatches are enough to start. You can rule out a pairing, limit accents, or include outfits with and without layers. In the sample, marking White tee and Dark jeans as incompatible dropped the total from 78 to 72 without removing a piece. The wearer can see what their judgement changes.
 
 <div class="research-plates">
-  <ResearchScreen image="capsulemath" :width="1100" :height="801" alt="CapsuleMath with colour swatches and controls for which pieces can be counted together" label="Live capture · combination rules" source="https://capsulemath.app/">
+  <ResearchScreen screen="capsulemath/rules">
     Compatibility is a control you can change, not a verdict delivered by a stylist.
   </ResearchScreen>
 </div>
@@ -57,7 +54,7 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Open the starter capsules](https://drobe.day/capsules). Each illustrated example has a name, a palette, an item count, outfits and fabric care notes. You can open a separate demo wardrobe. The composer runs in the other direction: choose looks you already saved, trim the pieces and preview a shareable capsule.
 
 <div class="research-plates">
-  <ResearchScreen image="drobe-capsule" :width="1148" :height="1020" alt="Drobe's public starter capsule detail with an illustrated selection of pieces and outfits" label="Live capture · starter capsule" source="https://drobe.day/capsules/first-rail">
+  <ResearchScreen screen="drobe/first-rail">
     The sample has a purpose and a palette before it asks you to provide a wardrobe.
   </ResearchScreen>
 </div>
@@ -69,13 +66,13 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Cladwell](https://cladwell.com/app) puts a suggested outfit on Today and uses the Style tab for palette and style direction. The person sees a ready-to-wear result before opening the closet. [ORBIT](https://orbitshopping.app/features/capsule-wardrobe-planner) presents outfit coverage and purchase checks. Its public home page labels the illustrated wardrobe as sample clothes, rather than a live account view.
 
 <div class="research-plates">
-  <ResearchScreen image="cladwell-today" :width="529" :height="1150" alt="Cladwell Today screen with the fall capsule and a stylist-recommended outfit" label="Maker screen · Today" source="https://cladwell.com/">
+  <ResearchScreen screen="cladwell/today">
     Today starts with a suggested look and offers wearing it or trying another route.
   </ResearchScreen>
-  <ResearchScreen image="cladwell-style" :width="563" :height="1150" alt="Cladwell Style Map with a seasonal colour palette and style directions" label="Maker screen · Style Map" source="https://cladwell.com/app">
+  <ResearchScreen screen="cladwell/style-map">
     The seasonal palette and style labels sit apart from the daily outfit.
   </ResearchScreen>
-  <ResearchScreen image="orbit-example" :width="1216" :height="691" alt="ORBIT public sample of a wardrobe grid alongside a proposed outfit" label="Example illustration · not an account view" source="https://orbitshopping.app/">
+  <ResearchScreen screen="orbit/example">
     The mock phone puts the proposed outfit below a bright wardrobe grid. It does not show how the app reached the recommendation.
   </ResearchScreen>
 </div>
@@ -87,10 +84,10 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Wornly’s maker guide](https://toolboxday.com/en/apps/capsule-wardrobe-how-many-pieces/) shows a dark capsule grid with the total above it and a separate, lighter declutter view. There, each piece gets a share of the combinations it helps make, rather than a single score for the closet. [Closet Log](https://play.google.com/store/apps/details?id=com.coddykit.capsulewardrobe) offers a different follow-up: a challenge to live in a capsule and review what you actually wore. That is a useful check on any calculated number.
 
 <div class="research-plates">
-  <ResearchScreen image="wornly-capsule" :width="360" :height="640" alt="Wornly capsule grid with a large combination count and a button to open the plan" label="Maker screen · capsule grid" source="https://toolboxday.com/en/apps/capsule-wardrobe-how-many-pieces/">
+  <ResearchScreen screen="wornly/capsule">
     The number is prominent and the garments it describes stay on the same screen.
   </ResearchScreen>
-  <ResearchScreen image="wornly-declutter" :width="360" :height="640" alt="Wornly declutter view listing key pieces and their share of possible outfits" label="Maker screen · contribution by piece" source="https://toolboxday.com/en/apps/capsule-wardrobe-how-many-pieces/">
+  <ResearchScreen screen="wornly/declutter">
     A ranking can be a prompt to inspect a piece. It is not a reason to retire it without looking at the outfits that need it.
   </ResearchScreen>
 </div>
@@ -99,10 +96,14 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 
 ### PackFormulas: a calendar and a separate wear record
 
-[Open the live weekly planner](https://packformulas.com/free-capsule-wardrobe-weekly-outfit-planner/). The example loads a full wardrobe and a sample week without requiring an account. There is a dedicated builder for a day, a weekly view, and separate controls for marking a look worn. You can use names, colours and illustrations before adding photos.
+::: warning Not linked
+On 5 December 2026 the PackFormulas planner page loaded a third-party pop-under ad script that sent our test browser to fake download pages, so this page no longer links to it. The screen below was captured earlier.
+:::
+
+The example loads a full wardrobe and a sample week without requiring an account. There is a dedicated builder for a day, a weekly view, and separate controls for marking a look worn. You can use names, colours and illustrations before adding photos.
 
 <div class="research-plates">
-  <ResearchScreen image="packformulas-week" :width="557" :height="644" alt="PackFormulas example showing a week of planned outfits with separate wear controls" label="Live capture · sample week" source="https://packformulas.com/free-capsule-wardrobe-weekly-outfit-planner/">
+  <ResearchScreen screen="packformulas/week">
     A day can have a saved look without having been worn. Filling empty dates does not have to replace the rest of the week.
   </ResearchScreen>
 </div>
@@ -114,13 +115,13 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [InteliDress](https://intelidress.app/videos/packing-list) uses a checklist grouped by clothing category, with thumbnails, checked rows and a packed count. [Indyx](https://www.myindyx.com/blog/travel-capsule-wardrobe/europe/) builds a checklist from outfits in a Collection. [Stylebook](https://www.stylebookapp.com/features.html) separates the looks in a packing list from the component pieces. The useful detail is not another calendar. It is one source of truth when the same trousers appear in three outfits.
 
 <div class="research-plates">
-  <ResearchScreen image="intelidress-pack" :width="360" :height="782" alt="InteliDress packing sheet with grouped garment thumbnails and checked rows" label="Maker demo still · packing checklist" source="https://intelidress.app/videos/packing-list">
+  <ResearchScreen screen="intelidress/pack">
     A packed count and checked rows tell you what is in the bag, not what you plan to wear.
   </ResearchScreen>
-  <ResearchScreen image="indyx-packing" :width="580" :height="1150" alt="Indyx Create a New Trip sheet with trip name, dates and a cover photo" label="Maker example · trip setup" source="https://www.myindyx.com/blog/travel-capsule-wardrobe">
+  <ResearchScreen screen="indyx/trip">
     The trip has a name and dates before you attach looks. The linked guide shows how the outfits then populate a checklist.
   </ResearchScreen>
-  <ResearchScreen image="stylebook-packing" :width="530" :height="1150" alt="Stylebook mobile packing list showing the individual clothes needed for a trip" label="Maker screen · packing list" source="https://www.stylebookapp.com/features.html">
+  <ResearchScreen screen="stylebook/packing">
     A list of pieces is easier to use at the suitcase than a gallery of complete outfits.
   </ResearchScreen>
 </div>
@@ -134,13 +135,13 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Stylebook](https://www.stylebookapp.com/features.html) gives you an open space to arrange cutouts. [InteliDress](https://intelidress.app/videos/outfit-collage) makes arranging a separate action, with handles for position and scale and the option to add text. [Acloset](https://www.acloset.app/) also shows a manual outfit editor distinct from its stylist chat. The screen design can distinguish selecting what to wear from making a picture of it.
 
 <div class="research-plates">
-  <ResearchScreen image="stylebook-outfit" :width="530" :height="1150" alt="Stylebook Looks screen listing named collections such as Casual Friday, Date Night and Travel Essentials" label="Maker screen · Looks library" source="https://www.stylebookapp.com/features.html">
+  <ResearchScreen screen="stylebook/looks">
     Named collections sit above the editor. A saved look can be found again by purpose, not by the shape of its collage.
   </ResearchScreen>
-  <ResearchScreen image="intelidress-collage" :width="360" :height="782" alt="InteliDress outfit sheet with a decorated collage preview above its list of items" label="Maker demo still · arrangement editor" source="https://intelidress.app/videos/outfit-collage">
+  <ResearchScreen screen="intelidress/collage">
     The preview and the item list sit on separate levels. The linked video shows position and scale controls.
   </ResearchScreen>
-  <ResearchScreen image="acloset-builder" :width="540" :height="1119" alt="Acloset outfit builder with garment cutouts and editing controls" label="Maker screen · outfit editor" source="https://www.acloset.app/">
+  <ResearchScreen screen="acloset/outfit-1">
     Manual composition has its own surface. It does not depend on asking the stylist.
   </ResearchScreen>
 </div>
@@ -150,10 +151,10 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Twelve70](https://www.twelve70.com/blog/outfitbuilder) starts its calculator with a piece you want to wear and also offers a manual builder. [Whering](https://whering.co.uk/thoughts/whats-new-on-Whering) lets you keep a piece fixed while trying new pairings. [Sardrobe](https://sardrobe.com/) uses a photo-based canvas and lets you review cutouts before saving them. These are good references for getting from one known piece to a second usable look.
 
 <div class="research-plates">
-  <ResearchScreen image="twelve70-builder" :width="980" :height="461" alt="Twelve70 menswear outfit builder showing a mannequin above a horizontal row of garments" label="Maker screen · outfit builder" source="https://www.twelve70.com/blog/outfitbuilder">
+  <ResearchScreen screen="twelve70/builder">
     White space keeps attention on the silhouette. The strip below the mannequin is where you make changes.
   </ResearchScreen>
-  <ResearchScreen image="twelve70-preview" :width="980" :height="463" alt="Twelve70 mannequin preview after choosing a mustard layer in the garment strip" label="Maker screen · alternate look" source="https://www.twelve70.com/blog/outfitbuilder">
+  <ResearchScreen screen="twelve70/preview">
     The pose stays still across the example screens. That makes a change of colour or layer easier to compare.
   </ResearchScreen>
 </div>
@@ -165,13 +166,13 @@ _Checked 5 December 2026._ **Live capture** means a public screen opened in a fr
 [Libre Closet](https://github.com/Lazztech/Libre-Closet) uses dark, compact rows for roles. Each row has controls to swap or remove one piece. The [Wardrowbe](https://github.com/Anyesh/wardrowbe) maker shows results with weather, a short reason, then garment thumbnails. Its Pairings dialog starts with a fixed shirt and asks how many alternatives you want.
 
 <div class="research-plates">
-  <ResearchScreen image="libre-closet-builder" :width="530" :height="1150" alt="Libre Closet mobile outfit builder with separate rows for outerwear, tops, bottoms and footwear" label="Maker screen · role-based editor" source="https://github.com/Lazztech/Libre-Closet#screenshots">
+  <ResearchScreen screen="libre-closet/builder">
     Arrows next to a row make it clear which piece will change.
   </ResearchScreen>
-  <ResearchScreen image="wardrowbe-suggest" :width="679" :height="895" alt="Wardrowbe outfit suggestion with weather, an explanation and labelled garment thumbnails" label="Maker screen · outfit suggestion" source="https://github.com/Anyesh/wardrowbe">
+  <ResearchScreen screen="wardrowbe/suggest">
     The reason appears before the next action. You can read it without opening a second panel.
   </ResearchScreen>
-  <ResearchScreen image="wardrowbe-pairings" :width="980" :height="451" alt="Wardrowbe Pairings dialog with a selected shirt and a slider for how many alternatives to return" label="Maker screen · pairings" source="https://github.com/Anyesh/wardrowbe">
+  <ResearchScreen screen="wardrowbe/pairings">
     The piece you are keeping stays visible while you ask for alternatives.
   </ResearchScreen>
 </div>
@@ -197,4 +198,4 @@ These are useful patterns to trace, not verified in-app screens.
 2. **Trace a number back to one piece.** Use CapsuleMath’s editable assumptions and Outfit Makerz’s immediate feedback. Show the Burgundy shirt’s possible combinations next to its saved uses. Do not label an untried pairing as bad.
 3. **Change one piece, then review the consequences.** Borrow the fixed role from Libre Closet and the packing distinction from InteliDress. Show what a shoe swap would change before saving the outfit or changing a future week.
 
-The [product survey](./wardrobe-software.md) covers the market and research sources more broadly. The [indie notes](./indie-capsule-apps.md) trace the outfit rules at specific code revisions.
+The [product survey](../wardrobe-software.md) covers the market and research sources more broadly. The [indie notes](../indie-capsule-apps.md) trace the outfit rules at specific code revisions.
