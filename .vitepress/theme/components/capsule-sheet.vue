@@ -3,7 +3,7 @@
 // The capsule sheet: the Everyday capsule as a printed reference card. One row
 // For each category (a label and what it holds, then the pieces with their
 // Names), and a row of named outfits as flat-lay stacks. Everything comes from
-// The example board; the categories carry the Capsule Canvas's own labels.
+// The example board; the categories carry the Canvas's own labels.
 //
 // The guide also shows parts of the example beside the idea they illustrate:
 // `variant="outfits" only="office-day,evening"` shows those outfits, and
@@ -37,7 +37,7 @@ const props = withDefaults(
     }>(),
     { variant: "full", compact: false, only: "", label: "", note: "", caption: "" },
   ),
-  // The five groups of the example, under the Capsule Canvas's category labels.
+  // The five groups of the example, under the Canvas's category labels.
   GROUPS = [
     { id: "tops", label: "Tops", holds: "Shirts, T-shirts, knitwear", categories: ["tops"] },
     {

@@ -7,7 +7,7 @@ pageClass: research-study-page
 
 # Hands-on screen study
 
-A capsule app can start with a rack of clothes, a finished look or a week you need to dress for. That first screen tells you what the app treats as the job. These examples show where each approach gives the wearer control, what feedback arrives before saving, and what Capsule Planner can borrow.
+A capsule app can start with a rack of clothes, a finished look or a week you need to dress for. That first screen tells you what the app treats as the job. These examples show where each approach gives the wearer control, what feedback arrives before saving, and what The Third Outfit can borrow.
 
 This page reads a few screens closely. To compare every app side by side, see the [app comparison](./index.md) and the [screen patterns](./patterns.md).
 

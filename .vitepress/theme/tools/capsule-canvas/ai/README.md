@@ -1,11 +1,11 @@
 # The AI layer
 
-Bring-your-own-model machinery for the Capsule Canvas. Generic: it knows nothing about capsules except the Demo's script. The board decides what to ask and what to do with the answer.
+Bring-your-own-model machinery for the Canvas. Generic: it knows nothing about capsules except the Demo's script. The board decides what to ask and what to do with the answer.
 
 ## What is here
 
 - `ask.ts`: the entry point, `askModel`. Loads the AI SDK on first use.
-- `settings.ts`: providers, models, and the chosen model. Plain data, pure edits, stored in `localStorage` under `capsule-planner:model-settings`. A key is written only when the person asks to remember it.
+- `settings.ts`: providers, models, and the chosen model. Plain data, pure edits, stored in `localStorage` under `capsule-planner:model-settings` (the site's earlier name, kept on purpose). A key is written only when the person asks to remember it.
 - `templates.ts`: the provider kinds and their defaults.
 - `providers.ts`: the model list and connection check (plain `fetch`), the model test, and the SDK model for a provider.
 - `live.ts`: what the model is doing while it works (waiting, thinking, answering), time, tokens. Feeds `<LiveStatus>`.

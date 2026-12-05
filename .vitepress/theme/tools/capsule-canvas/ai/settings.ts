@@ -65,6 +65,7 @@ export interface AiSettings {
   readonly active?: ModelRef;
 }
 
+// The prefix is the site's earlier name. It stays, so saved settings survive the rename.
 export const STORAGE_KEY = "capsule-planner:model-settings";
 
 export const EMPTY_SETTINGS: AiSettings = { version: 1, providers: [] };

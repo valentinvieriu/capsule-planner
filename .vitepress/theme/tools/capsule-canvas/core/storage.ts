@@ -6,6 +6,7 @@
 import { parseBoard, serializeBoard } from "./codec";
 import type { Board } from "./model";
 
+// The prefix is the site's earlier name. It stays, so a saved board survives the rename.
 export const STORAGE_KEY = "capsule-planner:board";
 
 // The part of `Storage` used here, so a test can pass a map.

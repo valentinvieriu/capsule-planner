@@ -1,6 +1,6 @@
 /**
  * The screen patterns used to compare wardrobe apps, in the order a person meets them:
- * from the first run to the stats at the end. Each maps to a part of the Capsule Canvas.
+ * from the first run to the stats at the end. Each maps to a part of the Canvas.
  */
 export const patternIds = [
   "start",
@@ -24,7 +24,7 @@ export interface Pattern {
   readonly title: string;
   /** The question a screen of this kind answers for the person. */
   readonly question: string;
-  /** Where it lives, or would live, in the Capsule Canvas. */
+  /** Where it lives, or would live, in the Canvas. */
   readonly canvas: string;
 }
 

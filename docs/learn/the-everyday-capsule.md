@@ -7,7 +7,7 @@ _Start here · 3 of 3_
 
 # The Everyday Capsule
 
-Every page of this guide uses one invented example, the **Everyday capsule** for **Spring 2027**. This page shows all of it, so later pages can point at a piece and you know which one they mean. It is also what you see when you press **Start demo** on the [Capsule Canvas](../canvas/index.md).
+Every page of this guide uses one invented example, the **Everyday capsule** for **Spring 2027**. This page shows all of it, so later pages can point at a piece and you know which one they mean. It is also what you see when you press **Start demo** on the [Canvas](../canvas/index.md).
 
 The example is not finished, on purpose. A capsule that looks perfect teaches little. This one has open questions, and the guide works through each of them.
 
@@ -113,7 +113,7 @@ Code can see those two. A person can see more. These are the questions the guide
 
 ## On the Canvas
 
-- Open the [Capsule Canvas](../canvas/index.md) and press **Start demo** to load this example. You can undo it.
+- Open the [Canvas](../canvas/index.md) and press **Start demo** to load this example. You can undo it.
 - **Wardrobe** shows all sixteen pieces. Open one to see its **Category**, **Colour**, **Seasons**, **Occasions**, **Status**, and **Description**.
 - **Capsules** shows the Everyday capsule: its **Palette**, the four counts, its pieces by category, its outfits, and its **Gaps**. The brief is in its **Notes**.
 - **Outfits** shows the five outfits. Open one to see its roles, its **Styling formula**, and **Why it works**.

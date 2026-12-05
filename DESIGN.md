@@ -1,8 +1,10 @@
-# Capsule Planner: design brief
+# The Third Outfit: design brief
 
 ## Purpose
 
-Capsule Planner helps one person build and keep a capsule wardrobe. It has two parts: documentation that teaches the method, and an app, the Capsule Canvas, for building a capsule. AI supports inspiration and maintenance, and the person decides.
+The Third Outfit helps one person build and keep a capsule wardrobe. It has two parts: documentation that teaches the method, and an app, the Canvas, for building a capsule. AI supports inspiration and maintenance, and the person decides.
+
+The name comes from the three-outfit test: before a piece joins, name three outfits it makes with what you already own. Two come easily, and the third is the test. The headline stays “Fewer pieces, more outfits.” The choice is recorded on `/research/naming`.
 
 ## Audience
 
@@ -20,18 +22,18 @@ An editorial menswear catalogue.
 
 ## Pages
 
-| Section    | Route                                                                          | Purpose                                                                                                               |
-| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Home       | `/`                                                                            | What a capsule is, why, the principles, four strategy ideas, the method, the app, first questions: each with a figure |
-| Learn      | `/learn/` and 18 pages in four groups: Start here, Strategy, Method, Reference | The guide; the first three groups are read in order                                                                   |
-| Research   | `/research/`, `/research/inspiration`, `/research/sources`, `/research/apps/`  | The library that feeds Learn; `apps/` compares other wardrobe apps screen by screen                                   |
-| Principles | `/principles`                                                                  | Eight "X over Y" values, each shown on the example and linked to Learn                                                |
-| Canvas     | `/canvas/`                                                                     | The app and how to use it                                                                                             |
-| Project    | `/project/`                                                                    | Run your own copy; not in the menu                                                                                    |
+| Section    | Route                                                                          | Purpose                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Home       | `/`                                                                            | The name, what a capsule is, why, the principles, four strategy ideas, the method, the app, first questions: each with a figure |
+| Learn      | `/learn/` and 18 pages in four groups: Start here, Strategy, Method, Reference | The guide; the first three groups are read in order                                                                             |
+| Research   | `/research/`, `/research/inspiration`, `/research/sources`, `/research/apps/`  | The library that feeds Learn; `apps/` compares other wardrobe apps screen by screen                                             |
+| Principles | `/principles`                                                                  | Eight "X over Y" values, each shown on the example and linked to Learn                                                          |
+| Canvas     | `/canvas/`                                                                     | The app and how to use it                                                                                                       |
+| Project    | `/project/`                                                                    | Run your own copy; not in the menu                                                                                              |
 
 ## The app
 
-The Capsule Canvas has three sections: Wardrobe (every piece: owned, wishlist, retired), Capsules (curated selections of wardrobe pieces), and Outfits (pieces filling roles: top, bottom, outerwear, shoes, bag, belt, accessories). The taxonomy (8 categories with subcategories, colours, seasons, occasions) is adapted from Sardrobe (MIT). Data stays in the browser; photos in IndexedDB.
+The Canvas has three sections: Wardrobe (every piece: owned, wishlist, retired), Capsules (curated selections of wardrobe pieces), and Outfits (pieces filling roles: top, bottom, outerwear, shoes, bag, belt, accessories). The taxonomy (8 categories with subcategories, colours, seasons, occasions) is adapted from Sardrobe (MIT). Data stays in the browser; photos in IndexedDB.
 
 ## AI rules
 

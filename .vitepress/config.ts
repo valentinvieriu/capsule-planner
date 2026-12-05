@@ -9,7 +9,7 @@ import { mockModelHandler } from "./theme/tools/capsule-canvas/ai/mock-model";
 type ContainerHost = Parameters<typeof markdownItContainer>[0];
 // The site is served from a sub-path on GitHub Pages; CI sets BASE_PATH.
 const base = process.env.BASE_PATH ?? "/",
-  LOCAL_DIR = ".capsule-planner",
+  LOCAL_DIR = ".the-third-outfit",
   customContainers = [
     "timeline",
     "home-section",
@@ -85,7 +85,7 @@ export default defineConfig({
   srcDir: "docs",
   base,
   lang: "en-US",
-  title: "Capsule Planner",
+  title: "The Third Outfit",
   description,
   cleanUrls: true,
   lastUpdated: true,
@@ -95,11 +95,11 @@ export default defineConfig({
       {
         rel: "icon",
         type: "image/svg+xml",
-        href: `${base}capsule-planner-icon.svg`,
+        href: `${base}the-third-outfit-icon.svg`,
         sizes: "any",
       },
     ],
-    ["meta", { property: "og:title", content: "Capsule Planner" }],
+    ["meta", { property: "og:title", content: "The Third Outfit" }],
     [
       "meta",
       {
@@ -110,13 +110,13 @@ export default defineConfig({
   ],
   themeConfig: {
     search: { provider: "local" },
-    logo: "/capsule-planner-icon.svg",
+    logo: "/the-third-outfit-icon.svg",
     nav: [
       { text: "Learn", link: "/learn/", activeMatch: "^/learn/" },
       { text: "Research", link: "/research/", activeMatch: "^/research/" },
       { text: "Principles", link: "/principles" },
       // A direct link, styled as a button in proto.css: reading left, the app right.
-      { text: "Capsule Canvas", link: "/canvas/", activeMatch: "^/canvas/" },
+      { text: "Canvas", link: "/canvas/", activeMatch: "^/canvas/" },
     ],
     sidebar,
     outline: { level: "deep" },

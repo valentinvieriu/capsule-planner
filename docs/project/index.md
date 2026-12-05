@@ -1,11 +1,11 @@
 ---
 title: Project
-description: Run your own copy of Capsule Planner, publish it on GitHub Pages, and keep the repository in good order.
+description: Run your own copy of The Third Outfit, publish it on GitHub Pages, and keep the repository in good order.
 ---
 
 # Project
 
-Capsule Planner is a VitePress site with one app, the Capsule Canvas. Everything runs in the browser, and the site stores nothing about you.
+The Third Outfit is a VitePress site with one app, the Canvas. Everything runs in the browser, and the site stores nothing about you. It was called Capsule Planner until December 2026; [The name](../research/naming.md) records why it changed.
 
 ## Run your own copy
 
@@ -27,11 +27,11 @@ The build is written to `.vitepress/dist/`.
 
 ## Publish on GitHub Pages
 
-The site works on GitHub Pages as a project site, at `https://<user>.github.io/capsule-planner/`. Publish the built folder from your own repository's Pages settings. The site's base path is set when it is built, so a different repository name needs the matching base path.
+The site works on GitHub Pages as a project site, at `https://<user>.github.io/the-third-outfit/`. Publish the built folder from your own repository's Pages settings. The site's base path is set when it is built, so a different repository name needs the matching base path.
 
 ## Bring your own model
 
-The Capsule Canvas works without AI. To add AI, connect a model in the app's settings:
+The Canvas works without AI. To add AI, connect a model in the app's settings:
 
 1. **On your own machine first.** A model served by Ollama or LM Studio runs on your computer, and nothing leaves it.
 2. **Or a hosted provider, with your own key.** The key stays in memory unless you ask the app to remember it.

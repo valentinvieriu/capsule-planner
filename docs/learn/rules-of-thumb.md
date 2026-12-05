@@ -61,7 +61,7 @@ Most of these are folk rules: nobody knows who said them first, and versions dif
 
 ## The three-outfit test
 
-**What it says.** Before a piece joins a capsule, name three outfits it makes with pieces you already own.
+**What it says.** Before a piece joins a capsule, name three outfits it makes with pieces you already own. Stylists have passed it on since at least 2020, and no first author is known ([The three-outfit rule](../research/sources.md#the-three-outfit-rule)).
 
 **Why it helps.** It turns “I like it” into a check you can run.
 

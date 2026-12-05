@@ -34,7 +34,8 @@ export const memoryPhotoStore = (): PhotoStore => {
 
 const STORE = "photos";
 
-// The browser's IndexedDB, with no library: one object store of blobs.
+// The browser's IndexedDB, with no library: one object store of blobs. The database keeps the
+// Site's earlier name, so photos saved before the rename are still found.
 export const indexedDbPhotoStore = (dbName = "capsule-planner"): PhotoStore => {
   let opened: Promise<IDBDatabase> | undefined = undefined;
   const open = (): Promise<IDBDatabase> => {

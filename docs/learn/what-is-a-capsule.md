@@ -23,7 +23,7 @@ This is one: the Everyday capsule, the example this guide uses on every page.
 
 ## Wardrobe, capsule, outfit
 
-Three words get mixed up. Each one is a different level, and the Capsule Canvas follows the same order.
+Three words get mixed up. Each one is a different level, and the Canvas follows the same order.
 
 ::: timeline
 

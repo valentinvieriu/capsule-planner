@@ -15,7 +15,7 @@ A capsule is built in nine steps, in this order. Each step is a short job and le
 - **What you need.** Your clothes, a bed or a rail to lay them on, and a phone for photos if you want them.
 - **What you buy.** Nothing. Buying comes at step 8, and only as a named gap.
 
-Each step is shown on the Everyday capsule for Spring 2027. Choose **Start demo** on the [Capsule Canvas](../canvas/index.md) to follow along. The example is unfinished on purpose, so you will meet its open questions on the way.
+Each step is shown on the Everyday capsule for Spring 2027. Choose **Start demo** on the [Canvas](../canvas/index.md) to follow along. The example is unfinished on purpose, so you will meet its open questions on the way.
 
 ## 1. Audit your wardrobe
 

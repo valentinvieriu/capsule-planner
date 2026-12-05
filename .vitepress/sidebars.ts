@@ -3,7 +3,7 @@ import type { DefaultTheme } from "vitepress";
 type Sidebar = DefaultTheme.SidebarItem[];
 
 // Learn is read in order: the idea, the ideas that decide which pieces, the
-// Steps (in the order the Capsule Canvas follows), and pages to come back to.
+// Steps (in the order the Canvas follows), and pages to come back to.
 export const learn: Sidebar = [
   {
     text: "Start here",
@@ -53,7 +53,7 @@ export const research: Sidebar = [
       { text: "Research Library", link: "/research/" },
       { text: "Inspiration", link: "/research/inspiration" },
       { text: "Sources", link: "/research/sources" },
-      { text: "Naming Proposals", link: "/research/naming" },
+      { text: "The Name", link: "/research/naming" },
     ],
   },
   {
@@ -72,9 +72,9 @@ export const research: Sidebar = [
 
 export const canvas: Sidebar = [
   {
-    text: "Capsule Canvas",
+    text: "Canvas",
     items: [
-      { text: "Open the Capsule Canvas", link: "/canvas/" },
+      { text: "Open the Canvas", link: "/canvas/" },
       { text: "Using the Canvas", link: "/canvas/using" },
     ],
   },

@@ -1,6 +1,6 @@
 # Writing guide
 
-Capsule Planner is for readers who want a clear answer, not a fashion lecture.
+The Third Outfit is for readers who want a clear answer, not a fashion lecture.
 
 ## Rules
 
@@ -17,7 +17,7 @@ Capsule Planner is for readers who want a clear answer, not a fashion lecture.
 
 ## Terms
 
-Each term has one meaning, defined once on one page. The reader's list is the [Glossary](docs/learn/glossary.md); keep the two in step. Use the Capsule Canvas's own words for anything the app shows.
+Each term has one meaning, defined once on one page. The reader's list is the [Glossary](docs/learn/glossary.md); keep the two in step. Use the Canvas's own words for anything the app shows.
 
 | Term            | Meaning                                                                                     | Defined in                                                 |
 | --------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -34,6 +34,7 @@ Each term has one meaning, defined once on one page. The reader's list is the [G
 | gap             | Something missing that code can see; never a score                                          | [Building a Capsule](docs/learn/building-a-capsule.md)     |
 | wishlist        | A short list of named gaps, each with the outfits it would make                             | [Buying Well](docs/learn/buying.md)                        |
 | seasonal review | The check at the change of season: what you wore, what stays, what moves, what goes         | [Maintenance](docs/learn/maintenance.md)                   |
+| third outfit    | The last of the three outfits in the three-outfit test; the site is named after it          | [Outfits](docs/learn/outfits.md)                           |
 
 ## Figures
 

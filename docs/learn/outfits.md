@@ -75,11 +75,13 @@ One more thing the counts miss. The app has a **Belt** role, and none of the fiv
 
 Before a piece joins the capsule, name three outfits it makes with pieces already there. If you cannot, wait.
 
+Two usually come easily. The first is the outfit you pictured when you saw the piece, and the second is a small change to it. The third takes some looking for. It tells you whether the piece goes with the set or only with one idea. This site is named after it. The rule is passed on by stylists and has no known first author ([The three-outfit rule](../research/sources.md#the-three-outfit-rule)).
+
 The Burgundy shirt passes on paper:
 
 <CapsuleFigure kind="looks" looks="With grey: burgundy-shirt grey-trousers black-loafers; All dark: burgundy-shirt black-trousers black-loafers; Off duty: burgundy-shirt beige-chinos white-sneakers" caption="Three outfits made only from pieces the capsule already has." />
 
-Passing on paper is not the same as being worn. The Burgundy shirt is brushed cotton, tagged Fall and Winter, and this is a spring capsule. The test says it fits the capsule. It does not say you will put it on in April. That question belongs to the [seasonal review](./maintenance.md#the-seasonal-review).
+Passing on paper is not the same as being worn. The Burgundy shirt is brushed cotton, tagged Fall and Winter, and this is a spring capsule. The test says it fits the capsule. It does not say you will put it on in April. That question belongs to the [seasonal review](./maintenance.md#the-seasonal-review). Three is a question, never a score.
 
 ## A week from one capsule
 

@@ -1,11 +1,11 @@
 ---
-title: Using the Capsule Canvas
+title: Using the Canvas
 description: How the app works, in one page.
 ---
 
-# Using the Capsule Canvas
+# Using the Canvas
 
-The [Capsule Canvas](./index.md) has three sections, in the order you use them: **Wardrobe → Capsules → Outfits**. You make the decisions. The app keeps your pieces, shows what is missing, and never rates your capsule.
+The [Canvas](./index.md) has three sections, in the order you use them: **Wardrobe → Capsules → Outfits**. You make the decisions. The app keeps your pieces, shows what is missing, and never rates your capsule.
 
 This page says what each button does. The ideas behind them are in [Learn](../learn/index.md), and [Building a Capsule](../learn/building-a-capsule.md) follows the same three sections step by step.
 
@@ -58,6 +58,6 @@ Open **Model settings** to choose a model: one on your computer (Ollama, LM Stud
 
 ## Where the data lives
 
-The board is saved in this browser's `localStorage` (`capsule-planner:board`) and uploaded photos are saved in its IndexedDB. The demo images are served with the site. Your board stays on your computer, and another browser starts empty. Export to keep a copy or to move it.
+The board is saved in this browser's `localStorage` (`capsule-planner:board`, the site's earlier name, kept so that no saved board is lost) and uploaded photos are saved in its IndexedDB. The demo images are served with the site. Your board stays on your computer, and another browser starts empty. Export to keep a copy or to move it.
 
 The app's categories, colours, seasons, occasions, and outfit roles are adapted from [Sardrobe](../research/sources.md#sardrobe).

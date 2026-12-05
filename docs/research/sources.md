@@ -104,10 +104,17 @@ Every link below was opened and read while the guide was written. Where the orig
 3. **What to check.** An opinion essay, not data. The guide takes its warning seriously.
 4. **Where it goes.** [Common Mistakes](../learn/mistakes.md#buying-a-capsule-in-one-go), [Buying Well](../learn/buying.md#buy-last).
 
+### The three-outfit rule
+
+1. **What it is.** The rule as stylists and writers state it: [Ghenet Actually](https://ghenetactually.co.uk/three-outfit-rule/) (2020), who says she learned it from the writer Aja Barber; [PureWow](https://www.purewow.com/fashion/three-outfit-shopping-rule) (2024); Hallie Abrams at [The Wardrobe Consultant](https://www.thewardrobeconsultant.com/blog/the-rule-of-three-one-blazer-three-ways) (undated); and Stylebook’s co-founder in [a Stylebook story](https://www.stylebookapp.com/stories/encircled.html) (undated). On the third outfit itself: the editorial blog of [David Jones](https://davidjones.ae/blog/article/how-to-create-new-outfits-without-buying-new-clothes/) (2026).
+2. **What it says.** Keep or buy a piece only if it makes three outfits with clothes you already own. Abrams adds three places to wear it. David Jones sets an exercise of three outfits from one garment, everyday, polished and unexpected, and says the third “is usually the most valuable because it forces you to leave your styling comfort zone”.
+3. **What to check.** No first author was found, and the earliest dated statement found is from 2020. Nobody has shown that three is the right number. Most of these pages sell something: a styling service, an app, or bags.
+4. **Where it goes.** [Outfits](../learn/outfits.md#the-three-outfit-test), [Rules of Thumb](../learn/rules-of-thumb.md#the-three-outfit-test), [Buying Well](../learn/buying.md#tests-before-you-buy), and the site’s own name: see [The name](./naming.md).
+
 ### Rules of thumb with no known origin
 
-1. **What it is.** Pages that explain a rule without saying where it comes from: the three-outfit rule at [PureWow](https://www.purewow.com/fashion/three-outfit-shopping-rule) (2024); three colours in an outfit, in a [stylist’s interview](https://www.aol.com/celebrity-stylist-begging-women-3-161000614.html) (2025); the 5-4-3-2-1 packing list at [Stylist](https://www.stylist.co.uk/travel/54321-packing-method/889794) (2025); the “five-piece French wardrobe” at [Who What Wear](https://www.whowhatwear.com/how-to-five-piece-french-wardrobe) (2023).
-2. **What it says.** Each rule in one line: buy a piece only if it makes three outfits with what you own; keep an outfit to three colours; pack five tops, four bottoms, and so on; buy five new pieces a season.
+1. **What it is.** Pages that explain a rule without saying where it comes from: three colours in an outfit, in a [stylist’s interview](https://www.aol.com/celebrity-stylist-begging-women-3-161000614.html) (2025); the 5-4-3-2-1 packing list at [Stylist](https://www.stylist.co.uk/travel/54321-packing-method/889794) (2025); the “five-piece French wardrobe” at [Who What Wear](https://www.whowhatwear.com/how-to-five-piece-french-wardrobe) (2023).
+2. **What it says.** Each rule in one line: keep an outfit to three colours; pack five tops, four bottoms, and so on; buy five new pieces a season. The three-outfit rule has [its own entry](#the-three-outfit-rule).
 3. **What to check.** No first author was found for any of them, and versions differ. The claim that people wear 20% of their clothes 80% of the time has no study behind it at all: it borrows the name of the Pareto principle.
 4. **Where it goes.** [Rules of Thumb](../learn/rules-of-thumb.md).
 
@@ -181,14 +188,14 @@ Every link below was opened and read while the guide was written. Where the orig
 3. **What to check.** Treat these checks as habits of practice. The only tested link between skin and clothing colour is the Perrett work above, and it found eyes mattered more.
 4. **Where it goes.** [Colours That Suit You](../learn/your-colours.md#how-far-to-trust-it).
 
-## Sources for the Capsule Canvas
+## Sources for the Canvas
 
 ### Sardrobe
 
 1. **What it is.** [Sardrobe](https://github.com/omarkawach/sardrobe), an open-source digital wardrobe by Omar Kawach (MIT licence, 2026).
 2. **What it says.** Catalogue every piece with a category, subcategory, colour, seasons, and occasions; build outfits by filling roles (top, bottom, outerwear, shoes, bag, belt, accessories); let a small on-device model draft an outfit by answering only with catalogue keys, which code checks before the person reviews the draft.
 3. **What to check.** It has no capsules, it stores photos on a server, and its AI fills in missing pieces itself.
-4. **Where it goes.** The Capsule Canvas: its categories, colours, seasons, occasions, and outfit roles (`core/taxonomy.ts`), and the key-only outfit draft (`ai/draft-outfit.ts`).
+4. **Where it goes.** The Canvas: its categories, colours, seasons, occasions, and outfit roles (`core/taxonomy.ts`), and the key-only outfit draft (`ai/draft-outfit.ts`).
 
 ### Everyday capsule images
 

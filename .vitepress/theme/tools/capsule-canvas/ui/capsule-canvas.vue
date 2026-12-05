@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable func-style, no-ternary, one-var, sort-vars, no-magic-numbers, max-statements, id-length, init-declarations -- Handlers are hoisted function declarations; state is grouped by role. */
-// The Capsule Canvas: a small wardrobe app. Three sections, Wardrobe, Capsules,
+// The Canvas: a small wardrobe app. Three sections, Wardrobe, Capsules,
 // And Outfits, chosen by the URL hash. The page renders only on the client, so
 // The session can read localStorage and the photo store can open IndexedDB.
 import { computed, defineAsyncComponent, onMounted, provide, ref } from "vue";

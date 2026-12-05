@@ -5,7 +5,7 @@ description: A guide to capsule wardrobes in four parts. What a capsule is and w
 
 # Learn
 
-This guide teaches you to build a capsule wardrobe: a small set of clothes that all go together, chosen for a season. It assumes no fashion knowledge. When you finish, you can open the [Capsule Canvas](../canvas/index.md) and build your own, and every word the app uses will already be familiar.
+This guide teaches you to build a capsule wardrobe: a small set of clothes that all go together, chosen for a season. It assumes no fashion knowledge. When you finish, you can open the [Canvas](../canvas/index.md) and build your own, and every word the app uses will already be familiar.
 
 <CapsuleFigure kind="levels" caption="The whole guide in one picture: a wardrobe, the capsule chosen from it, and the outfits the capsule makes." />
 

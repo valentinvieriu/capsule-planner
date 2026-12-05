@@ -1,6 +1,6 @@
 ---
 title: Questions People Ask
-description: Short answers to the questions newcomers ask about capsule wardrobes and the Capsule Canvas, each with a link to the page that goes deeper.
+description: Short answers to the questions newcomers ask about capsule wardrobes and the Canvas, each with a link to the page that goes deeper.
 ---
 
 _Reference_
@@ -73,7 +73,7 @@ Put the suit in the capsule if it fits the brief, or keep a work capsule apart. 
 
 ### Where do I start on the Canvas?
 
-Press **Start demo** to explore the example, then **Clear** the board and add your own pieces in **Wardrobe**. See [Using the Capsule Canvas](../canvas/using.md).
+Press **Start demo** to explore the example, then **Clear** the board and add your own pieces in **Wardrobe**. See [Using the Canvas](../canvas/using.md).
 
 ## Pieces and colours
 

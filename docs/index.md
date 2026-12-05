@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: Capsule Planner
+  name: The Third Outfit
   text: 'Fewer pieces, <span class="hero-accent">more outfits.</span>'
   tagline: 'What a capsule wardrobe is, why it works, and how to build yours: a guide in pictures, and a board to plan on. <span class="strapline">Timeless · Versatile · Effortless</span>'
   actions:
     - theme: brand
-      text: Open the Capsule Canvas
+      text: Open the Canvas
       link: /canvas/
     - theme: alt
       text: Read the guide
@@ -16,11 +16,25 @@ hero:
 
 :::: home-section
 
+The name {.eyebrow}
+
+## You can picture two. What’s the third?
+
+Before a piece joins your wardrobe, name three outfits it makes with what you already own. The first is easy to imagine. The second takes a little thought. The third tells you something about your wardrobe.
+
+<CapsuleFigure kind="looks" looks="One: navy-oxford beige-chinos brown-loafers; Two: white-shirt grey-trousers brown-loafers; The third?: brown-loafers" caption="The Brown loafers are still to get. Two outfits come at once. The third has to be looked for." />
+
+**Three is a question, never a score.** The Burgundy shirt makes three outfits on paper and is still in none. Naming the third outfit is where the thinking starts. [The three-outfit test →](./learn/outfits.md#the-three-outfit-test)
+
+::::
+
+:::: home-section
+
 What a capsule is {.eyebrow}
 
 ## A small set of clothes that all go together
 
-A capsule wardrobe is a small set of pieces, chosen for a season, in which almost everything goes with everything else. It is not your whole wardrobe. You choose the capsule from the wardrobe, and you build your outfits from the capsule.
+A capsule wardrobe is a small set of pieces, chosen for a season to be worn together. Almost everything in it goes with everything else. It is not your whole wardrobe. You choose the capsule from the wardrobe, and you build your outfits from the capsule.
 
 <CapsuleFigure kind="levels" title="One wardrobe, one capsule, five outfits" />
 
@@ -162,11 +176,11 @@ You start with the clothes you already have and buy nothing until the end. The g
 
 :::: home-split
 
-The Capsule Canvas {.eyebrow}
+The Canvas {.eyebrow}
 
 ## A board for your capsule, and an AI that asks questions
 
-The Capsule Canvas holds your wardrobe, the capsules you choose from it, and the outfits you build. Its AI is a tool for thought, following Advait Sarkar’s TED talk “[How to stop AI from killing your critical thinking](https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking)”: AI should “challenge, not obey”.
+The Canvas holds your wardrobe, the capsules you choose from it, and the outfits you build. Its AI is a tool for thought, following Advait Sarkar’s TED talk “[How to stop AI from killing your critical thinking](https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking)”: AI should “challenge, not obey”.
 
 ::::
 
@@ -178,7 +192,7 @@ The Capsule Canvas holds your wardrobe, the capsules you choose from it, and the
 
 :::
 
-[Open the Capsule Canvas](./canvas/index.md){.home-button} Press **Start demo** to explore the example, the Everyday capsule for Spring 2027, or begin with an empty board.
+[Open the Canvas](./canvas/index.md){.home-button} Press **Start demo** to explore the example, the Everyday capsule for Spring 2027, or begin with an empty board.
 
 :::::
 

@@ -15,7 +15,7 @@ How can you tell whether a small selection of clothes will get you through your 
 
 The most useful distinction is **what counts as evidence that a piece works**. A calculator can count possible combinations. A stylist can propose an outfit. You can save one you like. Only you can say whether you wore it and would wear it again.
 
-**Capsule Planner carries the lesson over to the board.** You can study the Everyday capsule in [Learn](../learn/the-everyday-capsule.md) and open the same pieces in the [Canvas](../canvas/using.md). Inspect a gap yourself or ask a model of your choice to question it. None of the other sources reviewed describes that whole sequence.
+**The Third Outfit carries the lesson over to the board.** You can study the Everyday capsule in [Learn](../learn/the-everyday-capsule.md) and open the same pieces in the [Canvas](../canvas/using.md). Inspect a gap yourself or ask a model of your choice to question it. None of the other sources reviewed describes that whole sequence.
 
 _Scope._ These notes cover 15 products and projects. The sources are product pages, help articles, company announcements and project documentation. This was a review of published material. It did not include hands-on testing, privacy audits or an assessment of suggestion quality.
 
@@ -59,7 +59,7 @@ Two products take different routes from an illustrated example to a wardrobe of 
 
 **[Alta](https://www.altadaily.com/)** uses an AI stylist for weather-based outfits, virtual try-on and trip planning. In its [June 2025 funding announcement](https://www.prnewswire.com/news-releases/alta-raises-11m-seed-round-to-build-the-future-of-agentic-shopping-302482423.html), the company reported an $11 million seed round led by Menlo Ventures and described personalised shopping as a central aim. That explains why purchase recommendations sit alongside outfit suggestions. The announcement gives no evidence of how much people wore or saved.
 
-Capsule Planner takes its approach from [Advait Sarkar’s talk on critical thinking](./sources.md#sources-for-the-ai-approach). Choose **Challenge the capsule** to get questions about your selection. The board stays exactly as you left it. A separate request can produce an outfit draft. You decide whether to save it.
+The Third Outfit takes its approach from [Advait Sarkar’s talk on critical thinking](./sources.md#sources-for-the-ai-approach). Choose **Challenge the capsule** to get questions about your selection. The board stays exactly as you left it. A separate request can produce an outfit draft. You decide whether to save it.
 
 ## Where the wardrobe and the model live
 

@@ -1,5 +1,5 @@
 /* =====================================================================
- * Capsule Planner: the editorial layer over tokens.css + style.css.
+ * The Third Outfit: the editorial layer over tokens.css + style.css.
  * Paper, ink and thin warm rules; serif headings; small tracked labels.
  * ===================================================================== */
 
@@ -76,7 +76,7 @@ body {
 }
 
 /* ---------- Navigation ----------
-   Learn, Research and Principles are for reading; the Capsule Canvas is the
+   Learn, Research and Principles are for reading; the Canvas is the
    site's one app. Its link is drawn as a button, like the hero's second
    action. The selector matches the link with or without a trailing slash. */
 .VPNavBarMenuLink:is([href$="/canvas/"], [href$="/canvas"], [href$="/canvas/index.html"]) > span {

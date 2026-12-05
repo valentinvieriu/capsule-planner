@@ -1,4 +1,4 @@
-# Capsule Canvas
+# The Canvas
 
 A board for building one capsule wardrobe. Plain TypeScript `core/` (no Vue), a small Vue `ui/`, and `ai/` (models, written separately). The page is `docs/canvas/index.md`; the manual is `docs/canvas/using.md`.
 
@@ -21,7 +21,7 @@ A small wardrobe app after Sardrobe (MIT): **Wardrobe → Capsules → Outfits**
 
 ## Storage and export
 
-`localStorage` key `capsule-planner:board`, the board as JSON with `version` 2. Version-1 data and anything unreadable is ignored (nothing is migrated). `parseBoard` repairs a file: an unknown category drops the piece, an unknown colour, season, occasion, or role is emptied, and capsules and outfits lose links to pieces or capsules that are not there. The export file (`codec.ts`) is `{ board, photos? }`, photos as data URLs by photo id (uploaded photos only).
+`localStorage` key `capsule-planner:board` (the prefix is the site's earlier name, kept so a saved board survives the rename), the board as JSON with `version` 2. Version-1 data and anything unreadable is ignored (nothing is migrated). `parseBoard` repairs a file: an unknown category drops the piece, an unknown colour, season, occasion, or role is emptied, and capsules and outfits lose links to pieces or capsules that are not there. The export file (`codec.ts`) is `{ board, photos? }`, photos as data URLs by photo id (uploaded photos only).
 
 ## Photos (`photos.ts`)
 

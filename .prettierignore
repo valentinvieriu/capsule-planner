@@ -6,6 +6,7 @@ temp/
 .vitepress/cache/
 
 # Local personal data: never reformat
+.the-third-outfit/
 .capsule-planner/
 .claude/settings.local.json
 .vscode/

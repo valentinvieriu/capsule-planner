@@ -1,13 +1,13 @@
 ---
 title: Glossary
-description: Short definitions of the terms the guide and the Capsule Canvas use, each with a link to the page that teaches it.
+description: Short definitions of the terms the guide and the Canvas use, each with a link to the page that teaches it.
 ---
 
 _Reference_
 
 # Glossary
 
-Each term has one meaning in this guide. Where the Capsule Canvas shows the term as a label, the label is in bold.
+Each term has one meaning in this guide. Where the Canvas shows the term as a label, the label is in bold.
 
 <CapsuleFigure kind="levels" caption="The three words the guide uses most: wardrobe, capsule, outfit." />
 
@@ -104,6 +104,10 @@ An outfit with the names taken out, such as “shirt + tailored trouser + clean 
 ### Subcategory
 
 A narrower group inside a category, such as Shirt or T-shirt inside Tops. The app has a **Subcategory** field. See [Wardrobe](../canvas/using.md#wardrobe).
+
+### Third outfit
+
+The last of the three outfits in the three-outfit test, and usually the hardest to name. It shows whether a piece goes with the set or only with one idea. The site takes its name from it. See [The three-outfit test](./outfits.md#the-three-outfit-test).
 
 ### Three-outfit test
 

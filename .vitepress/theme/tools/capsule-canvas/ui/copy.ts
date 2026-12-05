@@ -1,7 +1,7 @@
 // The shell's and the Wardrobe's strings, in plain English. One place, so the tone stays one tone.
 
 export const COPY = {
-  title: "Capsule Canvas",
+  title: "Canvas",
   tabs: {
     label: "Sections",
     wardrobe: "Wardrobe",

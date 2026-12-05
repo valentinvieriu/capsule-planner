@@ -1,6 +1,6 @@
-# Capsule Planner: instructions for coding agents
+# The Third Outfit: instructions for coding agents
 
-Capsule Planner is a VitePress 2 site about capsule wardrobes, in two parts: the **documentation** (Learn, plus a Research library that brings sources, links and inspiration under one roof and feeds Learn later) and the **tools**, today one app, the **Capsule Canvas**: a board for building a capsule, with bring-your-own-model AI that challenges it. A private project; `DESIGN.md` is the short brief. The owner's `~/Projects/wellenplan` is the reference for structure and conventions. `AGENTS.md` is a symlink to this file.
+The Third Outfit is a VitePress 2 site about capsule wardrobes, in two parts: the **documentation** (Learn, plus a Research library that brings sources, links and inspiration under one roof and feeds Learn later) and the **tools**, today one app, the **Canvas**: a board for building a capsule, with bring-your-own-model AI that challenges it. The site is named after the three-outfit test (before a piece joins, name three outfits it makes); `docs/research/naming.md` records the choice. It was called Capsule Planner, and the board the Capsule Canvas, until December 2026: use neither name in new text. A private project; `DESIGN.md` is the short brief. The owner's `~/Projects/wellenplan` is the reference for structure and conventions. `AGENTS.md` is a symlink to this file.
 
 ## Stack
 
@@ -12,7 +12,7 @@ Capsule Planner is a VitePress 2 site about capsule wardrobes, in two parts: the
 
 ```text
 docs/                  content (srcDir); only files here are published
-  index.md             home: what a capsule is, why, principles, strategy, method, questions, each with a figure
+  index.md             home: the name, what a capsule is, why, principles, strategy, method, questions, each with a figure
   learn/               the guide in four groups: Start here, Strategy, Method, Reference (index.md is the map)
   research/            the library: sources, inspiration links, notes (feeds learn/)
   canvas/              the app page (index.md) and its manual (using.md)
@@ -44,12 +44,12 @@ Each part has a README: `.vitepress/theme/tools/capsule-canvas/README.md` and `a
 - The app comparison (`docs/research/apps/`) is drawn from `research/apps-data.ts`; add a screen there and its image to `docs/public/research/apps/<app>/`, and the matrix, galleries and sheets follow. Each screen says where it came from (App Store, maker, or our own live capture with demo data only). An app whose pages became unsafe gets a `caution` and is no longer linked.
 - The AI colour is `--cp-ai`, used for nothing else.
 
-## The Capsule Canvas
+## The Canvas
 
 - The flow is **Wardrobe → Capsules → Outfits** (iteration 1; a Plan section for a week or a trip comes next). The wardrobe is every piece (owned, wishlist, or retired); a capsule is a curated selection of wardrobe pieces; an outfit fills roles (top, bottom, outerwear, shoes, bag, belt, accessories) with pieces, and may belong to one capsule.
 - The taxonomy (`core/taxonomy.ts`: 8 categories with subcategories, colours, seasons, occasions, outfit roles) and the key-only outfit draft are adapted from Sardrobe (MIT, https://github.com/omarkawach/sardrobe); keep the credit in `NOTICE` and `docs/research/sources.md`.
 - Code reports gaps (a capsule with no top, bottom, or shoes; a piece in no outfit; an outfit using a piece outside its capsule; a piece still to get); never a tick or a score. Counts are plain facts (pieces, outfits, possible combinations).
-- Data lives in the browser: the board in `localStorage` (`capsule-planner:board`), uploaded photos in IndexedDB (resized, no background removal), both in exported JSON files (photos optional). `.capsule-planner/` is git-ignored for local personal data; never copy it into fixtures or docs.
+- Data lives in the browser: the board in `localStorage` (`capsule-planner:board`), uploaded photos in IndexedDB (resized, no background removal), both in exported JSON files (photos optional). `.the-third-outfit/` is git-ignored for local personal data; never copy it into fixtures or docs. The storage keys and the IndexedDB name keep the old `capsule-planner` prefix on purpose, so a saved board survives the rename: do not change them without a migration. The code folder is still `tools/capsule-canvas/`.
 - The AI has two asks: **Challenge the capsule** (questions only) and **Suggest pieces** for an outfit: the model answers only with catalogue keys, code keeps only real keys and never adds a piece the model did not name, and the suggestion lands in the builder's unsaved form; the person saves.
 
 ## AI rules

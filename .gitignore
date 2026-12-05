@@ -12,6 +12,8 @@ node_modules/
 !.claude-artifacts/sessions/.gitkeep
 
 # Local personal data
+/.the-third-outfit/
+# The same folder under the project's earlier name
 /.capsule-planner/
 
 # Local Claude Code settings

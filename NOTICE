@@ -1,6 +1,6 @@
-Capsule Planner
+The Third Outfit
 
-The Capsule Canvas's taxonomy (categories and subcategories, colours, seasons,
+The Canvas's taxonomy (categories and subcategories, colours, seasons,
 occasions, and outfit roles in .vitepress/theme/tools/capsule-canvas/core/taxonomy.ts)
 and its key-only outfit draft (ai/draft-outfit.ts) are adapted from Sardrobe:
 
